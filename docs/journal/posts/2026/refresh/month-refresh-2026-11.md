@@ -8,7 +8,7 @@ slug: month-refresh-2026-11
 comments: true
 ---
 
-November had one large project and one long illness in it. hawk-operator, an internal platform built on the operator pattern, reached staging on the 13th and GA on the 19th. In the same week I deleted 116 chapters of agent-written exposition from this blog, and I have not settled whether those two decisions came from the same judgment or from opposite ones.
+November had one large project and one long illness in it. hawk-operator, an internal platform built on the Kubernetes operator pattern, reached staging on the 13th and GA on the 19th. In the same week I deleted 116 chapters of agent-written exposition from this blog, and I have not settled whether those two decisions came from the same judgment or from opposite ones.
 
 <!-- more -->
 
@@ -38,7 +38,7 @@ The 30th was better for a plain reason: work and personal learning were separate
 
 The notes vault changed shape in the first week. Courses became top-level tracks instead of a nested pile, one folder layout for all of them, revision pages with diagrams for TCP/IP, systems performance and database internals, and callouts moved to the container syntax the renderer expects. On the 21st the whole year got audited in one sitting: the learning gaps, the 2026 catch-up, the habits, a training plan, the 2027 draft. Four of them were drafted by an agent, and the learning gaps one says outright that I have not reviewed it. That is the practice I wanted. It is also a tidy way to defer the review, and the 21st and 22nd are both logged as "nothing".
 
-Two posts went up early in the month: [Proof of effort](/tech/proof-of-effort/) on the 3rd, the [Linux performance observability post](/tech/brendan-gregg-linux-performance-observability/) on the 5th. Then a series audit, a beginner rewrite of the math and LLM series, a slug override so a renumbered chapter keeps its URL, Archify pinned as the diagram renderer, and CI pinned to rumdl 0.3.4 because 0.3.5 was under three days old and reformatted list spacing, failing the gate on posts nobody had touched.
+Two posts went up early in the month: [Proof of effort](/tech/proof-of-effort/) on the 3rd, the [Linux performance observability post](/tech/brendan-gregg-linux-performance-observability/) on the 5th. Then a series audit, a beginner rewrite of the math and LLM series, a slug override so a renumbered chapter keeps its URL, Archify pinned as the diagram renderer, and CI pinned its Markdown formatter, rumdl, to 0.3.4 because 0.3.5 was under three days old and reformatted list spacing, failing the gate on posts nobody had touched.
 
 On the 19th I withdrew all 18 series that agents drafted in November. That included the beginner rewrite from the 8th. 116 chapters and their diagrams, gone from the public site, no redirects. The four series I wrote in 2021 and 2022 stay at their URLs. A URL is a promise on this blog, and I broke it on purpose: a hundred chapters of tidy, unverified exposition is worse than a 404. The content moved to the vault, and the site's rules now say a series chapter is written by me.
 
@@ -48,11 +48,11 @@ Study produced one idea and one decision. On the 17th I captured the whole AI/LL
 
 ### Life, Downtime & Culture
 
-On the 14th I picked up my number card, nearly three months in. Then food in Kawaguchi. Hot pot at noon with lamb and pork that were the wrong choice and too few vegetables. We filled in the group-application forms for the tennis courts at Nishi-Aoki park, and had lamb-rib pot for dinner. That was the best meal of the week, especially with more mantou dropped in.
+On the 14th I picked up the My Number card, nearly three months in. Food from Kawaguchi, then a hot pot at noon where the lamb and pork were the wrong choice and two vegetables were not enough. We filled in the group-application forms for the tennis courts at Nishi-Aoki park, and had lamb-rib pot for dinner. That was the best meal of the week, especially with more mantou dropped in.
 
 The 15th I stayed home. The run I had planned was cancelled by rain, I took a nap, and I hardly touched agents or LLMs all day.
 
-The 23rd the wrong feeling in my throat was still there, and by the 27th it was a sick leave and a confirmed infection, the second one this year and close to the September symptoms. GTA 6 filled the 27th to the 29th. I waited a few days after launch, read the negative reviews, and bought it anyway. On PS5 it runs well, and the PlayStation Portal let me play from bed. Three days, half the story, and I did not skip a line of dialogue. The play is thinner than the story: drive, rob, escape. What I want is the mini-games, fishing and racing, a day where nobody gets hurt.
+The 23rd the wrong feeling in my throat was still there, and by the 27th it was a sick leave and a confirmed infection, the second one this year and close to the September symptoms. GTA 6 filled the 27th to the 29th. I waited a few days after launch, read the negative reviews, and bought it anyway. On PS5 it runs well, and the PlayStation Portal let me play from bed. Three days, half the story in, and I have not skipped a line of dialogue. The play is thinner than the story: drive, rob, escape. What I want is the mini-games, fishing and racing, a day where nobody gets hurt.
 
 Running: about three runs in the first week of the month, and nothing after them.
 
