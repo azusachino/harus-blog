@@ -1,20 +1,17 @@
 ---
 import SeriesAlbumView from '../../../../views/SeriesAlbumView.astro';
-import { seriesAlbums } from '../../../../lib/posts';
+import { DEFAULT_LOCALE } from '../../../../lib/i18n';
+import { seriesAlbumListings } from '../../../../lib/posts';
 
 export async function getStaticPaths() {
-  const albums = await seriesAlbums('en');
-  return albums.map((album, idx) => ({
-    params: { album: album.dir },
-    props: {
-      album,
-      disc: idx + 1,
-      prevAlbum: albums[idx - 1],
-      nextAlbum: albums[idx + 1],
-    },
-  }));
+  return (await seriesAlbumListings())
+    .filter((entry) => entry.locale === DEFAULT_LOCALE)
+    .map((entry) => ({
+      params: { album: entry.key },
+      props: { ...entry.value, availableLocales: entry.availableLocales },
+    }));
 }
 
-const { album, disc, prevAlbum, nextAlbum } = Astro.props;
+const { album, disc, prevAlbum, nextAlbum, availableLocales } = Astro.props;
 ---
-<SeriesAlbumView locale="en" album={album} disc={disc} prevAlbum={prevAlbum} nextAlbum={nextAlbum} />
+<SeriesAlbumView locale="en" album={album} disc={disc} prevAlbum={prevAlbum} nextAlbum={nextAlbum} availableLocales={availableLocales} />

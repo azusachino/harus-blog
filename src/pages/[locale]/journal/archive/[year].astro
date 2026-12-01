@@ -1,23 +1,17 @@
 ---
 import JournalArchiveView from '../../../../views/JournalArchiveView.astro';
-import { NON_DEFAULT_LOCALES, type Locale } from '../../../../lib/i18n';
-import { published } from '../../../../lib/posts';
+import { DEFAULT_LOCALE } from '../../../../lib/i18n';
+import { journalArchiveListings } from '../../../../lib/posts';
 
 export async function getStaticPaths() {
-  const paths = [];
-  for (const locale of NON_DEFAULT_LOCALES) {
-    const posts = await published('journal', locale);
-    const years = [...new Set(posts.map((p) => p.data.created.getUTCFullYear()))];
-    for (const year of years) {
-      paths.push({
-        params: { locale, year: String(year) },
-        props: { locale, posts: posts.filter((p) => p.data.created.getUTCFullYear() === year) },
-      });
-    }
-  }
-  return paths;
+  return (await journalArchiveListings())
+    .filter((entry) => entry.locale !== DEFAULT_LOCALE)
+    .map((entry) => ({
+      params: { locale: entry.locale, year: entry.key },
+      props: { locale: entry.locale, posts: entry.value, availableLocales: entry.availableLocales },
+    }));
 }
 
-const { locale, posts } = Astro.props;
+const { locale, posts, availableLocales } = Astro.props;
 ---
-<JournalArchiveView locale={locale} year={Astro.params.year!} posts={posts} />
+<JournalArchiveView locale={locale} year={Astro.params.year!} posts={posts} availableLocales={availableLocales} />

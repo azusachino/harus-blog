@@ -1,23 +1,17 @@
 ---
 import TechCategoryView from '../../../../views/TechCategoryView.astro';
-import { NON_DEFAULT_LOCALES, type Locale } from '../../../../lib/i18n';
-import { published } from '../../../../lib/posts';
+import { DEFAULT_LOCALE } from '../../../../lib/i18n';
+import { categoryListings } from '../../../../lib/posts';
 
 export async function getStaticPaths() {
-  const paths = [];
-  for (const locale of NON_DEFAULT_LOCALES) {
-    const posts = await published('tech', locale);
-    const categories = [...new Set(posts.flatMap((p) => p.data.categories))];
-    for (const category of categories) {
-      paths.push({
-        params: { locale, category },
-        props: { locale, posts: posts.filter((p) => p.data.categories.includes(category)) },
-      });
-    }
-  }
-  return paths;
+  return (await categoryListings())
+    .filter((entry) => entry.locale !== DEFAULT_LOCALE)
+    .map((entry) => ({
+      params: { locale: entry.locale, category: entry.key },
+      props: { locale: entry.locale, posts: entry.value, availableLocales: entry.availableLocales },
+    }));
 }
 
-const { locale, posts } = Astro.props;
+const { locale, posts, availableLocales } = Astro.props;
 ---
-<TechCategoryView locale={locale} category={Astro.params.category!} posts={posts} />
+<TechCategoryView locale={locale} category={Astro.params.category!} posts={posts} availableLocales={availableLocales} />

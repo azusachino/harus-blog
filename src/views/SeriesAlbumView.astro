@@ -19,11 +19,12 @@ interface Props {
   disc: number;
   prevAlbum?: Album;
   nextAlbum?: Album;
+  availableLocales?: readonly Locale[];
 }
-const { locale = DEFAULT_LOCALE, album, disc, prevAlbum, nextAlbum } = Astro.props;
+const { locale = DEFAULT_LOCALE, album, disc, prevAlbum, nextAlbum, availableLocales = [locale] } = Astro.props;
 const copy = ui(locale);
 ---
-<Base title={`${album.name} · ${copy.series.title}`} description={album.description} image={album.chapters[0]?.data.cover} locale={locale}>
+<Base title={`${album.name} · ${copy.series.title}`} description={album.description} image={album.chapters[0]?.data.cover} locale={locale} availableLocales={availableLocales} rootLocale={DEFAULT_LOCALE}>
   <nav class="breadcrumb" aria-label="Breadcrumb">
     <a class="back-link mono" href={localePath('/tech/series/', locale)}>← {copy.series.backToSeries}</a>
   </nav>

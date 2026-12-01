@@ -9,7 +9,7 @@ interface Props {
 const { locale = DEFAULT_LOCALE } = Astro.props;
 const copy = ui(locale);
 ---
-<Base title={copy.notFound.title} locale={locale}>
+<Base title={copy.notFound.title} locale={locale} availableLocales={[locale]} rootLocale={DEFAULT_LOCALE}>
   <section class="lost">
     <div class="art"><Illustration name="not-found" eager /></div>
     <p class="badge">404</p>

@@ -8,11 +8,12 @@ interface Props {
   locale?: Locale;
   tag: string;
   items: TaggedTrack[];
+  availableLocales?: readonly Locale[];
 }
-const { locale = DEFAULT_LOCALE, tag, items } = Astro.props;
+const { locale = DEFAULT_LOCALE, tag, items, availableLocales = [locale] } = Astro.props;
 const copy = ui(locale);
 ---
-<Base title={`#${tag}`} description={`#${tag}`} locale={locale}>
+<Base title={`#${tag}`} description={`#${tag}`} locale={locale} availableLocales={availableLocales} rootLocale={DEFAULT_LOCALE}>
   <p class="eyebrow">
     <a href={localePath('/tags/', locale)}>{copy.tags.title}</a>
     <span class="mono muted">{copy.sections.postsCount(items.length)}</span>

@@ -1,16 +1,17 @@
 ---
 import TechCategoryView from '../../../views/TechCategoryView.astro';
-import { published } from '../../../lib/posts';
+import { DEFAULT_LOCALE } from '../../../lib/i18n';
+import { categoryListings } from '../../../lib/posts';
 
 export async function getStaticPaths() {
-  const posts = await published('tech', 'en');
-  const categories = [...new Set(posts.flatMap((p) => p.data.categories))];
-  return categories.map((category) => ({
-    params: { category },
-    props: { posts: posts.filter((p) => p.data.categories.includes(category)) },
-  }));
+  return (await categoryListings())
+    .filter((entry) => entry.locale === DEFAULT_LOCALE)
+    .map((entry) => ({
+      params: { category: entry.key },
+      props: { posts: entry.value, availableLocales: entry.availableLocales },
+    }));
 }
 
-const { posts } = Astro.props;
+const { posts, availableLocales } = Astro.props;
 ---
-<TechCategoryView locale="en" category={Astro.params.category!} posts={posts} />
+<TechCategoryView locale="en" category={Astro.params.category!} posts={posts} availableLocales={availableLocales} />

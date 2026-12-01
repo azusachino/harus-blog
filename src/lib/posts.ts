@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { DEFAULT_LOCALE, LOCALE_META, localePath, normalizePostLang, ui, type Locale } from './i18n';
+import { DEFAULT_LOCALE, LOCALES, LOCALE_META, localePath, normalizePostLang, ui, type Locale } from './i18n';
 
 export type Section = 'tech' | 'journal' | 'life';
 export const SECTIONS: Section[] = ['tech', 'journal', 'life'];
@@ -342,4 +342,82 @@ export async function taggedTracks(locale: Locale = DEFAULT_LOCALE): Promise<Tag
     }
   }
   return tracks;
+}
+
+// Group listing entries per key across all locales so archive/category/tag/album
+// pages only advertise language switches and hreflang alternates that actually build.
+async function groupedListings<K, V>(
+  forLocale: (locale: Locale) => Promise<Map<K, V>>,
+): Promise<Array<{ locale: Locale; key: K; value: V; availableLocales: Locale[] }>> {
+  const perLocale = await Promise.all(LOCALES.map(async (locale) => ({ locale, map: await forLocale(locale) })));
+  const localesByKey = new Map<K, Locale[]>();
+  for (const { locale, map } of perLocale) {
+    for (const key of map.keys()) {
+      const list = localesByKey.get(key) ?? [];
+      list.push(locale);
+      localesByKey.set(key, list);
+    }
+  }
+  return perLocale.flatMap(({ locale, map }) =>
+    [...map.entries()].map(([key, value]) => ({
+      locale,
+      key,
+      value,
+      availableLocales: localesByKey.get(key)!,
+    })),
+  );
+}
+
+export async function tagListings() {
+  return groupedListings<string, TaggedTrack[]>(async (locale) => {
+    const byTag = new Map<string, TaggedTrack[]>();
+    for (const track of await taggedTracks(locale)) {
+      for (const tag of track.tags) {
+        byTag.set(tag, [...(byTag.get(tag) ?? []), track]);
+      }
+    }
+    for (const items of byTag.values()) {
+      items.sort((a, b) => b.created.getTime() - a.created.getTime() || a.href.localeCompare(b.href));
+    }
+    return byTag;
+  });
+}
+
+export async function categoryListings() {
+  return groupedListings<string, Post[]>(async (locale) => {
+    const byCategory = new Map<string, Post[]>();
+    for (const post of await published('tech', locale)) {
+      for (const category of post.data.categories) {
+        byCategory.set(category, [...(byCategory.get(category) ?? []), post]);
+      }
+    }
+    return byCategory;
+  });
+}
+
+export async function journalArchiveListings() {
+  return groupedListings<string, Post[]>(async (locale) => {
+    const byYear = new Map<string, Post[]>();
+    for (const post of await published('journal', locale)) {
+      const year = String(post.data.created.getUTCFullYear());
+      byYear.set(year, [...(byYear.get(year) ?? []), post]);
+    }
+    return byYear;
+  });
+}
+
+export type SeriesAlbum = Awaited<ReturnType<typeof seriesAlbums>>[number];
+
+export async function seriesAlbumListings() {
+  return groupedListings<string, { album: SeriesAlbum; disc: number; prevAlbum?: SeriesAlbum; nextAlbum?: SeriesAlbum }>(
+    async (locale) => {
+      const albums = await seriesAlbums(locale);
+      return new Map(
+        albums.map((album, idx) => [
+          album.dir,
+          { album, disc: idx + 1, prevAlbum: albums[idx - 1], nextAlbum: albums[idx + 1] },
+        ]),
+      );
+    },
+  );
 }

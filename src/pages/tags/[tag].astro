@@ -1,23 +1,17 @@
 ---
 import TagDetailView from '../../views/TagDetailView.astro';
-import { taggedTracks, type TaggedTrack } from '../../lib/posts';
+import { DEFAULT_LOCALE } from '../../lib/i18n';
+import { tagListings } from '../../lib/posts';
 
 export async function getStaticPaths() {
-  const byTag = new Map<string, TaggedTrack[]>();
-  for (const track of await taggedTracks('en')) {
-    for (const tag of track.tags) {
-      byTag.set(tag, [...(byTag.get(tag) ?? []), track]);
-    }
-  }
-  return [...byTag.entries()].map(([tag, items]) => ({
-    params: { tag },
-    props: {
-      tag,
-      items: items.sort((a, b) => b.created.getTime() - a.created.getTime() || a.href.localeCompare(b.href)),
-    },
-  }));
+  return (await tagListings())
+    .filter((entry) => entry.locale === DEFAULT_LOCALE)
+    .map((entry) => ({
+      params: { tag: entry.key },
+      props: { tag: entry.key, items: entry.value, availableLocales: entry.availableLocales },
+    }));
 }
 
-const { tag, items } = Astro.props;
+const { tag, items, availableLocales } = Astro.props;
 ---
-<TagDetailView locale="en" tag={tag} items={items} />
+<TagDetailView locale="en" tag={tag} items={items} availableLocales={availableLocales} />

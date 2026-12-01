@@ -51,3 +51,13 @@ test('a Chinese original owns the unprefixed URL, keeps its lang, and has no dup
   const duplicate = await page.goto('/zh/tech/blog-setup/');
   expect(duplicate?.status()).toBe(404);
 });
+
+test('tag and category pages offer only languages that actually exist', async ({ page }) => {
+  for (const path of ['/tags/kubernetes/', '/tech/category/practice/']) {
+    await page.goto(path);
+    await expect(page.locator('.lang-switch a')).toHaveCount(1);
+    await expect(page.locator('.lang-switch a')).toHaveText('EN');
+    await expect(page.locator('link[rel="alternate"][hreflang="zh-CN"]')).toHaveCount(0);
+    await expect(page.locator('link[rel="alternate"][hreflang="ja"]')).toHaveCount(0);
+  }
+});
