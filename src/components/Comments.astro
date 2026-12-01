@@ -1,12 +1,20 @@
 ---
 // Giscus maps threads by page <title>; keep these values identical to the
 // MkDocs site so existing discussions stay attached.
+import { DEFAULT_LOCALE, LOCALE_META, ui, type Locale } from '../lib/i18n';
+
+interface Props {
+  locale?: Locale;
+}
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const copy = ui(locale);
+const giscusLang = LOCALE_META[locale].giscusLang;
 ---
 <section class="comments" aria-labelledby="comments-title">
-  <h2 id="comments-title">Comments</h2>
+  <h2 id="comments-title">{copy.article.comments}</h2>
   <div class="giscus"></div>
 </section>
-<script is:inline>
+<script is:inline define:vars={{ giscusLang }}>
   (() => {
     const theme = () => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
     const attrs = {
@@ -20,7 +28,7 @@
       'data-emit-metadata': '0',
       'data-input-position': 'top',
       'data-theme': theme(),
-      'data-lang': 'en',
+      'data-lang': giscusLang,
       'data-loading': 'lazy',
     };
     const script = document.createElement('script');

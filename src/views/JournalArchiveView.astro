@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import PianoRoll from '../components/PianoRoll.astro';
+import PostList from '../components/PostList.astro';
+import Waveform from '../components/Waveform.astro';
+import { DEFAULT_LOCALE, localePath, ui, type Locale } from '../lib/i18n';
+import type { Post } from '../lib/posts';
+
+interface Props {
+  locale?: Locale;
+  year: string;
+  posts: Post[];
+}
+const { locale = DEFAULT_LOCALE, year, posts } = Astro.props;
+const copy = ui(locale);
+---
+<Base title={`${copy.sections.journal.name} ${year}`} locale={locale}>
+  <p class="eyebrow"><a href={localePath('/journal/', locale)}>{copy.sections.journal.name}</a> · {copy.sections.postsCount(posts.length)}</p>
+  <h1>{year}</h1>
+  <Waveform seed={`journal-${year}`} />
+  <PianoRoll year={Number(year)} posts={posts} />
+  <PostList section="journal" posts={posts} locale={locale} />
+</Base>

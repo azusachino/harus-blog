@@ -1,0 +1,40 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Article from '../components/Article.astro';
+import { DEFAULT_LOCALE, type Locale } from '../lib/i18n';
+import { albumHref, chapterLang, day, seriesHref, trackLength, type SeriesEntry } from '../lib/posts';
+
+interface Props {
+  locale?: Locale;
+  album: { dir: string; name: string; chapters: SeriesEntry[] };
+  chapter: SeriesEntry;
+  prev?: SeriesEntry;
+  next?: SeriesEntry;
+  number: number;
+  fallbackFrom?: Locale;
+}
+const { locale = DEFAULT_LOCALE, album, chapter, prev, next, number, fallbackFrom } = Astro.props;
+const { Content, headings } = await render(chapter);
+const link = (c?: SeriesEntry) => c && { href: seriesHref(c, locale), title: c.data.title };
+---
+<Base title={chapter.data.title} description={chapter.data.description} image={chapter.data.cover} article progress locale={locale}>
+  <Article
+    lang={chapterLang(chapter)}
+    locale={locale}
+    fallbackFrom={fallbackFrom}
+    back={{ href: albumHref(album.dir, locale), label: album.name }}
+    badge={`${String(number).padStart(2, '0')}/${String(album.chapters.length).padStart(2, '0')}`}
+    title={chapter.data.title}
+    created={day(chapter.data.created)}
+    modified={chapter.data.modified ? day(chapter.data.modified) : undefined}
+    length={trackLength(chapter.body)}
+    tags={chapter.data.tags ?? []}
+    headings={headings}
+    prev={link(prev)}
+    next={link(next)}
+    cover={chapter.data.cover ? { src: chapter.data.cover, alt: chapter.data.cover_alt } : undefined}
+  >
+    <Content />
+  </Article>
+</Base>

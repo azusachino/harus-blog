@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import Illustration from '../components/Illustration.astro';
+import { DEFAULT_LOCALE, localePath, ui, type Locale } from '../lib/i18n';
+
+interface Props {
+  locale?: Locale;
+}
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const copy = ui(locale);
+---
+<Base title={copy.notFound.title} locale={locale}>
+  <section class="lost">
+    <div class="art"><Illustration name="not-found" eager /></div>
+    <p class="badge">404</p>
+    <h1>{copy.notFound.heading}</h1>
+    <p class="muted">{copy.notFound.body}</p>
+    <p><a href={localePath('/', locale)}>← {copy.notFound.backHome}</a></p>
+    <p class="negi" aria-hidden="true" title="ネギ">🌱</p>
+  </section>
+</Base>
+
+<style>
+  .lost {
+    text-align: center;
+    padding: 1rem 0 3rem;
+  }
+
+  .lost p {
+    text-wrap: pretty;
+  }
+
+  .art {
+    max-width: 26rem;
+    margin: 0 auto 1.5rem;
+  }
+
+  .negi {
+    opacity: 0.35;
+    font-size: 0.9rem;
+  }
+</style>

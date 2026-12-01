@@ -1,0 +1,120 @@
+---
+import Base from '../layouts/Base.astro';
+import Waveform from '../components/Waveform.astro';
+import { DEFAULT_LOCALE, localePath, ui, type Locale } from '../lib/i18n';
+import { day, trackLength, type TaggedTrack } from '../lib/posts';
+
+interface Props {
+  locale?: Locale;
+  tag: string;
+  items: TaggedTrack[];
+}
+const { locale = DEFAULT_LOCALE, tag, items } = Astro.props;
+const copy = ui(locale);
+---
+<Base title={`#${tag}`} description={`#${tag}`} locale={locale}>
+  <p class="eyebrow">
+    <a href={localePath('/tags/', locale)}>{copy.tags.title}</a>
+    <span class="mono muted">{copy.sections.postsCount(items.length)}</span>
+  </p>
+  <h1>#{tag}</h1>
+  <Waveform seed={`tag-${tag}`} />
+
+  <ol class="tracks">
+    {items.map((track, i) => (
+      <li lang={track.lang}>
+        <span class="no mono">{String(items.length - i).padStart(2, '0')}</span>
+        <div class="main">
+          <a class="title" href={track.href}>{track.title}</a>
+          {track.description && <p class="desc muted">{track.description}</p>}
+        </div>
+        <span class="meta mono muted">
+          <span class="sec">{track.label}</span>
+          <time datetime={day(track.created)}>{day(track.created)}</time>
+          <span>♪ {trackLength(track.body)}</span>
+        </span>
+      </li>
+    ))}
+  </ol>
+</Base>
+
+<style>
+  .eyebrow {
+    display: flex;
+    gap: 0.8rem;
+    align-items: baseline;
+  }
+
+  .tracks {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr auto;
+    align-items: baseline;
+    gap: 0.75rem 1rem;
+    padding: 0.75rem 0.6rem;
+    border-bottom: 1px dashed var(--line);
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+  }
+
+  li:hover,
+  li:focus-within {
+    background-color: color-mix(in srgb, var(--glow) 12%, var(--surface));
+  }
+
+  .no {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  li:hover .no,
+  li:focus-within .no {
+    color: var(--accent);
+  }
+
+  .main {
+    min-width: 0;
+  }
+
+  .title {
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .title:hover {
+    color: var(--primary);
+  }
+
+  .desc {
+    margin: 0.2rem 0 0;
+    font-size: 0.88rem;
+    text-wrap: pretty;
+  }
+
+  .meta {
+    display: flex;
+    gap: 0.9rem;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  .sec {
+    color: var(--primary);
+  }
+
+  @media (max-width: 44rem) {
+    li {
+      grid-template-columns: 2.2rem 1fr;
+    }
+
+    .meta {
+      grid-column: 2;
+    }
+  }
+</style>

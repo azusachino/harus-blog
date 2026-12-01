@@ -1,9 +1,16 @@
 ---
 // Quick switcher & full-text search modal powered by Pagefind and local document index,
 // designed to match Apricot (vendor/apricot/site/src/components/HeaderControls.tsx).
+import { DEFAULT_LOCALE, ui, type Locale } from '../lib/i18n';
+
+interface Props {
+  locale?: Locale;
+}
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const copy = ui(locale);
 ---
 
-<dialog id="search-modal" class="quick-switcher" aria-label="Quick switcher">
+<dialog id="search-modal" class="quick-switcher" aria-label={copy.search.modalLabel}>
   <div class="switcher-wrapper">
     <div class="switcher-input-wrapper">
       <svg
@@ -25,26 +32,26 @@
         id="search-input"
         class="switcher-input"
         type="text"
-        aria-label="Find a document by title, tag or full text"
-        placeholder="Search titles, tags and full text…"
+        aria-label={copy.search.inputLabel}
+        placeholder={copy.search.placeholder}
         autocomplete="off"
         spellcheck="false"
       />
-      <button type="button" class="switcher-esc mono" id="search-close-btn" aria-label="Close search">
+      <button type="button" class="switcher-esc mono" id="search-close-btn" aria-label={copy.search.closeLabel}>
         <kbd>esc</kbd>
       </button>
     </div>
 
-    <div id="search-list" class="switcher-list" role="listbox" aria-label="Search results">
+    <div id="search-list" class="switcher-list" role="listbox" aria-label={copy.search.resultsLabel}>
       <div id="search-status" class="switcher-status" style="display: none;"></div>
       <div id="search-results-content"></div>
     </div>
 
     <div class="switcher-footer mono">
       <div class="switcher-footer-shortcuts">
-        <span><kbd>↑</kbd> <kbd>↓</kbd> navigate</span>
-        <span><kbd>↵</kbd> open</span>
-        <span><kbd>esc</kbd> close</span>
+        <span><kbd>↑</kbd> <kbd>↓</kbd> {copy.search.navigate}</span>
+        <span><kbd>↵</kbd> {copy.search.open}</span>
+        <span><kbd>esc</kbd> {copy.search.close}</span>
       </div>
       <div class="switcher-footer-brand">
         <span>Pagefind</span>

@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import Waveform from '../components/Waveform.astro';
+import { DEFAULT_LOCALE, localePath, ui, type Locale } from '../lib/i18n';
+import type { Post } from '../lib/posts';
+
+interface Props {
+  locale?: Locale;
+  category: string;
+  posts: Post[];
+}
+const { locale = DEFAULT_LOCALE, category, posts } = Astro.props;
+const copy = ui(locale);
+---
+<Base title={`${copy.sections.tech.name}: ${category}`} locale={locale}>
+  <p class="eyebrow"><a href={localePath('/tech/', locale)}>{copy.sections.tech.name}</a> · {copy.sections.postsCount(posts.length)}</p>
+  <h1>{category}</h1>
+  <Waveform seed={`tech-${category}`} />
+  <PostList section="tech" posts={posts} locale={locale} />
+</Base>

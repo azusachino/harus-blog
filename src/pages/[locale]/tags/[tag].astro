@@ -1,0 +1,31 @@
+---
+import TagDetailView from '../../../views/TagDetailView.astro';
+import { NON_DEFAULT_LOCALES, type Locale } from '../../../lib/i18n';
+import { taggedTracks, type TaggedTrack } from '../../../lib/posts';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const locale of NON_DEFAULT_LOCALES) {
+    const byTag = new Map<string, TaggedTrack[]>();
+    for (const track of await taggedTracks(locale)) {
+      for (const tag of track.tags) {
+        byTag.set(tag, [...(byTag.get(tag) ?? []), track]);
+      }
+    }
+    for (const [tag, items] of byTag.entries()) {
+      paths.push({
+        params: { locale, tag },
+        props: {
+          locale,
+          tag,
+          items: items.sort((a, b) => b.created.getTime() - a.created.getTime() || a.href.localeCompare(b.href)),
+        },
+      });
+    }
+  }
+  return paths;
+}
+
+const { locale, tag, items } = Astro.props;
+---
+<TagDetailView locale={locale} tag={tag} items={items} />

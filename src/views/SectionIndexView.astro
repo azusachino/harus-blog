@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import LifeShelves from '../components/LifeShelves.astro';
+import PianoRoll from '../components/PianoRoll.astro';
+import PostList from '../components/PostList.astro';
+import Waveform from '../components/Waveform.astro';
+import { DEFAULT_LOCALE, localePath, ui, type Locale } from '../lib/i18n';
+import { published, type Section } from '../lib/posts';
+
+interface Props {
+  section: Section;
+  locale?: Locale;
+}
+const { section, locale = DEFAULT_LOCALE } = Astro.props;
+const copy = ui(locale);
+const posts = await published(section, locale);
+const title = copy.sections[section].name;
+const subtitle = copy.sections[section].lead;
+const years = section === 'journal' ? [...new Set(posts.map((p) => p.data.created.getUTCFullYear()))] : [];
+const latestYear = years[0];
+const latestYearPosts = latestYear ? posts.filter((p) => p.data.created.getUTCFullYear() === latestYear) : [];
+const categories = section === 'tech' ? [...new Set(posts.flatMap((p) => p.data.categories))].sort() : [];
+---
+<Base title={title} locale={locale}>
+  <p class="eyebrow">{copy.sections.postsCount(posts.length)}</p>
+  <h1>{title}</h1>
+  <p class="muted">{subtitle}</p>
+  <Waveform seed={section} />
+
+  {(years.length > 0 || categories.length > 0 || section === 'life') && (
+    <nav class="chips" aria-label={years.length ? copy.sections.archive : categories.length ? copy.sections.categories : 'Explore'}>
+      {years.map((y) => <a href={localePath(`/journal/archive/${y}/`, locale)}>{y}</a>)}
+      {categories.map((c) => <a href={localePath(`/tech/category/${c}/`, locale)}>{c}</a>)}
+      {section === 'tech' && <a class="series" href={localePath('/tech/series/', locale)}>{copy.nav.series} →</a>}
+      {section === 'life' && <a class="series" href={localePath('/travel/', locale)}>{copy.nav.travel} →</a>}
+    </nav>
+  )}
+
+  {section === 'journal' && latestYear && <PianoRoll year={latestYear} posts={latestYearPosts} />}
+  {section === 'life' && <LifeShelves posts={posts} />}
+
+  <PostList section={section} posts={posts} locale={locale} />
+</Base>
+
+<style>
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1.2rem 0 1.5rem;
+  }
+
+  .chips a {
+    padding: 0.2rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    text-decoration: none;
+    font-size: 0.88rem;
+    white-space: nowrap;
+  }
+
+  p.muted {
+    text-wrap: pretty;
+  }
+
+  .chips a:hover {
+    border-color: var(--glow);
+  }
+
+  .chips .series {
+    border-color: var(--glow);
+  }
+</style>

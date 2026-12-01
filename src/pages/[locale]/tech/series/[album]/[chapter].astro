@@ -1,0 +1,32 @@
+---
+import SeriesChapterView from '../../../../../views/SeriesChapterView.astro';
+import { NON_DEFAULT_LOCALES } from '../../../../../lib/i18n';
+import { chapterSlug, seriesAlbums } from '../../../../../lib/posts';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const locale of NON_DEFAULT_LOCALES) {
+    for (const album of await seriesAlbums(locale)) {
+      album.localizedChapters.forEach((item, i) => {
+        const albumDir = item.chapter.id.split('/')[0];
+        paths.push({
+          params: { locale, album: albumDir, chapter: chapterSlug(item.chapter) },
+          props: {
+            locale,
+            album,
+            chapter: item.chapter,
+            prev: album.chapters[i - 1],
+            next: album.chapters[i + 1],
+            number: i + 1,
+            fallbackFrom: item.isTranslated ? undefined : item.originalLocale,
+          },
+        });
+      });
+    }
+  }
+  return paths;
+}
+
+const { locale, album, chapter, prev, next, number, fallbackFrom } = Astro.props;
+---
+<SeriesChapterView locale={locale} album={album} chapter={chapter} prev={prev} next={next} number={number} fallbackFrom={fallbackFrom} />

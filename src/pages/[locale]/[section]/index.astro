@@ -1,0 +1,10 @@
+---
+import SectionIndexView from '../../../views/SectionIndexView.astro';
+import { NON_DEFAULT_LOCALES, type Locale } from '../../../lib/i18n';
+import { SECTIONS, type Section } from '../../../lib/posts';
+
+export function getStaticPaths() {
+  return NON_DEFAULT_LOCALES.flatMap((locale) => SECTIONS.map((section) => ({ params: { locale, section } })));
+}
+---
+<SectionIndexView section={Astro.params.section as Section} locale={Astro.params.locale as Locale} />

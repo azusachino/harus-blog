@@ -1,0 +1,9 @@
+---
+import CurrentlyView from '../../views/CurrentlyView.astro';
+import { NON_DEFAULT_LOCALES, type Locale } from '../../lib/i18n';
+
+export function getStaticPaths() {
+  return NON_DEFAULT_LOCALES.map((locale) => ({ params: { locale } }));
+}
+---
+<CurrentlyView locale={Astro.params.locale as Locale} />

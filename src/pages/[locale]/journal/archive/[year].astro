@@ -1,0 +1,23 @@
+---
+import JournalArchiveView from '../../../../views/JournalArchiveView.astro';
+import { NON_DEFAULT_LOCALES, type Locale } from '../../../../lib/i18n';
+import { published } from '../../../../lib/posts';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const locale of NON_DEFAULT_LOCALES) {
+    const posts = await published('journal', locale);
+    const years = [...new Set(posts.map((p) => p.data.created.getUTCFullYear()))];
+    for (const year of years) {
+      paths.push({
+        params: { locale, year: String(year) },
+        props: { locale, posts: posts.filter((p) => p.data.created.getUTCFullYear() === year) },
+      });
+    }
+  }
+  return paths;
+}
+
+const { locale, posts } = Astro.props;
+---
+<JournalArchiveView locale={locale} year={Astro.params.year!} posts={posts} />
