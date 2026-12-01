@@ -10,17 +10,16 @@ export async function getStaticPaths() {
         params: { album: albumDir, chapter: chapterSlug(item.chapter) },
         props: {
           album,
-          chapter: item.chapter,
-          prev: album.chapters[i - 1],
-          next: album.chapters[i + 1],
+          item,
+          prev: album.localizedChapters[i - 1],
+          next: album.localizedChapters[i + 1],
           number: i + 1,
-          availableLocales: [...new Set(['en' as const, ...item.availableLocales])],
         },
       };
     }),
   );
 }
 
-const { album, chapter, prev, next, number, availableLocales } = Astro.props;
+const { album, item, prev, next, number } = Astro.props;
 ---
-<SeriesChapterView locale="en" album={album} chapter={chapter} prev={prev} next={next} number={number} availableLocales={availableLocales} />
+<SeriesChapterView locale="en" album={album} item={item} prev={prev} next={next} number={number} />

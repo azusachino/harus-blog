@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { DEFAULT_LOCALE, localePath, normalizePostLang, ui, type Locale } from './i18n';
+import { DEFAULT_LOCALE, LOCALE_META, localePath, normalizePostLang, ui, type Locale } from './i18n';
 
 export type Section = 'tech' | 'journal' | 'life';
 export const SECTIONS: Section[] = ['tech', 'journal', 'life'];
@@ -8,53 +8,88 @@ export type SeriesEntry = CollectionEntry<'series'>;
 
 const LOCALE_SUFFIX = /\.(en|zh|ja)$/;
 
-function isTranslationId(id: string): boolean {
-  return LOCALE_SUFFIX.test(id);
+function fileLocale(id: string): Locale | undefined {
+  const match = LOCALE_SUFFIX.exec(id);
+  return match ? (match[1] as Locale) : undefined;
+}
+
+type LangEntry = { id: string; body?: string; data: { lang?: string } };
+
+// Strongest evidence first: filename suffix (.en/.zh/.ja), then frontmatter `lang`,
+// then a body-text guess. A `.ja.md` dense in Han characters must never become zh-CN.
+function entryLocale(entry: LangEntry): Locale {
+  return fileLocale(entry.id) ?? normalizePostLang(entry.data.lang ?? textLang(entry.body ?? ''));
+}
+
+function entryLang(entry: LangEntry): string {
+  const fromFile = fileLocale(entry.id);
+  if (fromFile) {
+    if (entry.data.lang && normalizePostLang(entry.data.lang) === fromFile) return entry.data.lang;
+    return LOCALE_META[fromFile].htmlLang;
+  }
+  return entry.data.lang ?? textLang(entry.body ?? '');
+}
+
+export function postLocale(post: Post): Locale {
+  return entryLocale(post);
+}
+
+export function chapterLocale(chapter: SeriesEntry): Locale {
+  return entryLocale(chapter);
 }
 
 export interface ResolvedVariant<T> {
   item: T;
   primary: T;
-  isTranslated: boolean;
+  bodyLocale: Locale;
+  // Locale that owns the unprefixed URL: English when a translation exists,
+  // otherwise the language of the original file.
+  rootLocale: Locale;
+  // Prefix for this variant's URL; the root variant builds to the unprefixed path.
+  urlLocale: Locale;
+  // False when this locale has no file of its own, so no page is built for it.
+  hasOwnUrl: boolean;
   originalLocale: Locale;
   availableLocales: Locale[];
 }
 
+// Group an entry with its translations. The unsuffixed file is the original and
+// owns the unprefixed URL unless an English translation takes that slot.
 export function resolveVariants<T extends { id: string }>(
   group: T[],
   locale: Locale,
-  langOf: (entry: T) => string,
+  localeOf: (entry: T) => Locale,
 ): ResolvedVariant<T> {
-  const primary = group.find((entry) => !isTranslationId(entry.id)) ?? group[0];
+  const primary = group.find((entry) => !fileLocale(entry.id)) ?? group[0];
   const variants = new Map<Locale, T>();
-  for (const entry of group) {
-    variants.set(normalizePostLang(langOf(entry)), entry);
+  for (const entry of [primary, ...group.filter((e) => e !== primary)]) {
+    const key = localeOf(entry);
+    if (!variants.has(key)) variants.set(key, entry);
   }
-  const originalLocale = normalizePostLang(langOf(primary));
+  const originalLocale = localeOf(primary);
+  const rootLocale = variants.has(DEFAULT_LOCALE) ? DEFAULT_LOCALE : originalLocale;
   const match = variants.get(locale);
+  const item = match ?? primary;
   return {
-    item: match ?? primary,
+    item,
     primary,
-    isTranslated: Boolean(match) || originalLocale === locale,
+    bodyLocale: localeOf(item),
+    rootLocale,
+    urlLocale: locale === rootLocale ? DEFAULT_LOCALE : locale,
+    hasOwnUrl: locale !== rootLocale && Boolean(match),
     originalLocale,
-    availableLocales: [...variants.keys()],
+    availableLocales: [rootLocale, ...[...variants.keys()].filter((l) => l !== rootLocale)],
   };
 }
 
-export interface LocalizedPost {
+export interface LocalizedPost extends ResolvedVariant<Post> {
   post: Post;
-  primary: Post;
-  isTranslated: boolean;
-  originalLocale: Locale;
-  availableLocales: Locale[];
+  href: string;
 }
 
-export interface LocalizedChapter {
+export interface LocalizedChapter extends ResolvedVariant<SeriesEntry> {
   chapter: SeriesEntry;
-  primary: SeriesEntry;
-  isTranslated: boolean;
-  originalLocale: Locale;
-  availableLocales: Locale[];
+  href: string;
 }
 
 // Future-dated posts are drafts, as in the MkDocs build.
@@ -72,8 +107,11 @@ export async function publishedLocalized(section: Section, locale: Locale = DEFA
 
   const resolved: LocalizedPost[] = [];
   for (const group of groups.values()) {
-    const { item: post, primary, isTranslated, originalLocale, availableLocales } = resolveVariants(group, locale, postLang);
-    resolved.push({ post, primary, isTranslated, originalLocale, availableLocales });
+    const variant = resolveVariants(group, locale, postLocale);
+    // A non-default locale builds pages only for translations it actually has;
+    // the default (unprefixed) route always renders every post's root variant.
+    if (locale !== DEFAULT_LOCALE && !variant.hasOwnUrl) continue;
+    resolved.push({ ...variant, post: variant.item, href: href(section, variant.item, variant.urlLocale) });
   }
 
   return resolved.sort((a, b) => b.post.data.created.getTime() - a.post.data.created.getTime());
@@ -83,7 +121,7 @@ export async function published(section: Section, locale: Locale = DEFAULT_LOCAL
   return (await publishedLocalized(section, locale)).map((item) => item.post);
 }
 
-export function href(section: Section, post: Post, locale: Locale = DEFAULT_LOCALE) {
+export function href(section: Section, post: Post, locale: Locale = fileLocale(post.id) ?? DEFAULT_LOCALE) {
   return localePath(`/${section}/${post.data.slug}/`, locale);
 }
 
@@ -106,15 +144,15 @@ export function day(date: Date) {
   return date.toISOString().slice(0, 10);
 }
 
-// Article language for the `lang` attribute: frontmatter `lang` wins,
-// otherwise guess from the body: more kana than Han -> ja (Chinese posts
-// quoting Japanese lyrics stay zh-CN), mostly Han -> zh-CN.
+// Article language for the `lang` attribute: filename suffix wins, then
+// frontmatter `lang`, otherwise guess from the body: more kana than Han -> ja
+// (Chinese posts quoting Japanese lyrics stay zh-CN), mostly Han -> zh-CN.
 export function postLang(post: Post) {
-  return post.data.lang ?? textLang(post.body ?? '');
+  return entryLang(post);
 }
 
 export function chapterLang(chapter: SeriesEntry) {
-  return chapter.data.lang ?? textLang(chapter.body ?? '');
+  return entryLang(chapter);
 }
 
 export function textLang(body: string) {
@@ -191,22 +229,25 @@ export async function seriesAlbums(locale: Locale = DEFAULT_LOCALE) {
     .map(([dir, bySlug], idx) => {
       const resolvedChapters: LocalizedChapter[] = [];
       for (const group of bySlug.values()) {
-        const { item: chapter, primary, isTranslated, originalLocale, availableLocales } = resolveVariants(group, locale, chapterLang);
-        resolvedChapters.push({ chapter, primary, isTranslated, originalLocale, availableLocales });
+        const variant = resolveVariants(group, locale, chapterLocale);
+        if (locale !== DEFAULT_LOCALE && !variant.hasOwnUrl) continue;
+        resolvedChapters.push({ ...variant, chapter: variant.item, href: seriesHref(variant.item, variant.urlLocale) });
       }
       const list = resolvedChapters.map((r) => r.chapter);
       const totalSeconds = list.reduce((sum, c) => sum + trackSeconds(c.body), 0);
+      const first = list[0];
       return {
         dir,
         disc: idx + 1,
         // "K8S学习笔记 01 - 初见" -> "K8S学习笔记"
-        name: list[0].data.title.replace(/\s*\d+\s*-.*$/, ''),
-        description: copy.series.descriptions[dir] ?? list[0].data.description ?? '',
+        name: first?.data.title.replace(/\s*\d+\s*-.*$/, '') ?? dir,
+        description: copy.series.descriptions[dir] ?? first?.data.description ?? '',
         totalLength: formatSeconds(totalSeconds),
         chapters: list,
         localizedChapters: resolvedChapters,
       };
-    });
+    })
+    .filter((album) => album.chapters.length > 0);
 }
 
 export async function seriesShelves(locale: Locale = DEFAULT_LOCALE) {
@@ -248,7 +289,7 @@ export function albumHref(dir: string, locale: Locale = DEFAULT_LOCALE) {
   return localePath(`/tech/series/${dir}/`, locale);
 }
 
-export function seriesHref(c: { id: string; data: { slug?: string } }, locale: Locale = DEFAULT_LOCALE) {
+export function seriesHref(c: { id: string; data: { slug?: string } }, locale: Locale = fileLocale(c.id) ?? DEFAULT_LOCALE) {
   return localePath(`/tech/series/${c.id.split('/')[0]}/${chapterSlug(c)}/`, locale);
 }
 
@@ -273,11 +314,11 @@ export async function taggedTracks(locale: Locale = DEFAULT_LOCALE): Promise<Tag
   };
   const tracks: TaggedTrack[] = [];
   for (const section of SECTIONS) {
-    for (const { post: p } of await publishedLocalized(section, locale)) {
+    for (const { post: p, href: postHref } of await publishedLocalized(section, locale)) {
       tracks.push({
         tags: p.data.tags ?? [],
         title: p.data.title,
-        href: href(section, p, locale),
+        href: postHref,
         label: names[section],
         created: p.data.created,
         description: p.data.description,
@@ -287,11 +328,11 @@ export async function taggedTracks(locale: Locale = DEFAULT_LOCALE): Promise<Tag
     }
   }
   for (const album of await seriesAlbums(locale)) {
-    for (const c of album.chapters) {
+    for (const { chapter: c, href: chapterHref } of album.localizedChapters) {
       tracks.push({
         tags: c.data.tags ?? [],
         title: c.data.title,
-        href: seriesHref(c, locale),
+        href: chapterHref,
         label: copy.series.chapterLabel,
         created: c.data.created,
         description: c.data.description,

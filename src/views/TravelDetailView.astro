@@ -43,7 +43,7 @@ const mementos = trip.data.features
   .sort((a: any, b: any) => a.seq - b.seq);
 ---
 
-<Base title={p.title} description={`${p.title} — ${p.place}, ${p.country}`} article locale={locale}>
+<Base title={p.title} description={`${p.title} — ${p.place}, ${p.country}`} article locale={locale} availableLocales={[DEFAULT_LOCALE]}>
   <nav class="breadcrumb" aria-label="Breadcrumb">
     <a href={localePath('/travel/', locale)}>{copy.travel.backToTravel}</a>
     <span class="sep" aria-hidden="true">/</span>

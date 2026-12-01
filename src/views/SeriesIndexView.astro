@@ -99,7 +99,7 @@ const FEATURED_PER_SHELF = 3;
               <ol class="spine-list">
                 {overflowAlbums.map((album) => (
                   <li>
-                    <a class="spine-row" href={albumHref(album.dir)}>
+                    <a class="spine-row" href={albumHref(album.dir, locale)}>
                       <span class="spine-disc mono">DISC {String(album.disc).padStart(2, '0')}</span>
                       <span class="spine-name">{album.name}</span>
                       {album.description && <span class="spine-desc muted">{album.description}</span>}

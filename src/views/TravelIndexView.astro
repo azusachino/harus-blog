@@ -188,7 +188,7 @@ const TRIP_METADATA: Record<
                 </div>
 
                 <h3 class="card-title">
-                  <a href={localePath(`/travel/${p.slug}/`, locale)}>{p.title}</a>
+                  <a href={localePath(`/travel/${p.slug}/`, DEFAULT_LOCALE)}>{p.title}</a>
                 </h3>
 
                 <div class="card-meta mono muted">
@@ -231,7 +231,7 @@ const TRIP_METADATA: Record<
                   <span class="preview-heading mono">FIELD MEMENTOS ({mementos.length})</span>
                   <div class="chips-row">
                     {mementos.map((m: any) => (
-                      <a href={localePath(`/travel/${p.slug}/#memento-${m.id}`, locale)} class="memento-preview-chip">
+                      <a href={localePath(`/travel/${p.slug}/#memento-${m.id}`, DEFAULT_LOCALE)} class="memento-preview-chip">
                         <span class="chip-num mono">{m.properties?.seq}</span>
                         <span class="chip-text">{m.properties?.title}</span>
                       </a>

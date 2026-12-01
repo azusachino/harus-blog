@@ -15,7 +15,9 @@ const { locale = DEFAULT_LOCALE } = Astro.props;
 const copy = ui(locale);
 
 const lists = await Promise.all(SECTIONS.map(async (s) => ({ section: s, posts: await published(s, locale) })));
+// A locale with no translated post yet has nothing to feature.
 const latest = lists
+  .filter(({ posts }) => posts.length > 0)
   .map(({ section, posts }) => ({ section, post: posts[0] }))
   .sort((a, b) => b.post.data.created.getTime() - a.post.data.created.getTime())[0];
 // One entry per section for the Home strip.
@@ -39,14 +41,16 @@ const names = {
     <Illustration name="hero" eager />
   </section>
 
-  <a class="release card" href={href(latest.section, latest.post, locale)}>
-    <div class="release-header">
-      <span class="release-pill mono">{copy.home.newRelease} · {names[latest.section]}</span>
-      <span class="mono muted release-meta">{day(latest.post.data.created)} · ♪ {trackLength(latest.post.body)}</span>
-    </div>
-    <span class="title">{latest.post.data.title}</span>
-    <Waveform seed={latest.post.data.title} bars={48} />
-  </a>
+  {latest && (
+    <a class="release card" href={href(latest.section, latest.post, locale)}>
+      <div class="release-header">
+        <span class="release-pill mono">{copy.home.newRelease} · {names[latest.section]}</span>
+        <span class="mono muted release-meta">{day(latest.post.data.created)} · ♪ {trackLength(latest.post.body)}</span>
+      </div>
+      <span class="title">{latest.post.data.title}</span>
+      <Waveform seed={latest.post.data.title} bars={48} />
+    </a>
+  )}
 
   <div class="sections">
     {lists.map(({ section, posts }) => (

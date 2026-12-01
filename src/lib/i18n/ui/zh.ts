@@ -1,4 +1,3 @@
-import { LOCALE_META } from '../locales';
 import type { UiCopy } from './types';
 
 // Chinese copy. `lang` frontmatter wins for post content; this is UI chrome only.
@@ -76,8 +75,6 @@ export const zh: UiCopy = {
     previousTrack: '← 上一篇',
     nextTrack: '下一篇 →',
     comments: '评论',
-    fallbackNotice: (orig) =>
-      `本文暂无中文版本，以下为原文（${LOCALE_META[orig].label}）。`,
     moreNav: '更多',
   },
   search: {

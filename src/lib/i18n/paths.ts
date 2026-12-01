@@ -31,9 +31,9 @@ export function localePath(path: string, locale: Locale): string {
   return clean === '/' ? `/${locale}/` : `/${locale}${clean}`;
 }
 
-export function switchLocalePath(pathname: string, targetLocale: Locale): string {
+export function switchLocalePath(pathname: string, targetLocale: Locale, rootLocale: Locale = DEFAULT_LOCALE): string {
   const { path } = stripLocalePrefix(pathname);
-  return localePath(path, targetLocale);
+  return localePath(path, targetLocale === rootLocale ? DEFAULT_LOCALE : targetLocale);
 }
 
 // Pages that exist once per non-default locale (home, about, cv, ...) build one

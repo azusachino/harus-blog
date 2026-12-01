@@ -1,5 +1,3 @@
-import { LOCALE_META, type Locale } from '../locales';
-
 // English copy — the source of truth: UiCopy is derived from this object.
 const shelves: Record<string, { title: string; subtitle: string }> = {
   systems: { title: 'Systems & Networking', subtitle: 'Network protocols, from the browser to the wire' },
@@ -80,8 +78,6 @@ export const en = {
     previousTrack: '← previous track',
     nextTrack: 'next track →',
     comments: 'Comments',
-    fallbackNotice: (orig: Locale) =>
-      `This post is not yet available in English — showing the original (${LOCALE_META[orig].label}).`,
     moreNav: 'More',
   },
   search: {

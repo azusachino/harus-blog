@@ -26,7 +26,11 @@ const post = z.object({
 
 const posts = (dir: string) =>
   defineCollection({
-    loader: glob({ base: `docs/${dir}/posts`, pattern: '**/*.md' }),
+    loader: glob({
+      base: `docs/${dir}/posts`,
+      pattern: '**/*.md',
+      generateId: ({ entry }) => entry.replace(/\.md$/, ''),
+    }),
     schema: post,
   });
 

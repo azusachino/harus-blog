@@ -1,4 +1,3 @@
-import { LOCALE_META } from '../locales';
 import type { UiCopy } from './types';
 
 // Japanese copy.
@@ -76,8 +75,6 @@ export const ja: UiCopy = {
     previousTrack: '← 前の記事',
     nextTrack: '次の記事 →',
     comments: 'コメント',
-    fallbackNotice: (orig) =>
-      `この記事の日本語版はまだありません。原文（${LOCALE_META[orig].label}）を表示しています。`,
     moreNav: 'もっと見る',
   },
   search: {

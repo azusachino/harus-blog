@@ -5,12 +5,15 @@ import Base from '../layouts/Base.astro';
 import Illustration from '../components/Illustration.astro';
 import Waveform from '../components/Waveform.astro';
 import { DEFAULT_LOCALE, LOCALE_META, localePath, ui, type Locale } from '../lib/i18n';
+import { publishedLocalized, type Section } from '../lib/posts';
 
 interface Props {
   locale?: Locale;
 }
 const { locale = DEFAULT_LOCALE } = Astro.props;
 const copy = ui(locale);
+const postHref = async (section: Section, slug: string) =>
+  (await publishedLocalized(section, locale)).find((p) => p.post.data.slug === slug)?.href ?? `/${section}/${slug}/`;
 
 const role = {
   before: {
@@ -41,9 +44,9 @@ const outside = [
   {
     kind: copy.about.outsideKinds.concerts,
     items: [
-      { text: 'Magical Mirai 2026', href: localePath('/journal/month-refresh-2026-08/', locale) },
-      { text: '初音ミクシンフォニー2025', href: localePath('/life/miku-symphony-2025/', locale) },
-      { text: 'ヨルシカ 盗作再演', href: localePath('/life/yorushika-live-2025-09-30/', locale) },
+      { text: 'Magical Mirai 2026', href: await postHref('journal', 'month-refresh-2026-08') },
+      { text: '初音ミクシンフォニー2025', href: await postHref('life', 'miku-symphony-2025') },
+      { text: 'ヨルシカ 盗作再演', href: await postHref('life', 'yorushika-live-2025-09-30') },
     ],
   },
   { kind: copy.about.outsideKinds.playing, items: ['MAIMAI', 'Genshin Impact', 'Wuthering Waves', 'Arknights: Endfield'] },

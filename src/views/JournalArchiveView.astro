@@ -18,6 +18,6 @@ const copy = ui(locale);
   <p class="eyebrow"><a href={localePath('/journal/', locale)}>{copy.sections.journal.name}</a> · {copy.sections.postsCount(posts.length)}</p>
   <h1>{year}</h1>
   <Waveform seed={`journal-${year}`} />
-  <PianoRoll year={Number(year)} posts={posts} />
+  <PianoRoll year={Number(year)} posts={posts} locale={locale} />
   <PostList section="journal" posts={posts} locale={locale} />
 </Base>

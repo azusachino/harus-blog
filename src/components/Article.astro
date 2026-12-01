@@ -17,7 +17,6 @@ interface Link {
 interface Props {
   lang: string;
   locale?: Locale;
-  fallbackFrom?: Locale;
   back: { href: string; label: string };
   badge?: string;
   title: string;
@@ -34,7 +33,6 @@ interface Props {
 const {
   lang,
   locale: propLocale,
-  fallbackFrom,
   back,
   badge,
   title,
@@ -74,11 +72,6 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 
   <div class="layout">
     <div class="prose">
-      {fallbackFrom && (
-        <p class="lang-fallback muted" data-pagefind-ignore>
-          {copy.article.fallbackNotice(fallbackFrom)}
-        </p>
-      )}
       {cover && <img class="post-cover" src={encodeURI(cover.src)} alt={cover.alt ?? ''} />}
       <slot />
     </div>
@@ -138,15 +131,6 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
   .meta .tag:hover {
     color: var(--primary);
     text-decoration: underline;
-  }
-
-  .lang-fallback {
-    font-size: 0.85rem;
-    padding: 0.65rem 0.9rem;
-    border-left: 3px solid var(--glow);
-    background: color-mix(in srgb, var(--glow) 8%, var(--surface));
-    border-radius: 4px;
-    margin: 0 0 1.5rem;
   }
 
   header .eyebrow {

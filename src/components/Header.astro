@@ -5,8 +5,11 @@ import { DEFAULT_LOCALE, LOCALE_META, LOCALES, localePath, switchLocalePath, ui,
 
 interface Props {
   locale?: Locale;
+  availableLocales?: readonly Locale[];
+  rootLocale?: Locale;
 }
-const { locale = DEFAULT_LOCALE } = Astro.props;
+const { locale = DEFAULT_LOCALE, availableLocales = LOCALES, rootLocale = locale } = Astro.props;
+const activeLocale = locale === DEFAULT_LOCALE ? rootLocale : locale;
 const copy = ui(locale);
 const homeHref = localePath('/', locale);
 const nav = getNav(locale).filter((n) => n.href !== homeHref).map((n) => [n.label, n.href] as const);
@@ -27,11 +30,11 @@ const active = nav.map(([, to]) => to).filter((to) => path.startsWith(to)).sort(
     </nav>
     <div class="np-slot"><NowPlaying /></div>
     <div class="lang-switch mono" role="group" aria-label={copy.header.languageLabel}>
-      {LOCALES.map((loc) => (
+      {availableLocales.map((loc) => (
         <a
-          href={switchLocalePath(path, loc)}
+          href={switchLocalePath(path, loc, rootLocale)}
           hreflang={LOCALE_META[loc].htmlLang}
-          aria-current={loc === locale ? 'true' : undefined}
+          aria-current={loc === activeLocale ? 'true' : undefined}
           data-lang-switch={loc}
         >{LOCALE_META[loc].shortLabel}</a>
       ))}

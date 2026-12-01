@@ -36,8 +36,8 @@ const categories = section === 'tech' ? [...new Set(posts.flatMap((p) => p.data.
     </nav>
   )}
 
-  {section === 'journal' && latestYear && <PianoRoll year={latestYear} posts={latestYearPosts} />}
-  {section === 'life' && <LifeShelves posts={posts} />}
+  {section === 'journal' && latestYear && <PianoRoll year={latestYear} posts={latestYearPosts} locale={locale} />}
+  {section === 'life' && <LifeShelves posts={posts} locale={locale} />}
 
   <PostList section={section} posts={posts} locale={locale} />
 </Base>
