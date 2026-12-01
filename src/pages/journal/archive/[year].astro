@@ -1,27 +1,17 @@
 ---
-// Journal by year, at the same URLs as the MkDocs archive.
-import Base from '../../../layouts/Base.astro';
-import PianoRoll from '../../../components/PianoRoll.astro';
-import PostList from '../../../components/PostList.astro';
-import Waveform from '../../../components/Waveform.astro';
-import { published } from '../../../lib/posts';
+import JournalArchiveView from '../../../views/JournalArchiveView.astro';
+import { DEFAULT_LOCALE } from '../../../lib/i18n';
+import { journalArchiveListings } from '../../../lib/posts';
 
 export async function getStaticPaths() {
-  const posts = await published('journal');
-  const years = [...new Set(posts.map((p) => p.data.created.getUTCFullYear()))];
-  return years.map((year) => ({
-    params: { year: String(year) },
-    props: { posts: posts.filter((p) => p.data.created.getUTCFullYear() === year) },
-  }));
+  return (await journalArchiveListings())
+    .filter((entry) => entry.locale === DEFAULT_LOCALE)
+    .map((entry) => ({
+      params: { year: entry.key },
+      props: { posts: entry.value, availableLocales: entry.availableLocales },
+    }));
 }
 
-const { posts } = Astro.props;
-const { year } = Astro.params;
+const { posts, availableLocales } = Astro.props;
 ---
-<Base title={`Journal ${year}`}>
-  <p class="eyebrow"><a href="/journal/">Journal</a> · {posts.length} tracks</p>
-  <h1>{year}</h1>
-  <Waveform seed={`journal-${year}`} />
-  <PianoRoll year={Number(year)} posts={posts} />
-  <PostList section="journal" posts={posts} />
-</Base>
+<JournalArchiveView locale="en" year={Astro.params.year!} posts={posts} availableLocales={availableLocales} />

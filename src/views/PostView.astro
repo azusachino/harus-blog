@@ -1,0 +1,51 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Article from '../components/Article.astro';
+import { DEFAULT_LOCALE, localePath, ui, type Locale } from '../lib/i18n';
+import { day, postLang, trackLength, type LocalizedPost, type Section } from '../lib/posts';
+
+interface Props {
+  locale?: Locale;
+  section: Section;
+  item: LocalizedPost;
+  newer?: LocalizedPost;
+  older?: LocalizedPost;
+  number: number;
+}
+const { locale = DEFAULT_LOCALE, section, item, newer, older, number } = Astro.props;
+const post = item.post;
+const copy = ui(locale);
+const { Content, headings } = await render(post);
+const link = (p?: LocalizedPost) => p && { href: p.href, title: p.post.data.title };
+---
+<Base
+  title={post.data.title}
+  description={post.data.description}
+  image={post.data.cover}
+  article
+  progress
+  locale={locale}
+  availableLocales={item.availableLocales}
+  rootLocale={item.rootLocale}
+  htmlLang={postLang(post)}
+>
+  <Article
+    lang={postLang(post)}
+    locale={locale}
+    back={{ href: localePath(`/${section}/`, locale), label: copy.sections[section].name }}
+    badge={`#${String(number).padStart(3, '0')}`}
+    title={post.data.title}
+    created={day(post.data.created)}
+    modified={post.data.modified ? day(post.data.modified) : undefined}
+    length={trackLength(post.body)}
+    tags={[...post.data.categories, ...(post.data.tags ?? [])]}
+    headings={headings}
+    prev={link(older)}
+    next={link(newer)}
+    comments={post.data.comments}
+    cover={post.data.cover ? { src: post.data.cover, alt: post.data.cover_alt } : undefined}
+  >
+    <Content />
+  </Article>
+</Base>

@@ -2,12 +2,14 @@
 // Curated shelves for /life/: Live & Concerts (with the Magical Mirai theme
 // anthology strip), Bookshelf (real jacket covers), and Essays.
 import { getCollection } from 'astro:content';
+import { DEFAULT_LOCALE, type Locale } from '../lib/i18n';
 import { day, href, trackLength, type Post } from '../lib/posts';
 
 interface Props {
   posts: Post[];
+  locale?: Locale;
 }
-const { posts } = Astro.props;
+const { posts, locale = DEFAULT_LOCALE } = Astro.props;
 
 const isBook = (p: Post) => Boolean(p.data.cover?.startsWith('/assets/book/'));
 const isConcert = (p: Post) => /symphony|live|concert|mirai/i.test(p.data.slug);
@@ -33,7 +35,7 @@ const tickets = [
     date: day(post.data.created),
     title: post.data.title,
     note: post.data.description,
-    href: href('life', post),
+    href: href('life', post, locale),
     cover: post.data.cover,
     alt: post.data.cover_alt ?? post.data.title,
   })),
@@ -101,7 +103,7 @@ const mirai = (await getCollection('magicalMirai')).sort((a, b) => b.id.localeCo
     <ul class="book-grid">
       {books.map((post) => (
         <li class="book-card">
-          <a href={href('life', post)}>
+          <a href={href('life', post, locale)}>
             {post.data.cover && (
               <img src={post.data.cover} alt={post.data.cover_alt ?? post.data.title} loading="lazy" />
             )}
@@ -121,7 +123,7 @@ const mirai = (await getCollection('magicalMirai')).sort((a, b) => b.id.localeCo
     <ul class="essay-list">
       {essays.map((post) => (
         <li>
-          <a href={href('life', post)} class="essay-title">{post.data.title}</a>
+          <a href={href('life', post, locale)} class="essay-title">{post.data.title}</a>
           {post.data.description && <p class="desc muted">{post.data.description}</p>}
           <p class="mono muted meta">{day(post.data.created)} · ♪ {trackLength(post.body)}</p>
         </li>

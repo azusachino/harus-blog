@@ -1,0 +1,7 @@
+---
+import CurrentlyView from '../../views/CurrentlyView.astro';
+import { localePaths, toLocale } from '../../lib/i18n';
+
+export const getStaticPaths = localePaths;
+---
+<CurrentlyView locale={toLocale(Astro.params.locale)} />

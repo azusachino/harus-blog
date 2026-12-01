@@ -1,0 +1,7 @@
+---
+import TagsIndexView from '../../../views/TagsIndexView.astro';
+import { localePaths, toLocale } from '../../../lib/i18n';
+
+export const getStaticPaths = localePaths;
+---
+<TagsIndexView locale={toLocale(Astro.params.locale)} />

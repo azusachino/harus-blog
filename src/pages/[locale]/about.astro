@@ -1,0 +1,7 @@
+---
+import AboutView from '../../views/AboutView.astro';
+import { localePaths, toLocale } from '../../lib/i18n';
+
+export const getStaticPaths = localePaths;
+---
+<AboutView locale={toLocale(Astro.params.locale)} />

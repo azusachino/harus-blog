@@ -1,3 +1,5 @@
+import { DEFAULT_LOCALE, localePath, ui, type Locale } from './i18n';
+
 // Site-wide constants shared by the layout, header and feed.
 export const SITE = {
   title: 'Idealistic Daydreamer',
@@ -7,17 +9,22 @@ export const SITE = {
 };
 
 // Main navigation, in display order.
-export const NAV = [
-  { label: 'Home', href: '/' },
-  { label: 'Tech', href: '/tech/' },
-  { label: 'Series', href: '/tech/series/' },
-  { label: 'Journal', href: '/journal/' },
-  { label: 'Life', href: '/life/' },
-  { label: 'Travel', href: '/travel/' },
-  { label: 'Currently', href: '/currently/' },
-  { label: 'About', href: '/about/' },
-  { label: 'CV', href: '/cv/' },
-];
+export function getNav(locale: Locale = DEFAULT_LOCALE) {
+  const copy = ui(locale);
+  return [
+    { label: copy.nav.home, href: localePath('/', locale) },
+    { label: copy.nav.tech, href: localePath('/tech/', locale) },
+    { label: copy.nav.series, href: localePath('/tech/series/', locale) },
+    { label: copy.nav.journal, href: localePath('/journal/', locale) },
+    { label: copy.nav.life, href: localePath('/life/', locale) },
+    { label: copy.nav.travel, href: localePath('/travel/', locale) },
+    { label: copy.nav.currently, href: localePath('/currently/', locale) },
+    { label: copy.nav.about, href: localePath('/about/', locale) },
+    { label: copy.nav.cv, href: localePath('/cv/', locale) },
+  ];
+}
+
+export const NAV = getNav(DEFAULT_LOCALE);
 
 // Palette "tracks": the same layout, repainted. Values live in global.css
 // under [data-palette]; every one is contrast-checked in both modes.

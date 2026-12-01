@@ -1,0 +1,49 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Article from '../components/Article.astro';
+import { DEFAULT_LOCALE, type Locale } from '../lib/i18n';
+import { albumHref, chapterLang, day, trackLength, type LocalizedChapter } from '../lib/posts';
+
+interface Props {
+  locale?: Locale;
+  album: { dir: string; name: string; localizedChapters: LocalizedChapter[] };
+  item: LocalizedChapter;
+  prev?: LocalizedChapter;
+  next?: LocalizedChapter;
+  number: number;
+}
+const { locale = DEFAULT_LOCALE, album, item, prev, next, number } = Astro.props;
+const chapter = item.chapter;
+const { Content, headings } = await render(chapter);
+const link = (c?: LocalizedChapter) => c && { href: c.href, title: c.chapter.data.title };
+---
+<Base
+  title={chapter.data.title}
+  description={chapter.data.description}
+  image={chapter.data.cover}
+  article
+  progress
+  locale={locale}
+  availableLocales={item.availableLocales}
+  rootLocale={item.rootLocale}
+  htmlLang={chapterLang(chapter)}
+>
+  <Article
+    lang={chapterLang(chapter)}
+    locale={locale}
+    back={{ href: albumHref(album.dir, locale), label: album.name }}
+    badge={`${String(number).padStart(2, '0')}/${String(album.localizedChapters.length).padStart(2, '0')}`}
+    title={chapter.data.title}
+    created={day(chapter.data.created)}
+    modified={chapter.data.modified ? day(chapter.data.modified) : undefined}
+    length={trackLength(chapter.body)}
+    tags={chapter.data.tags ?? []}
+    headings={headings}
+    prev={link(prev)}
+    next={link(next)}
+    cover={chapter.data.cover ? { src: chapter.data.cover, alt: chapter.data.cover_alt } : undefined}
+  >
+    <Content />
+  </Article>
+</Base>

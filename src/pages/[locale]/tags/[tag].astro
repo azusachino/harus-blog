@@ -1,0 +1,22 @@
+---
+import TagDetailView from '../../../views/TagDetailView.astro';
+import { DEFAULT_LOCALE } from '../../../lib/i18n';
+import { tagListings } from '../../../lib/posts';
+
+export async function getStaticPaths() {
+  return (await tagListings())
+    .filter((entry) => entry.locale !== DEFAULT_LOCALE)
+    .map((entry) => ({
+      params: { locale: entry.locale, tag: entry.key },
+      props: {
+        locale: entry.locale,
+        tag: entry.key,
+        items: entry.value,
+        availableLocales: entry.availableLocales,
+      },
+    }));
+}
+
+const { locale, tag, items, availableLocales } = Astro.props;
+---
+<TagDetailView locale={locale} tag={tag} items={items} availableLocales={availableLocales} />

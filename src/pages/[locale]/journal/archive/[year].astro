@@ -1,0 +1,17 @@
+---
+import JournalArchiveView from '../../../../views/JournalArchiveView.astro';
+import { DEFAULT_LOCALE } from '../../../../lib/i18n';
+import { journalArchiveListings } from '../../../../lib/posts';
+
+export async function getStaticPaths() {
+  return (await journalArchiveListings())
+    .filter((entry) => entry.locale !== DEFAULT_LOCALE)
+    .map((entry) => ({
+      params: { locale: entry.locale, year: entry.key },
+      props: { locale: entry.locale, posts: entry.value, availableLocales: entry.availableLocales },
+    }));
+}
+
+const { locale, posts, availableLocales } = Astro.props;
+---
+<JournalArchiveView locale={locale} year={Astro.params.year!} posts={posts} availableLocales={availableLocales} />

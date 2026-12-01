@@ -1,0 +1,31 @@
+---
+import PostView from '../../../views/PostView.astro';
+import { NON_DEFAULT_LOCALES, type Locale } from '../../../lib/i18n';
+import { publishedLocalized, SECTIONS } from '../../../lib/posts';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const locale of NON_DEFAULT_LOCALES) {
+    for (const section of SECTIONS) {
+      const items = await publishedLocalized(section, locale);
+      items.forEach((item, i) => {
+        paths.push({
+          params: { locale, section, slug: item.post.data.slug },
+          props: {
+            locale,
+            section,
+            item,
+            newer: items[i - 1],
+            older: items[i + 1],
+            number: items.length - i,
+          },
+        });
+      });
+    }
+  }
+  return paths;
+}
+
+const { locale, section, item, newer, older, number } = Astro.props;
+---
+<PostView locale={locale} section={section} item={item} newer={newer} older={older} number={number} />

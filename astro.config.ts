@@ -36,6 +36,13 @@ function pagefindIntegration(): AstroIntegration {
 
 export default defineConfig({
   site: 'https://azusachino.com',
+  i18n: {
+    defaultLocale: 'en',
+    locales: ['en', 'zh', 'ja'],
+    routing: {
+      prefixDefaultLocale: false,
+    },
+  },
   // Links are written with a trailing slash and pages build to dir/index.html
   // (the URLs the MkDocs site had); 'ignore' also accepts the slash-less form,
   // so a typo still lands on the 404 page instead of the framework's error page.

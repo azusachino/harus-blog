@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Search from '../components/Search.astro';
 import Call from '../components/Call.astro';
 import { PALETTES, SITE } from '../lib/site';
+import { DEFAULT_LOCALE, LOCALE_META, LOCALES, localeFromPathname, localePath, switchLocalePath, ui, type Locale } from '../lib/i18n';
 import '../styles/global.css';
 
 interface Props {
@@ -12,25 +13,49 @@ interface Props {
   image?: string;
   article?: boolean;
   progress?: boolean;
+  locale?: Locale;
+  availableLocales?: readonly Locale[];
+  rootLocale?: Locale;
+  htmlLang?: string;
 }
-const { title, description, image, article = false, progress = false } = Astro.props;
+const {
+  title,
+  description,
+  image,
+  article = false,
+  progress = false,
+  locale: propLocale,
+  availableLocales = LOCALES,
+  rootLocale,
+  htmlLang,
+} = Astro.props;
+const locale = propLocale ?? localeFromPathname(Astro.url.pathname);
+const copy = ui(locale);
+const meta = LOCALE_META[locale];
 // Same "<page> - <site>" format as Material: Giscus maps comments by title.
 const full = title === SITE.title ? SITE.title : `${title} - ${SITE.title}`;
+// Every page now exists at one URL, so canonical is always the page itself.
 const canonicalURL = new URL(Astro.url.pathname, SITE.url);
+const canonicalRoot = rootLocale ?? locale;
 const metaDesc = description || SITE.description;
 const metaImage = image ? new URL(image, SITE.url).href : new URL('/apple-touch-icon.png', SITE.url).href;
 ---
 <!doctype html>
-<html lang="en">
+<html lang={htmlLang ?? meta.htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{full}</title>
     <meta name="description" content={metaDesc} />
     <link rel="canonical" href={canonicalURL} />
+    {availableLocales.map((loc) => (
+      <link rel="alternate" hreflang={LOCALE_META[loc].htmlLang} href={new URL(switchLocalePath(Astro.url.pathname, loc, canonicalRoot), SITE.url)} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={new URL(switchLocalePath(Astro.url.pathname, DEFAULT_LOCALE), SITE.url)} />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:locale" content={meta.ogLocale} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={metaDesc} />
@@ -100,29 +125,28 @@ const metaImage = image ? new URL(image, SITE.url).href : new URL('/apple-touch-
   </head>
   <body>
     {progress && <div class="piano-progress" aria-hidden="true"></div>}
-    <Header />
+    <Header locale={locale} availableLocales={availableLocales} rootLocale={canonicalRoot} />
     <main>
       <slot />
     </main>
     <footer class="site-footer">
       <Call />
       <p class="sign mono">♪ {SITE.title} · {SITE.author}</p>
-      <nav class="links mono" aria-label="Elsewhere">
-        <a href="/travel/">Travel</a>
-        <a href="/tags/">Tags</a>
-        <a href="/cv/">CV</a>
+      <nav class="links mono" aria-label={copy.footer.elsewhere}>
+        <a href={localePath('/travel/', locale)}>{copy.footer.travel}</a>
+        <a href={localePath('/tags/', locale)}>{copy.footer.tags}</a>
+        <a href={localePath('/cv/', locale)}>{copy.footer.cv}</a>
         <a href="https://github.com/azusachino">GitHub</a>
         <a href="https://twitter.com/azusachino">X</a>
         <a href="https://iroha.azusachino.com">iroha</a>
-        <a href="/rss.xml">RSS</a>
+        <a href="/rss.xml">{copy.footer.rss}</a>
       </nav>
       <p class="credit">
-        Miku illustrations are AI-generated (ChatGPT) fan art of Hatsune Miku, a character by Crypton Future Media, Inc.,
-        made under the <a href="https://piapro.jp/license/pcl">Piapro Character License</a>. Not an official work.
+        {copy.footer.credit} <a href="https://piapro.jp/license/pcl">Piapro Character License</a>
       </p>
     </footer>
     <BackToTop />
-    <Search />
+    <Search locale={locale} />
     <script is:inline data-astro-rerun>
       // Favicon and browser theme color follow the palette and mode: the same
       // "ID" mark as public/favicon.svg, repainted with the current --glow.

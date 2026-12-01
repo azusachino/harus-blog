@@ -1,13 +1,15 @@
 ---
 // DAW piano-roll view for a single journal year: 53 weekly columns across
 // three lanes (review, refresh, weekly). Pure CSS grid, zero client libraries.
+import { DEFAULT_LOCALE, type Locale } from '../lib/i18n';
 import { day, href, trackLength, type Post } from '../lib/posts';
 
 interface Props {
   year: number;
   posts: Post[];
+  locale?: Locale;
 }
-const { year, posts } = Astro.props;
+const { year, posts, locale = DEFAULT_LOCALE } = Astro.props;
 
 type LaneId = 'review' | 'refresh' | 'weekly';
 const LANES: { id: LaneId; label: string; span: number }[] = [
@@ -49,7 +51,7 @@ const notes = [...posts]
       title: post.data.title,
       date: day(post.data.created),
       len,
-      url: href('journal', post),
+      url: href('journal', post, locale),
     };
   });
 

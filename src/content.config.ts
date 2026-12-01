@@ -26,7 +26,11 @@ const post = z.object({
 
 const posts = (dir: string) =>
   defineCollection({
-    loader: glob({ base: `docs/${dir}/posts`, pattern: '**/*.md' }),
+    loader: glob({
+      base: `docs/${dir}/posts`,
+      pattern: '**/*.md',
+      generateId: ({ entry }) => entry.replace(/\.md$/, ''),
+    }),
     schema: post,
   });
 
@@ -89,6 +93,7 @@ const series = defineCollection({
     tags: z.array(z.string().regex(/^[a-z0-9-]+$/, 'tags must be lowercase')).optional(),
     // URL segment override; keeps a published URL when the file is renumbered.
     slug: z.string().optional(),
+    lang: z.string().optional(),
     cover: z.string().optional(),
     cover_alt: z.string().optional(),
   }),

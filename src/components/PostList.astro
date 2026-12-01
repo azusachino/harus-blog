@@ -1,24 +1,33 @@
 ---
-import { day, href, trackLength, type Post, type Section } from '../lib/posts';
+import { day, href, postLang, trackLength, type Post, type Section } from '../lib/posts';
+import { DEFAULT_LOCALE, LOCALE_META, normalizePostLang, type Locale } from '../lib/i18n';
 
 interface Props {
   section: Section;
   posts: Post[];
   total?: number;
+  locale?: Locale;
 }
-const { section, posts, total = posts.length } = Astro.props;
+const { section, posts, total = posts.length, locale = DEFAULT_LOCALE } = Astro.props;
 ---
 <ol class="tracks">
-  {posts.map((post, i) => (
-    <li>
-      <span class="badge">#{String(total - i).padStart(3, '0')}</span>
-      <a href={href(section, post)}>{post.data.title}</a>
-      <span class="meta mono muted">
-        <time datetime={day(post.data.created)}>{day(post.data.created)}</time>
-        <span>♪ {trackLength(post.body)}</span>
-      </span>
-    </li>
-  ))}
+  {posts.map((post, i) => {
+    const orig = normalizePostLang(postLang(post));
+    const showLang = orig !== locale;
+    return (
+      <li lang={postLang(post)}>
+        <span class="badge">#{String(total - i).padStart(3, '0')}</span>
+        <a href={href(section, post, locale)}>
+          {post.data.title}
+          {showLang && <span class="lang-pill mono">{LOCALE_META[orig].shortLabel}</span>}
+        </a>
+        <span class="meta mono muted">
+          <time datetime={day(post.data.created)}>{day(post.data.created)}</time>
+          <span>♪ {trackLength(post.body)}</span>
+        </span>
+      </li>
+    );
+  })}
 </ol>
 
 <style>
@@ -86,6 +95,18 @@ const { section, posts, total = posts.length } = Astro.props;
 
   .badge {
     white-space: nowrap;
+  }
+
+  .lang-pill {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 0 0.3rem;
+    margin-left: 0.45rem;
+    vertical-align: middle;
   }
 
   .meta {

@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import Waveform from '../components/Waveform.astro';
+import { DEFAULT_LOCALE, localePath, ui, type Locale } from '../lib/i18n';
+import { taggedTracks } from '../lib/posts';
+
+interface Props {
+  locale?: Locale;
+}
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const copy = ui(locale);
+const tracks = await taggedTracks(locale);
+const counts = new Map<string, number>();
+for (const track of tracks) {
+  for (const t of track.tags) {
+    counts.set(t, (counts.get(t) ?? 0) + 1);
+  }
+}
+const tags = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+---
+<Base title={copy.tags.title} description={copy.tags.lead} locale={locale}>
+  <p class="eyebrow">{tags.length} {copy.tags.title.toLowerCase()} · {copy.sections.postsCount(tracks.length)}</p>
+  <h1>{copy.tags.title}</h1>
+  <p class="muted">{copy.tags.lead}</p>
+  <Waveform seed="tags-crate" />
+
+  <ul class="crate">
+    {tags.map(([tag, count]) => (
+      <li>
+        <a href={localePath(`/tags/${tag}/`, locale)}>
+          <span class="name mono">#{tag}</span>
+          <span class="count mono muted">{count}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Base>
+
+<style>
+  .crate {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .crate a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    padding: 0.35rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.88rem;
+    white-space: nowrap;
+    transition: border-color 0.15s ease;
+  }
+
+  p.muted {
+    text-wrap: pretty;
+  }
+
+  .crate a:hover {
+    border-color: var(--glow);
+  }
+
+  .crate a:hover .name {
+    color: var(--primary);
+  }
+
+  .crate .count {
+    font-size: 0.78rem;
+  }
+</style>

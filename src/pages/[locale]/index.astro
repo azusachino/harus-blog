@@ -1,0 +1,7 @@
+---
+import HomeView from '../../views/HomeView.astro';
+import { localePaths, toLocale } from '../../lib/i18n';
+
+export const getStaticPaths = localePaths;
+---
+<HomeView locale={toLocale(Astro.params.locale)} />
