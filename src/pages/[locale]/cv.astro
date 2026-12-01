@@ -1,9 +1,7 @@
 ---
 import CvView from '../../views/CvView.astro';
-import { NON_DEFAULT_LOCALES, type Locale } from '../../lib/i18n';
+import { localePaths, toLocale } from '../../lib/i18n';
 
-export function getStaticPaths() {
-  return NON_DEFAULT_LOCALES.map((locale) => ({ params: { locale } }));
-}
+export const getStaticPaths = localePaths;
 ---
-<CvView locale={Astro.params.locale as Locale} />
+<CvView locale={toLocale(Astro.params.locale)} />
