@@ -19,6 +19,7 @@ export async function getStaticPaths() {
             older: items[i + 1]?.post,
             number: items.length - i,
             fallbackFrom: item.isTranslated ? undefined : item.originalLocale,
+            availableLocales: [...new Set(['en' as const, ...item.availableLocales])],
           },
         });
       });
@@ -27,6 +28,6 @@ export async function getStaticPaths() {
   return paths;
 }
 
-const { locale, section, post, newer, older, number, fallbackFrom } = Astro.props;
+const { locale, section, post, newer, older, number, fallbackFrom, availableLocales } = Astro.props;
 ---
-<PostView locale={locale} section={section} post={post} newer={newer} older={older} number={number} fallbackFrom={fallbackFrom} />
+<PostView locale={locale} section={section} post={post} newer={newer} older={older} number={number} fallbackFrom={fallbackFrom} availableLocales={availableLocales} />

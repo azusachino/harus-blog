@@ -14,13 +14,13 @@ export async function getStaticPaths() {
           prev: album.chapters[i - 1],
           next: album.chapters[i + 1],
           number: i + 1,
-          fallbackFrom: item.isTranslated ? undefined : item.originalLocale,
+          availableLocales: [...new Set(['en' as const, ...item.availableLocales])],
         },
       };
     }),
   );
 }
 
-const { album, chapter, prev, next, number, fallbackFrom } = Astro.props;
+const { album, chapter, prev, next, number, availableLocales } = Astro.props;
 ---
-<SeriesChapterView locale="en" album={album} chapter={chapter} prev={prev} next={next} number={number} fallbackFrom={fallbackFrom} />
+<SeriesChapterView locale="en" album={album} chapter={chapter} prev={prev} next={next} number={number} availableLocales={availableLocales} />

@@ -19,6 +19,7 @@ export async function getStaticPaths() {
             next: album.chapters[i + 1],
             number: i + 1,
             fallbackFrom: item.isTranslated ? undefined : item.originalLocale,
+            availableLocales: [...new Set(['en' as const, ...item.availableLocales])],
           },
         });
       });
@@ -27,6 +28,6 @@ export async function getStaticPaths() {
   return paths;
 }
 
-const { locale, album, chapter, prev, next, number, fallbackFrom } = Astro.props;
+const { locale, album, chapter, prev, next, number, fallbackFrom, availableLocales } = Astro.props;
 ---
-<SeriesChapterView locale={locale} album={album} chapter={chapter} prev={prev} next={next} number={number} fallbackFrom={fallbackFrom} />
+<SeriesChapterView locale={locale} album={album} chapter={chapter} prev={prev} next={next} number={number} fallbackFrom={fallbackFrom} availableLocales={availableLocales} />

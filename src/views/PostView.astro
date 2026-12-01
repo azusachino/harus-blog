@@ -13,13 +13,24 @@ interface Props {
   older?: Post;
   number: number;
   fallbackFrom?: Locale;
+  availableLocales?: readonly Locale[];
 }
-const { locale = DEFAULT_LOCALE, section, post, newer, older, number, fallbackFrom } = Astro.props;
+const { locale = DEFAULT_LOCALE, section, post, newer, older, number, fallbackFrom, availableLocales } = Astro.props;
 const copy = ui(locale);
 const { Content, headings } = await render(post);
 const link = (p?: Post) => p && { href: href(section, p, locale), title: p.data.title };
+const canonicalLocale = fallbackFrom ? DEFAULT_LOCALE : locale;
 ---
-<Base title={post.data.title} description={post.data.description} image={post.data.cover} article progress locale={locale}>
+<Base
+  title={post.data.title}
+  description={post.data.description}
+  image={post.data.cover}
+  article
+  progress
+  locale={locale}
+  availableLocales={availableLocales}
+  canonicalLocale={canonicalLocale}
+>
   <Article
     lang={postLang(post)}
     locale={locale}

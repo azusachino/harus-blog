@@ -139,6 +139,7 @@ export interface UiCopy {
     chapterLabel: string;
     tracksCount: (n: number) => string;
     backToSeries: string;
+    more: { title: string; subtitle: string };
     shelves: Record<string, { title: string; subtitle: string }>;
     descriptions: Record<string, string>;
   };
@@ -295,6 +296,7 @@ const DICT: Record<Locale, UiCopy> = {
       chapterLabel: 'Series',
       tracksCount: (n) => `${n} ${n === 1 ? 'track' : 'tracks'}`,
       backToSeries: 'Series',
+      more: { title: 'More Series', subtitle: 'Additional tutorial albums' },
       shelves: {
         systems: { title: 'Systems & Networking', subtitle: 'Network protocols, from the browser to the wire' },
         languages: { title: 'Languages & Runtimes', subtitle: 'Modern C++ engineering discipline' },
@@ -461,6 +463,7 @@ const DICT: Record<Locale, UiCopy> = {
       chapterLabel: '专栏',
       tracksCount: (n) => `${n} 篇`,
       backToSeries: '专栏',
+      more: { title: '更多专栏', subtitle: '其他教程专辑' },
       shelves: {
         systems: { title: '系统与网络', subtitle: '从浏览器到物理线路的网络协议' },
         languages: { title: '语言与运行时', subtitle: '现代 C++ 工程实践' },
@@ -625,6 +628,7 @@ const DICT: Record<Locale, UiCopy> = {
       chapterLabel: '連載',
       tracksCount: (n) => `${n} 話`,
       backToSeries: '連載一覧',
+      more: { title: 'その他の連載', subtitle: 'その他のチュートリアル' },
       shelves: {
         systems: { title: 'システムとネットワーク', subtitle: 'ブラウザから物理回線までのネットワークプロトコル' },
         languages: { title: '言語とランタイム', subtitle: 'モダン C++ のエンジニアリング規律' },

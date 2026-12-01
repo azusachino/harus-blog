@@ -12,6 +12,35 @@ function isTranslationId(id: string): boolean {
   return LOCALE_SUFFIX.test(id);
 }
 
+export interface ResolvedVariant<T> {
+  item: T;
+  primary: T;
+  isTranslated: boolean;
+  originalLocale: Locale;
+  availableLocales: Locale[];
+}
+
+export function resolveVariants<T extends { id: string }>(
+  group: T[],
+  locale: Locale,
+  langOf: (entry: T) => string,
+): ResolvedVariant<T> {
+  const primary = group.find((entry) => !isTranslationId(entry.id)) ?? group[0];
+  const variants = new Map<Locale, T>();
+  for (const entry of group) {
+    variants.set(normalizePostLang(langOf(entry)), entry);
+  }
+  const originalLocale = normalizePostLang(langOf(primary));
+  const match = variants.get(locale);
+  return {
+    item: match ?? primary,
+    primary,
+    isTranslated: Boolean(match) || originalLocale === locale,
+    originalLocale,
+    availableLocales: [...variants.keys()],
+  };
+}
+
 export interface LocalizedPost {
   post: Post;
   primary: Post;
@@ -43,21 +72,8 @@ export async function publishedLocalized(section: Section, locale: Locale = DEFA
 
   const resolved: LocalizedPost[] = [];
   for (const group of groups.values()) {
-    const primary = group.find((p) => !isTranslationId(p.id)) ?? group[0];
-    const variants = new Map<Locale, Post>();
-    for (const p of group) {
-      variants.set(normalizePostLang(postLang(p)), p);
-    }
-    const originalLocale = normalizePostLang(postLang(primary));
-    const match = variants.get(locale);
-    const post = match ?? primary;
-    resolved.push({
-      post,
-      primary,
-      isTranslated: Boolean(match) || originalLocale === locale,
-      originalLocale,
-      availableLocales: [...variants.keys()],
-    });
+    const { item: post, primary, isTranslated, originalLocale, availableLocales } = resolveVariants(group, locale, postLang);
+    resolved.push({ post, primary, isTranslated, originalLocale, availableLocales });
   }
 
   return resolved.sort((a, b) => b.post.data.created.getTime() - a.post.data.created.getTime());
@@ -175,20 +191,8 @@ export async function seriesAlbums(locale: Locale = DEFAULT_LOCALE) {
     .map(([dir, bySlug], idx) => {
       const resolvedChapters: LocalizedChapter[] = [];
       for (const group of bySlug.values()) {
-        const primary = group.find((c) => !isTranslationId(c.id)) ?? group[0];
-        const variants = new Map<Locale, SeriesEntry>();
-        for (const c of group) {
-          variants.set(normalizePostLang(chapterLang(c)), c);
-        }
-        const originalLocale = normalizePostLang(chapterLang(primary));
-        const match = variants.get(locale);
-        resolvedChapters.push({
-          chapter: match ?? primary,
-          primary,
-          isTranslated: Boolean(match) || originalLocale === locale,
-          originalLocale,
-          availableLocales: [...variants.keys()],
-        });
+        const { item: chapter, primary, isTranslated, originalLocale, availableLocales } = resolveVariants(group, locale, chapterLang);
+        resolvedChapters.push({ chapter, primary, isTranslated, originalLocale, availableLocales });
       }
       const list = resolvedChapters.map((r) => r.chapter);
       const totalSeconds = list.reduce((sum, c) => sum + trackSeconds(c.body), 0);
@@ -231,8 +235,8 @@ export async function seriesShelves(locale: Locale = DEFAULT_LOCALE) {
   if (unassigned.length > 0) {
     shelves.push({
       id: 'more',
-      title: locale === 'zh' ? '更多专栏' : locale === 'ja' ? 'その他の連載' : 'More Series',
-      subtitle: locale === 'zh' ? '其他教程专辑' : locale === 'ja' ? 'その他のチュートリアル' : 'Additional tutorial albums',
+      title: copy.series.more.title,
+      subtitle: copy.series.more.subtitle,
       dirs: unassigned.map((a) => a.dir),
       albums: unassigned,
     });
