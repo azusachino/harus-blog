@@ -36,7 +36,6 @@ export const ja: UiCopy = {
     headlineLine2: '可能性の源はあなた自身。',
     tagline: '99% 理論 + 1% 実践 = 私',
     newRelease: '最新リリース',
-    onRepeat: 'リピート再生中',
     currently: '近況',
   },
   sections: {
@@ -109,7 +108,6 @@ export const ja: UiCopy = {
     play: 'プレイ中',
     practice: '練習中',
     readWatch: '読書・視聴',
-    onRepeat: 'リピート再生中',
     githubTitle: '最近の GitHub アクティビティ',
     githubLead: '最近プッシュしたリポジトリ。',
     useTitle: '開発環境・ツール',

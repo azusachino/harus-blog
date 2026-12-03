@@ -36,7 +36,6 @@ export const zh: UiCopy = {
     headlineLine2: '而你是可能性的源泉。',
     tagline: '99% 理论 + 1% 实践 = 我',
     newRelease: '最新发布',
-    onRepeat: '单曲循环',
     currently: '近况',
   },
   sections: {
@@ -109,7 +108,6 @@ export const zh: UiCopy = {
     play: '在玩',
     practice: '在练',
     readWatch: '在读与在看',
-    onRepeat: '单曲循环',
     githubTitle: '近期 GitHub 动态',
     githubLead: '最近推送的代码仓库。',
     useTitle: '设备与工具',

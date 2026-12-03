@@ -1,7 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Playlist from '../components/Playlist.astro';
 import Sequencer from '../components/Sequencer.astro';
 import Waveform from '../components/Waveform.astro';
 import { githubActivity } from '../lib/github';
@@ -32,7 +31,6 @@ const of = (section: string) => entries.filter((e) => e.data.section === section
 const sections = [
   { id: 'play', title: copy.currently.play, items: of('play') },
   { id: 'practice', title: copy.currently.practice, items: of('practice') },
-  { id: 'listen', title: copy.currently.onRepeat },
   { id: 'read-watch', title: copy.currently.readWatch, items: of('read-watch') },
   { id: 'use', title: copy.currently.useTitle },
   { id: 'build', title: copy.currently.githubTitle },
@@ -64,8 +62,6 @@ const sections = [
           ))}
         </ul>
       ))}
-
-      {s.id === 'listen' && <div class="repeat"><p class="eyebrow">On repeat</p><Playlist /></div>}
 
       {s.id === 'use' && (
         <div class="use">
@@ -223,10 +219,6 @@ const sections = [
 
   .use dd {
     margin: 0;
-  }
-
-  .repeat {
-    max-width: 36rem;
   }
 
   .cols {
