@@ -5,6 +5,8 @@
 # env
 .env
 
+# scratch, per the workstation convention
+.tmp/
 # dependencies and build output
 node_modules/
 dist/

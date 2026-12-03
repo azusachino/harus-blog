@@ -6,6 +6,10 @@ export const SECTIONS: Section[] = ['tech', 'journal', 'life'];
 export type Post = CollectionEntry<Section>;
 export type SeriesEntry = CollectionEntry<'series'>;
 
+// What a page is for: `own` builds pages only where this locale has a file, and
+// `all` lists every item once at the URL it owns, which is what an index shows.
+type ListingScope = 'own' | 'all';
+
 const LOCALE_SUFFIX = /\.(en|zh|ja)$/;
 
 function fileLocale(id: string): Locale | undefined {
@@ -121,6 +125,14 @@ export async function published(section: Section, locale: Locale = DEFAULT_LOCAL
   return (await publishedLocalized(section, locale)).map((item) => item.post);
 }
 
+// A listing lists every published post once, at the URL the post owns; the page
+// locale changes only the chrome around it. Nothing is filtered, because a post
+// is written in one language and is not duplicated per locale. The unprefixed
+// route already resolves every translation group exactly once, so it is the set.
+export async function publishedListing(section: Section): Promise<LocalizedPost[]> {
+  return publishedLocalized(section, DEFAULT_LOCALE);
+}
+
 export function href(section: Section, post: Post, locale: Locale = fileLocale(post.id) ?? DEFAULT_LOCALE) {
   return localePath(`/${section}/${post.data.slug}/`, locale);
 }
@@ -204,8 +216,11 @@ export function chapterSlug(c: { id: string; data: { slug?: string } }) {
 }
 
 // Series ("albums"): chapters grouped by directory, in filename order.
-export async function seriesAlbums(locale: Locale = DEFAULT_LOCALE) {
+// `own` keeps the chapters this locale has a file for, which is what decides
+// whether an album page is built; `all` lists every chapter at the URL it owns.
+async function collectAlbums(locale: Locale, scope: ListingScope) {
   const copy = ui(locale);
+  const resolveLocale = scope === 'all' ? DEFAULT_LOCALE : locale;
   const allChapters = (await getCollection('series')).sort((a: SeriesEntry, b: SeriesEntry) => a.id.localeCompare(b.id));
   const albums = new Map<string, Map<string, SeriesEntry[]>>();
 
@@ -229,8 +244,8 @@ export async function seriesAlbums(locale: Locale = DEFAULT_LOCALE) {
     .map(([dir, bySlug], idx) => {
       const resolvedChapters: LocalizedChapter[] = [];
       for (const group of bySlug.values()) {
-        const variant = resolveVariants(group, locale, chapterLocale);
-        if (locale !== DEFAULT_LOCALE && !variant.hasOwnUrl) continue;
+        const variant = resolveVariants(group, resolveLocale, chapterLocale);
+        if (scope === 'own' && locale !== DEFAULT_LOCALE && !variant.hasOwnUrl) continue;
         resolvedChapters.push({ ...variant, chapter: variant.item, href: seriesHref(variant.item, variant.urlLocale) });
       }
       const list = resolvedChapters.map((r) => r.chapter);
@@ -250,9 +265,18 @@ export async function seriesAlbums(locale: Locale = DEFAULT_LOCALE) {
     .filter((album) => album.chapters.length > 0);
 }
 
+export async function seriesAlbums(locale: Locale = DEFAULT_LOCALE) {
+  return collectAlbums(locale, 'own');
+}
+
+// Every album and chapter at the URL it owns; `locale` picks only the copy.
+export async function seriesListing(locale: Locale = DEFAULT_LOCALE) {
+  return collectAlbums(locale, 'all');
+}
+
 export async function seriesShelves(locale: Locale = DEFAULT_LOCALE) {
   const copy = ui(locale);
-  const allAlbums = await seriesAlbums(locale);
+  const allAlbums = await seriesListing(locale);
   const byDir = new Map(allAlbums.map((a) => [a.dir, a]));
   const assigned = new Set<string>();
 
@@ -314,7 +338,7 @@ export async function taggedTracks(locale: Locale = DEFAULT_LOCALE): Promise<Tag
   };
   const tracks: TaggedTrack[] = [];
   for (const section of SECTIONS) {
-    for (const { post: p, href: postHref } of await publishedLocalized(section, locale)) {
+    for (const { post: p, href: postHref } of await publishedListing(section)) {
       tracks.push({
         tags: p.data.tags ?? [],
         title: p.data.title,
@@ -327,7 +351,7 @@ export async function taggedTracks(locale: Locale = DEFAULT_LOCALE): Promise<Tag
       });
     }
   }
-  for (const album of await seriesAlbums(locale)) {
+  for (const album of await seriesListing(locale)) {
     for (const { chapter: c, href: chapterHref } of album.localizedChapters) {
       tracks.push({
         tags: c.data.tags ?? [],
@@ -384,11 +408,11 @@ export async function tagListings() {
 }
 
 export async function categoryListings() {
-  return groupedListings<string, Post[]>(async (locale) => {
-    const byCategory = new Map<string, Post[]>();
-    for (const post of await published('tech', locale)) {
-      for (const category of post.data.categories) {
-        byCategory.set(category, [...(byCategory.get(category) ?? []), post]);
+  return groupedListings<string, LocalizedPost[]>(async () => {
+    const byCategory = new Map<string, LocalizedPost[]>();
+    for (const item of await publishedListing('tech')) {
+      for (const category of item.post.data.categories) {
+        byCategory.set(category, [...(byCategory.get(category) ?? []), item]);
       }
     }
     return byCategory;
@@ -396,11 +420,11 @@ export async function categoryListings() {
 }
 
 export async function journalArchiveListings() {
-  return groupedListings<string, Post[]>(async (locale) => {
-    const byYear = new Map<string, Post[]>();
-    for (const post of await published('journal', locale)) {
-      const year = String(post.data.created.getUTCFullYear());
-      byYear.set(year, [...(byYear.get(year) ?? []), post]);
+  return groupedListings<string, LocalizedPost[]>(async () => {
+    const byYear = new Map<string, LocalizedPost[]>();
+    for (const item of await publishedListing('journal')) {
+      const year = String(item.post.data.created.getUTCFullYear());
+      byYear.set(year, [...(byYear.get(year) ?? []), item]);
     }
     return byYear;
   });
@@ -411,7 +435,7 @@ export type SeriesAlbum = Awaited<ReturnType<typeof seriesAlbums>>[number];
 export async function seriesAlbumListings() {
   return groupedListings<string, { album: SeriesAlbum; disc: number; prevAlbum?: SeriesAlbum; nextAlbum?: SeriesAlbum }>(
     async (locale) => {
-      const albums = await seriesAlbums(locale);
+      const albums = await seriesListing(locale);
       return new Map(
         albums.map((album, idx) => [
           album.dir,

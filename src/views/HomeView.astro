@@ -6,7 +6,7 @@ import Playlist from '../components/Playlist.astro';
 import PostList from '../components/PostList.astro';
 import Waveform from '../components/Waveform.astro';
 import { DEFAULT_LOCALE, localePath, ui, type Locale } from '../lib/i18n';
-import { day, href, published, SECTIONS, trackLength } from '../lib/posts';
+import { day, publishedListing, SECTIONS, trackLength } from '../lib/posts';
 
 interface Props {
   locale?: Locale;
@@ -14,12 +14,13 @@ interface Props {
 const { locale = DEFAULT_LOCALE } = Astro.props;
 const copy = ui(locale);
 
-const lists = await Promise.all(SECTIONS.map(async (s) => ({ section: s, posts: await published(s, locale) })));
-// A locale with no translated post yet has nothing to feature.
+// A listing is the same set in every language; only the chrome changes.
+const lists = await Promise.all(SECTIONS.map(async (s) => ({ section: s, items: await publishedListing(s) })));
+// The newest post across every section, in whatever language it was written.
 const latest = lists
-  .filter(({ posts }) => posts.length > 0)
-  .map(({ section, posts }) => ({ section, post: posts[0] }))
-  .sort((a, b) => b.post.data.created.getTime() - a.post.data.created.getTime())[0];
+  .filter(({ items }) => items.length > 0)
+  .map(({ section, items }) => ({ section, item: items[0] }))
+  .sort((a, b) => b.item.post.data.created.getTime() - a.item.post.data.created.getTime())[0];
 // One entry per section for the Home strip.
 const currently = Object.values(
   Object.fromEntries((await getCollection('currently')).reverse().map((e) => [e.data.section, e])),
@@ -42,21 +43,21 @@ const names = {
   </section>
 
   {latest && (
-    <a class="release card" href={href(latest.section, latest.post, locale)}>
+    <a class="release card" href={latest.item.href}>
       <div class="release-header">
         <span class="release-pill mono">{copy.home.newRelease} · {names[latest.section]}</span>
-        <span class="mono muted release-meta">{day(latest.post.data.created)} · ♪ {trackLength(latest.post.body)}</span>
+        <span class="mono muted release-meta">{day(latest.item.post.data.created)} · ♪ {trackLength(latest.item.post.body)}</span>
       </div>
-      <span class="title">{latest.post.data.title}</span>
-      <Waveform seed={latest.post.data.title} bars={48} />
+      <span class="title">{latest.item.post.data.title}</span>
+      <Waveform seed={latest.item.post.data.title} bars={48} />
     </a>
   )}
 
   <div class="sections">
-    {lists.map(({ section, posts }) => (
+    {lists.map(({ section, items }) => (
       <section>
         <h2><a href={localePath(`/${section}/`, locale)}>{names[section]}</a></h2>
-        <PostList section={section} posts={posts.slice(0, 4)} total={posts.length} locale={locale} />
+        <PostList items={items.slice(0, 4)} total={items.length} locale={locale} />
       </section>
     ))}
   </div>

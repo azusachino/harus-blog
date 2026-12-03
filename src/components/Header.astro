@@ -23,49 +23,51 @@ const active = nav.map(([, to]) => to).filter((to) => path.startsWith(to)).sort(
       <span class="mark mono" aria-hidden="true">ID</span>
       <span>Idealistic Daydreamer</span>
     </a>
+    <div class="controls">
+      <div class="np-slot"><NowPlaying /></div>
+      <div class="lang-switch mono" role="group" aria-label={copy.header.languageLabel}>
+        {availableLocales.map((loc) => (
+          <a
+            href={switchLocalePath(path, loc, rootLocale)}
+            hreflang={LOCALE_META[loc].htmlLang}
+            aria-current={loc === activeLocale ? 'true' : undefined}
+            data-lang-switch={loc}
+          >{LOCALE_META[loc].shortLabel}</a>
+        ))}
+      </div>
+      <button class="search-btn" type="button" aria-label={copy.header.searchLabel} data-search-trigger title={copy.header.searchTitle}>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <span class="search-hint mono" aria-hidden="true">⌘K</span>
+      </button>
+      <button class="theme" type="button" aria-label={copy.header.themeToggle} data-theme-toggle>
+        <svg class="theme-icon theme-icon-auto" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"></path>
+        </svg>
+        <svg class="theme-icon theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2"></path>
+          <path d="M12 20v2"></path>
+          <path d="m4.93 4.93 1.41 1.41"></path>
+          <path d="m17.66 17.66 1.41 1.41"></path>
+          <path d="M2 12h2"></path>
+          <path d="M20 12h2"></path>
+          <path d="m6.34 17.66-1.41 1.41"></path>
+          <path d="m19.07 4.93-1.41 1.41"></path>
+        </svg>
+        <svg class="theme-icon theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+      </button>
+    </div>
     <nav aria-label={copy.header.mainNav}>
       {nav.map(([label, to]) => (
         <a href={to} aria-current={to === active ? 'page' : undefined}>{label}</a>
       ))}
     </nav>
-    <div class="np-slot"><NowPlaying /></div>
-    <div class="lang-switch mono" role="group" aria-label={copy.header.languageLabel}>
-      {availableLocales.map((loc) => (
-        <a
-          href={switchLocalePath(path, loc, rootLocale)}
-          hreflang={LOCALE_META[loc].htmlLang}
-          aria-current={loc === activeLocale ? 'true' : undefined}
-          data-lang-switch={loc}
-        >{LOCALE_META[loc].shortLabel}</a>
-      ))}
-    </div>
-    <button class="search-btn" type="button" aria-label={copy.header.searchLabel} data-search-trigger title={copy.header.searchTitle}>
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="11" cy="11" r="8"></circle>
-        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-      </svg>
-      <span class="search-hint mono" aria-hidden="true">⌘K</span>
-    </button>
-    <button class="theme" type="button" aria-label={copy.header.themeToggle} data-theme-toggle>
-      <svg class="theme-icon theme-icon-auto" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="9"></circle>
-        <path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"></path>
-      </svg>
-      <svg class="theme-icon theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="4"></circle>
-        <path d="M12 2v2"></path>
-        <path d="M12 20v2"></path>
-        <path d="m4.93 4.93 1.41 1.41"></path>
-        <path d="m17.66 17.66 1.41 1.41"></path>
-        <path d="M2 12h2"></path>
-        <path d="M20 12h2"></path>
-        <path d="m6.34 17.66-1.41 1.41"></path>
-        <path d="m19.07 4.93-1.41 1.41"></path>
-      </svg>
-      <svg class="theme-icon theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-      </svg>
-    </button>
   </div>
   <div class="tails" aria-hidden="true"></div>
 </header>
@@ -79,14 +81,22 @@ const active = nav.map(([, to]) => to).filter((to) => path.startsWith(to)).sort(
   .bar {
     width: min(100% - 2.5rem, 72rem);
     margin: 0 auto;
-    display: flex;
+    /* Two lanes at every width above the phone breakpoint: brand and controls
+       on the first, the nav on the second. The nav never wraps, so the header
+       is the same height in every language instead of reflowing when the
+       labels change width. */
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'brand controls'
+      'nav nav';
     align-items: center;
-    gap: 1.5rem;
-    padding: 0.85rem 0;
-    flex-wrap: wrap;
+    gap: 0.55rem 1.5rem;
+    padding: 0.7rem 0;
   }
 
   .brand {
+    grid-area: brand;
     display: flex;
     align-items: center;
     gap: 0.6rem;
@@ -106,11 +116,28 @@ const active = nav.map(([, to]) => to).filter((to) => path.startsWith(to)).sort(
     border-radius: 4px;
   }
 
+  .controls {
+    grid-area: controls;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.6rem;
+  }
+
   nav {
+    grid-area: nav;
     display: flex;
     gap: 1.1rem;
-    margin-left: auto;
-    flex-wrap: wrap;
+    /* One line, always: a wrapping nav is what moved the header between
+       languages. Long label sets scroll on a phone instead. */
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  nav::-webkit-scrollbar {
+    display: none;
   }
 
   nav a {
@@ -233,22 +260,25 @@ const active = nav.map(([, to]) => to).filter((to) => path.startsWith(to)).sort(
 </style>
 
 <style>
-  @media (max-width: 40rem) {
+  /* Phones and small tablets: brand, then controls, then the nav, on their own
+     rows. Same three lanes in every language. */
+  @media (max-width: 52rem) {
     .bar {
-      gap: 0.4rem 0.5rem;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        'brand'
+        'controls'
+        'nav';
+      gap: 0.5rem;
+      padding: 0.65rem 0;
     }
 
-    .brand {
-      margin-right: auto;
+    .controls {
+      justify-content: flex-start;
     }
+  }
 
-    .np-slot,
-    .lang-switch,
-    .search-btn,
-    .theme {
-      order: 2;
-    }
-
+  @media (max-width: 40rem) {
     .search-hint {
       display: none;
     }
@@ -257,15 +287,6 @@ const active = nav.map(([, to]) => to).filter((to) => path.startsWith(to)).sort(
       width: 2.25rem;
       padding: 0;
       justify-content: center;
-    }
-
-    nav {
-      order: 3;
-      width: 100%;
-      margin-left: 0;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scrollbar-width: none;
     }
   }
 </style>

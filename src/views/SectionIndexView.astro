@@ -5,7 +5,7 @@ import PianoRoll from '../components/PianoRoll.astro';
 import PostList from '../components/PostList.astro';
 import Waveform from '../components/Waveform.astro';
 import { DEFAULT_LOCALE, localePath, ui, type Locale } from '../lib/i18n';
-import { published, type Section } from '../lib/posts';
+import { publishedListing, type Section } from '../lib/posts';
 
 interface Props {
   section: Section;
@@ -13,12 +13,13 @@ interface Props {
 }
 const { section, locale = DEFAULT_LOCALE } = Astro.props;
 const copy = ui(locale);
-const posts = await published(section, locale);
+const items = await publishedListing(section);
+const posts = items.map((item) => item.post);
 const title = copy.sections[section].name;
 const subtitle = copy.sections[section].lead;
 const years = section === 'journal' ? [...new Set(posts.map((p) => p.data.created.getUTCFullYear()))] : [];
 const latestYear = years[0];
-const latestYearPosts = latestYear ? posts.filter((p) => p.data.created.getUTCFullYear() === latestYear) : [];
+const latestYearItems = latestYear ? items.filter(({ post }) => post.data.created.getUTCFullYear() === latestYear) : [];
 const categories = section === 'tech' ? [...new Set(posts.flatMap((p) => p.data.categories))].sort() : [];
 ---
 <Base title={title} locale={locale}>
@@ -36,10 +37,10 @@ const categories = section === 'tech' ? [...new Set(posts.flatMap((p) => p.data.
     </nav>
   )}
 
-  {section === 'journal' && latestYear && <PianoRoll year={latestYear} posts={latestYearPosts} locale={locale} />}
-  {section === 'life' && <LifeShelves posts={posts} locale={locale} />}
+  {section === 'journal' && latestYear && <PianoRoll year={latestYear} items={latestYearItems} />}
+  {section === 'life' && <LifeShelves items={items} />}
 
-  <PostList section={section} posts={posts} locale={locale} />
+  <PostList items={items} locale={locale} />
 </Base>
 
 <style>
