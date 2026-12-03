@@ -24,16 +24,11 @@
   group: dev
   kind: Coding agent
   name: Pi
-- id: gemini-cli
+- id: agy
   group: dev
   kind: Coding agent
-  name: Gemini CLI
-  url: https://github.com/google-gemini/gemini-cli
-- id: codex
-  group: dev
-  kind: Coding agent
-  name: Codex
-  url: https://github.com/openai/codex
+  name: agy
+  note: Antigravity CLI
 - id: herdr
   group: dev
   kind: Agent multiplexer
@@ -67,15 +62,28 @@
   kind: Home server
   name: harus-mini (Ubuntu, k3s)
   note: The homelab that runs this blog.
+- id: watch-ultra-4
+  group: devices
+  kind: Watch
+  name: Apple Watch Ultra 4
+- id: ipad-mini-8
+  group: devices
+  kind: Tablet
+  name: iPad mini 8
 - id: gemini
   group: subscriptions
   kind: AI
   name: Google Gemini
   note: Yearly
-- id: chatgpt
+- id: claude
   group: subscriptions
   kind: AI
-  name: ChatGPT
+  name: Claude
+  note: Yearly
+- id: opencode-go
+  group: subscriptions
+  kind: AI
+  name: OpenCode Go
   note: Monthly
 - id: psn
   group: subscriptions
