@@ -48,7 +48,6 @@ export const en = {
     headlineLine2: 'you are the source of possibility.',
     tagline: '99% theory + 1% practice = me',
     newRelease: 'New release',
-    onRepeat: 'On repeat',
     currently: 'Currently',
   },
   sections: {
@@ -112,7 +111,6 @@ export const en = {
     play: 'Play',
     practice: 'Practice',
     readWatch: 'Read & watch',
-    onRepeat: 'On repeat',
     githubTitle: 'Recent GitHub activity',
     githubLead: 'Latest pushed repositories.',
     useTitle: 'Setup & tools',

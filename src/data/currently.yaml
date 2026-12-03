@@ -1,6 +1,12 @@
 # Hand-edited status for /currently, grouped by section (play, practice,
-# read-watch). Listen is the playlist (playlist.yaml); Use is use.yaml;
-# Build is GitHub. Bump `updated` when an entry changes.
+# read-watch). Use is use.yaml; Build is GitHub. Bump `updated` when an
+# entry changes.
+- id: gta-6
+  section: play
+  kind: Game
+  value: GTA 6
+  detail: Three days, half the story in, and I have not skipped a line of dialogue. Played from bed through the PlayStation Portal.
+  updated: 2026-11-29
 - id: maimai
   section: play
   kind: Rhythm arcade
@@ -23,46 +29,48 @@
   kind: Game
   value: "Arknights: Endfield"
   updated: 2026-10-12
-- id: piano
-  section: practice
-  kind: Piano bench
-  value: Mozart — Sonata in B♭, K. 333
-  detail: Practicing movements I–III and learning orchestral voicing after Miku Symphony.
-  updated: 2026-10-12
 - id: cappuccino
   section: practice
   kind: Apple companion
   value: Cappuccino
-  detail: Native Apple companion for Herdr/Pi agents, wiring Iroh P2P relays, topbar redesign, and local action approvals.
+  detail: Native Apple companion for Rex/Pi agents, wiring Iroh P2P relays, topbar redesign, and local action approvals.
   url: https://github.com/azusachino/cappuccino
   updated: 2026-10-31
 - id: drifter
   section: practice
   kind: Reading companion
   value: Drifter v0.1.0
-  detail: Headless companion bridging WeRead & Kindle Unlimited to Hardcover with assisted book matching.
+  detail: Headless companion bridging WeRead to Hardcover with assisted book matching.
   url: https://github.com/azusachino/drifter
   updated: 2026-10-31
 - id: llm
   section: practice
   kind: Learning
   value: LLMs from scratch (calc)
-  detail: Writing manual causal attention and sliding-window token datasets by hand.
+  detail: Causal attention and sliding-window token datasets by hand, and 轩辕's transformer course finished on the 25th.
   url: https://github.com/azusachino/calc
-  updated: 2026-10-31
+  updated: 2026-11-25
 - id: agents
   section: practice
   kind: Practice
   value: Agent harnesses (nahida & asobi)
   detail: Human-in-the-loop boundaries, shared recall, and local Markdown ownership.
   updated: 2026-10-31
-- id: intimate-relationships
+- id: training
+  section: practice
+  kind: Training
+  value: Run and gym plan, from 12-01
+  detail: Two short gym sessions on Tuesday and Friday, the weekend run outdoors, the treadmill for warm-up only.
+  updated: 2026-12-01
+- id: llms-from-scratch
   section: read-watch
   kind: Book
-  value: 亲密关系 (8th edition)
-  updated: 2026-10-12
-- id: kusuriya
+  value: Build a Large Language Model (From Scratch)
+  url: https://www.manning.com/books/build-a-large-language-model-from-scratch
+  updated: 2026-12-03
+- id: kyoran-reijo-nia-liston
   section: read-watch
   kind: Anime
-  value: 薬屋の独り言 Season 2
-  updated: 2026-10-12
+  value: 凶乱令嬢ニア・リストン
+  url: https://kyoranreijo-pr.com/
+  updated: 2026-12-03

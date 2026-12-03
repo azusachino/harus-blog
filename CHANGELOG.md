@@ -33,6 +33,11 @@ groups (Added, Changed, Fixed, Removed).
 
 ### Removed
 
+- The **On repeat** playlist: `src/data/playlist.yaml`, its content collection, the `Playlist`
+  component, and the section on `/currently` and the home page. Every track was dated 2 or 30
+  September and nothing fed it since, and the Apple Music history it would have needed is a rolling
+  `recent/played` window rather than a log, so it could only be kept true by hand. `/currently/#listen`
+  is gone with it.
 - The 18 series drafted by agents in November 2026 (116 chapters and their diagrams). They are
   withdrawn, a deliberate exception to "URLs of published pages never change": their
   `/tech/series/<name>/` and chapter URLs now return 404, with no redirects. The four series written
