@@ -56,13 +56,15 @@
   value: Agent harnesses (nahida & asobi)
   detail: Human-in-the-loop boundaries, shared recall, and local Markdown ownership.
   updated: 2026-10-31
-- id: intimate-relationships
+- id: llms-from-scratch
   section: read-watch
   kind: Book
-  value: 亲密关系 (8th edition)
-  updated: 2026-10-12
-- id: kusuriya
+  value: Build a Large Language Model (From Scratch)
+  url: https://www.manning.com/books/build-a-large-language-model-from-scratch
+  updated: 2026-12-03
+- id: kyoran-reijo-nia-liston
   section: read-watch
   kind: Anime
-  value: 薬屋の独り言 Season 2
-  updated: 2026-10-12
+  value: 凶乱令嬢ニア・リストン
+  url: https://kyoranreijo-pr.com/
+  updated: 2026-12-03
