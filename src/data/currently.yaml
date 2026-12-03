@@ -33,14 +33,14 @@
   section: practice
   kind: Apple companion
   value: Cappuccino
-  detail: Native Apple companion for Herdr/Pi agents, wiring Iroh P2P relays, topbar redesign, and local action approvals.
+  detail: Native Apple companion for Rex/Pi agents, wiring Iroh P2P relays, topbar redesign, and local action approvals.
   url: https://github.com/azusachino/cappuccino
   updated: 2026-10-31
 - id: drifter
   section: practice
   kind: Reading companion
   value: Drifter v0.1.0
-  detail: Headless companion bridging WeRead & Kindle Unlimited to Hardcover with assisted book matching.
+  detail: Headless companion bridging WeRead to Hardcover with assisted book matching.
   url: https://github.com/azusachino/drifter
   updated: 2026-10-31
 - id: llm
@@ -56,6 +56,12 @@
   value: Agent harnesses (nahida & asobi)
   detail: Human-in-the-loop boundaries, shared recall, and local Markdown ownership.
   updated: 2026-10-31
+- id: training
+  section: practice
+  kind: Training
+  value: Run and gym plan, from 12-01
+  detail: Two short gym sessions on Tuesday and Friday, the weekend run outdoors, the treadmill for warm-up only.
+  updated: 2026-12-01
 - id: llms-from-scratch
   section: read-watch
   kind: Book
