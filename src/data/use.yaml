@@ -29,10 +29,11 @@
   kind: Coding agent
   name: agy
   note: Antigravity CLI
-- id: herdr
+- id: rex
   group: dev
   kind: Agent multiplexer
-  name: Herdr
+  name: Rex
+  note: Main terminal
 - id: mise
   group: dev
   kind: Runtimes
