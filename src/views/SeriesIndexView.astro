@@ -5,14 +5,14 @@
 import Base from '../layouts/Base.astro';
 import Waveform from '../components/Waveform.astro';
 import { DEFAULT_LOCALE, ui, type Locale } from '../lib/i18n';
-import { albumHref, seriesAlbums, seriesHref, seriesShelves, trackLength } from '../lib/posts';
+import { albumHref, seriesListing, seriesShelves, trackLength } from '../lib/posts';
 
 interface Props {
   locale?: Locale;
 }
 const { locale = DEFAULT_LOCALE } = Astro.props;
 const copy = ui(locale);
-const albums = await seriesAlbums(locale);
+const albums = await seriesListing(locale);
 const shelves = await seriesShelves(locale);
 const tracks = albums.reduce((n, a) => n + a.chapters.length, 0);
 const FEATURED_PER_SHELF = 3;
@@ -70,11 +70,11 @@ const FEATURED_PER_SHELF = 3;
                 </header>
 
                 <ol class="tracklist">
-                  {album.chapters.slice(0, 3).map((c, i) => (
+                  {album.localizedChapters.slice(0, 3).map((c, i) => (
                     <li>
                       <span class="no mono">{String(i + 1).padStart(2, '0')}</span>
-                      <a href={seriesHref(c, locale)}>{c.data.title.replace(/^.*?\d+\s*-\s*/, '')}</a>
-                      <span class="dur mono muted">{trackLength(c.body)}</span>
+                      <a href={c.href}>{c.chapter.data.title.replace(/^.*?\d+\s*-\s*/, '')}</a>
+                      <span class="dur mono muted">{trackLength(c.chapter.body)}</span>
                     </li>
                   ))}
                 </ol>

@@ -50,6 +50,14 @@ split into type-based sections — **no year-wise layout**. The site code is at 
 - Giscus comments map threads by page title (`<title> - Idealistic Daydreamer`): never change a
   published post's title or the title format.
 - URLs of published pages never change.
+- **Locales**: `en` is unprefixed, `/zh/` and `/ja/` are the other two. A locale is the site's
+  *chrome* language. Every page except a post body exists in all three, and every listing (index,
+  tag, category, archive, series, shelf) lists the same posts in every locale — each at the URL the
+  post owns, with a language pill when it is not in the page's language. A post is written in one
+  language and owns one URL; a sibling `<slug>.zh.md` / `<slug>.ja.md` puts a translation at that
+  locale's prefix, and no page is built for a locale that has no file. `publishedListing`,
+  `seriesListing` and `taggedTracks` are the listing set; `publishedLocalized`, `seriesAlbums` and
+  the `groupedListings` builders decide which pages exist.
 - **Public content safety**: Never commit `file:///` scheme links or absolute local filesystem paths (`/home/`, `/Users/`) into blog posts or site documents. For repository and code references, always use canonical public GitHub URLs (`https://github.com/azusachino/<repo>/tree/main/...`) or relative site links. Audit authoring diffs with `git grep -E "(file:///|/home/|/Users/)" docs/`.
 
 ## Adding UI (pages, components, palettes)

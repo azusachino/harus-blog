@@ -52,12 +52,51 @@ test('a Chinese original owns the unprefixed URL, keeps its lang, and has no dup
   expect(duplicate?.status()).toBe(404);
 });
 
-test('tag and category pages offer only languages that actually exist', async ({ page }) => {
-  for (const path of ['/tags/kubernetes/', '/tech/category/practice/']) {
-    await page.goto(path);
-    await expect(page.locator('.lang-switch a')).toHaveCount(1);
-    await expect(page.locator('.lang-switch a')).toHaveText('EN');
-    await expect(page.locator('link[rel="alternate"][hreflang="zh-CN"]')).toHaveCount(0);
-    await expect(page.locator('link[rel="alternate"][hreflang="ja"]')).toHaveCount(0);
+test('tag and category pages exist in every locale and list the same tracks', async ({ page }) => {
+  for (const path of [
+    '/tags/kubernetes/',
+    '/zh/tags/kubernetes/',
+    '/ja/tags/kubernetes/',
+    '/tech/category/practice/',
+    '/zh/tech/category/practice/',
+    '/ja/tech/category/practice/',
+  ]) {
+    const response = await page.goto(path);
+    expect(response?.status(), path).toBe(200);
+    await expect(page.locator('.lang-switch a'), path).toHaveCount(3);
+    await expect(page.locator('main .tracks > li').first(), path).toBeVisible();
   }
+});
+
+test('a locale index lists the same rows as the unprefixed one, at the posts own URLs', async ({ page }) => {
+  const rows = async (path: string) => {
+    await page.goto(path);
+    return page.locator('main .tracks > li').count();
+  };
+  const english = await rows('/tech/');
+  expect(english).toBeGreaterThan(0);
+  expect(await rows('/zh/tech/')).toBe(english);
+  expect(await rows('/ja/tech/')).toBe(english);
+
+  // A post is written in one language and owns one URL, so a listing in another
+  // locale links to the unprefixed path instead of a 404 under /zh/ or /ja/.
+  await page.goto('/zh/tech/');
+  const hrefs = await page.locator('main .tracks > li > a').evaluateAll((links) => links.map((a) => a.getAttribute('href') ?? ''));
+  expect(hrefs.filter((h) => !h.startsWith('/tech/'))).toEqual([]);
+});
+
+test('the header keeps one shape in every language', async ({ page }) => {
+  const heights: number[] = [];
+  for (const path of ['/', '/zh/', '/ja/', '/tech/', '/zh/tech/', '/ja/tech/']) {
+    await page.goto(path);
+    heights.push(await page.locator('.site-header').evaluate((el) => Math.round(el.getBoundingClientRect().height)));
+  }
+  // A wrapping nav used to move the header between languages at the same width.
+  expect(new Set(heights).size, `header heights: ${heights.join(', ')}`).toBe(1);
+
+  // Two lanes: the nav sits under the brand and controls, never beside them.
+  await page.goto('/ja/');
+  const brand = await page.locator('.site-header .brand').boundingBox();
+  const nav = await page.locator('.site-header nav').boundingBox();
+  expect(nav!.y).toBeGreaterThan(brand!.y + brand!.height - 1);
 });

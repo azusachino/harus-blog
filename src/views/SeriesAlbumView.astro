@@ -4,7 +4,7 @@
 import Base from '../layouts/Base.astro';
 import Waveform from '../components/Waveform.astro';
 import { DEFAULT_LOCALE, localePath, ui, type Locale } from '../lib/i18n';
-import { albumHref, seriesHref, trackLength, type SeriesEntry } from '../lib/posts';
+import { albumHref, trackLength, type LocalizedChapter, type SeriesEntry } from '../lib/posts';
 
 interface Album {
   dir: string;
@@ -12,6 +12,7 @@ interface Album {
   description: string;
   totalLength: string;
   chapters: SeriesEntry[];
+  localizedChapters: LocalizedChapter[];
 }
 interface Props {
   locale?: Locale;
@@ -44,12 +45,12 @@ const copy = ui(locale);
     </header>
 
     <ol class="full-tracklist">
-      {album.chapters.map((c, i) => (
+      {album.localizedChapters.map(({ chapter: c, href: to }, i) => (
         <li class="track-row">
           <span class="track-num mono">{String(i + 1).padStart(2, '0')}</span>
           <div class="track-body">
             <div class="track-title-line">
-              <a class="track-title" href={seriesHref(c, locale)}>
+              <a class="track-title" href={to}>
                 {c.data.title.replace(/^.*?\d+\s*-\s*/, '')}
               </a>
               <span class="track-dur mono muted">{trackLength(c.body)}</span>

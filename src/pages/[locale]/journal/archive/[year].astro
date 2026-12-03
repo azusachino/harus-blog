@@ -8,10 +8,10 @@ export async function getStaticPaths() {
     .filter((entry) => entry.locale !== DEFAULT_LOCALE)
     .map((entry) => ({
       params: { locale: entry.locale, year: entry.key },
-      props: { locale: entry.locale, posts: entry.value, availableLocales: entry.availableLocales },
+      props: { locale: entry.locale, items: entry.value, availableLocales: entry.availableLocales },
     }));
 }
 
-const { locale, posts, availableLocales } = Astro.props;
+const { locale, items, availableLocales } = Astro.props;
 ---
-<JournalArchiveView locale={locale} year={Astro.params.year!} posts={posts} availableLocales={availableLocales} />
+<JournalArchiveView locale={locale} year={Astro.params.year!} items={items} availableLocales={availableLocales} />

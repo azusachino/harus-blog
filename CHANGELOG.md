@@ -13,6 +13,8 @@ groups (Added, Changed, Fixed, Removed).
 
 ### Changed
 
+- A listing is the same set in every language: the `/zh/` and `/ja/` index, tag, category, journal-archive, series and shelf pages list every published post at the URL it owns, with a language pill on the ones not written in the page's language. The page's locale now changes only the chrome, so the three locales differ in copy and nothing else.
+- The header is two lanes at every width above 52rem — brand and controls, then the nav — and three rows below it. The nav no longer wraps, so the header keeps one height in English, Chinese and Japanese instead of reflowing when the labels change width.
 - `make dev` starts the dev server, the name the workstation KB and Apricot sites use; `make local` still works. CI runs `make check` instead of repeating its steps.
 - Astro 7.4.12, Playwright 1.65.1, Mermaid 12.3.0 and the other dependencies moved to their latest releases, matching the other two sites.
 - `/tech/series/` shows three shelves for the four remaining series, and an empty state ("No series
@@ -21,6 +23,8 @@ groups (Added, Changed, Fixed, Removed).
 
 ### Fixed
 
+- `/zh/` and `/ja/` no longer render a heading and a waveform with nothing under them. `/zh/tech/`, `/zh/journal/`, `/zh/life/`, `/zh/tags/` and `/zh/tech/series/` were empty shells, and the home page dropped its release card and section lists, because the locale pages filtered posts by the page's language while every post is written in one language at one URL.
+- Tag, category, journal-archive and series-album pages build under `/zh/` and `/ja/` as well, so a locale index links to pages that exist instead of 404s.
 - CI pins rumdl to 0.3.4 instead of the newest 0.3 release. A release under three days old
   (0.3.5, 2026-11-18) reformats list spacing and failed the gate on unchanged posts.
 - `make help` suppresses filename prefixes when `e2e.mk` is included alongside `Makefile`.

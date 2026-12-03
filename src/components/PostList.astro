@@ -1,23 +1,24 @@
 ---
-import { day, href, postLang, trackLength, type Post, type Section } from '../lib/posts';
+import { day, postLang, trackLength, type LocalizedPost } from '../lib/posts';
 import { DEFAULT_LOCALE, LOCALE_META, normalizePostLang, type Locale } from '../lib/i18n';
 
+// Each row links to the URL the post owns, not to the listing's locale: a
+// listing in one language still points at posts written in another.
 interface Props {
-  section: Section;
-  posts: Post[];
+  items: LocalizedPost[];
   total?: number;
   locale?: Locale;
 }
-const { section, posts, total = posts.length, locale = DEFAULT_LOCALE } = Astro.props;
+const { items, total = items.length, locale = DEFAULT_LOCALE } = Astro.props;
 ---
 <ol class="tracks">
-  {posts.map((post, i) => {
+  {items.map(({ post, href: to }, i) => {
     const orig = normalizePostLang(postLang(post));
     const showLang = orig !== locale;
     return (
       <li lang={postLang(post)}>
         <span class="badge">#{String(total - i).padStart(3, '0')}</span>
-        <a href={href(section, post, locale)}>
+        <a href={to}>
           {post.data.title}
           {showLang && <span class="lang-pill mono">{LOCALE_META[orig].shortLabel}</span>}
         </a>
