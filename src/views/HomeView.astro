@@ -2,7 +2,6 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Illustration from '../components/Illustration.astro';
-import Playlist from '../components/Playlist.astro';
 import PostList from '../components/PostList.astro';
 import Waveform from '../components/Waveform.astro';
 import { DEFAULT_LOCALE, localePath, ui, type Locale } from '../lib/i18n';
@@ -62,10 +61,6 @@ const names = {
   </div>
 
   <div class="currently-strip">
-    <section>
-      <h2><a href={localePath('/currently/#listen', locale)}>{copy.home.onRepeat}</a></h2>
-      <Playlist limit={3} />
-    </section>
     <section>
       <h2><a href={localePath('/currently/', locale)}>{copy.home.currently}</a></h2>
       <ul>

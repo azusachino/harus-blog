@@ -57,17 +57,6 @@ const currently = defineCollection({
   }),
 });
 
-const playlist = defineCollection({
-  loader: file('src/data/playlist.yaml'),
-  schema: z.object({
-    title: z.string(),
-    artist: z.string(),
-    url: z.url().optional(),
-    note: z.string().optional(),
-    added: z.coerce.date(),
-  }),
-});
-
 // Magical Mirai theme songs, one per year (see src/data/magical-mirai.yaml).
 const magicalMirai = defineCollection({
   loader: file('src/data/magical-mirai.yaml'),
@@ -190,6 +179,5 @@ export const collections = {
   life: posts('life'),
   use,
   currently,
-  playlist,
   magicalMirai,
 };
