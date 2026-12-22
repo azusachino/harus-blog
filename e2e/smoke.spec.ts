@@ -19,7 +19,7 @@ test("first route renders without console errors", async ({ page }) => {
 
 test("code block carries a copy button that copies code to clipboard", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"])
-  await page.goto("/tech/boring-kubernetes/")
+  await page.goto("/tech/understanding-aeron/")
 
   const copy = page.locator(".code-block [data-copy]").first()
   await expect(copy).toBeVisible()
