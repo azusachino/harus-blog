@@ -45,7 +45,7 @@ components:
 
 ## Overview
 
-*Idealistic Daydreamer* is Haru's personal public blog. The design mode is an **Experience / Persuade / Read** hybrid: a distinct aesthetic identity inspired by Hatsune Miku ("Studio" in light mode, "Stage" in dark mode), paired with an uncompromising, arena-focused editorial voice. The design repudiates AI-generated visual boilerplate: no purple-cyan gradients, no side-tab card stripes, no diffuse chromatic haze, and no marketing buzzwords.
+*Idealistic Daydreamer* is Haru's personal public blog. The design mode is an **Experience / Persuade / Read** hybrid: a distinct visual identity inspired by Hatsune Miku ("Studio" in light mode, "Stage" in dark mode). The design avoids generic AI visual boilerplate: no purple-cyan gradients, no side-tab card stripes, no diffuse chromatic haze, and no marketing buzzwords.
 
 ## Colors
 
@@ -67,10 +67,6 @@ components:
   - Body text uses 1.75 leading to provide comfortable vertical rhythm.
   - Headings are separated by generous spacing (≥2.4em before `h2`, ≥1.8em before `h3`).
   - Text wrapping: headings use `text-wrap: balance`; paragraphs use `text-wrap: pretty`.
-- **Anti-AI Writing Standards**:
-  - No synthetic triads ("In today's fast-paced, dynamic...").
-  - No pseudo-summary bold prefixes (`**Key Takeaway:**`).
-  - No forced "not-X-but-Y" contrasts.
 
 ## Layout
 
