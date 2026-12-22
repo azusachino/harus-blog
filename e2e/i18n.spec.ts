@@ -23,16 +23,16 @@ test('home renders en by default with hreflang alternates and switches to zh and
 });
 
 test('a post with no translation offers only its own language and has no prefixed page', async ({ page }) => {
-  await page.goto('/tech/boring-kubernetes/');
+  await page.goto('/tech/understanding-aeron/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://azusachino.com/tech/boring-kubernetes/');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://azusachino.com/tech/understanding-aeron/');
   await expect(page.locator('link[rel="alternate"][hreflang="zh-CN"]')).toHaveCount(0);
   await expect(page.locator('link[rel="alternate"][hreflang="ja"]')).toHaveCount(0);
   await expect(page.locator('.lang-switch a')).toHaveCount(1);
   await expect(page.locator('.lang-switch a')).toHaveText('EN');
   await expect(page.locator('.lang-switch a')).toHaveAttribute('aria-current', 'true');
 
-  for (const path of ['/zh/tech/boring-kubernetes/', '/ja/tech/boring-kubernetes/']) {
+  for (const path of ['/zh/tech/understanding-aeron/', '/ja/tech/understanding-aeron/']) {
     const response = await page.goto(path);
     expect(response?.status(), path).toBe(404);
   }

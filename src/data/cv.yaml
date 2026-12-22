@@ -7,7 +7,7 @@
 # the part of text that becomes the link.
 
 profile:
-  updated: "2026-11-04"
+  updated: "2026-12-22"
   name: Yinchun Pang
   headline: Backend Engineer · Trading Systems · Agent-driven Engineering
   email: azusa146@gmail.com
@@ -42,16 +42,13 @@ experience:
           Built an Agrona-style processor that streams database changes from
           Kafka (MySQL binlog via Canal) into Redshift, handling buffering,
           concurrency, Kafka offset correctness, retries and atomic loads.
-        - text: >-
-            Started the team's move to agent-driven engineering: built its
-            knowledge base on how our systems work; runbooks for research,
-            plans, reviews, audits and incidents; and agent skills for the
-            daily workflows. As agent-written changes grew, review became the
-            bottleneck, so I proposed proof of effort: every merge request would
-            tie its claims to reproducible checks before anyone reviews it.
-          link:
-            text: proof of effort
-            href: https://azusachino.com/tech/proof-of-effort/
+        - >-
+          Started the team's move to agent-driven engineering: built its
+          knowledge base on how our systems work; runbooks for research,
+          plans, reviews, audits and incidents; and agent skills for the
+          daily workflows. As agent-written changes grew, review became the
+          bottleneck, so I proposed proof of effort: every merge request would
+          tie its claims to reproducible checks before anyone reviews it.
         - >-
           On the 24/7 on-call rotation for the whole trading platform, handling
           production incidents across all of its core services, including

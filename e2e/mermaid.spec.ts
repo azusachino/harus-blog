@@ -1,14 +1,14 @@
-// The proof-of-effort post's work-loop diagram draws client-side after the
+// The understanding-aeron post's architecture diagram draws client-side after the
 // load event. This check follows a reader's expectations: the fence becomes a
 // rendered figure whose drawing sits fully inside the figure's border, and a
 // palette or mode redraw keeps it that way. Diagrams zoom with the browser's
 // own zoom; the component deliberately adds no zoom of its own.
 import { expect, test, type Page } from "@playwright/test"
 
-const ROUTE = "/tech/proof-of-effort/"
+const ROUTE = "/tech/understanding-aeron/"
 // The figure gets no accessible name from the component, so the spec falls
 // back to the component's own test id.
-const figure = (page: Page) => page.getByTestId("mermaid-diagram")
+const figure = (page: Page) => page.getByTestId("mermaid-diagram").first()
 // E2E_SHOT_DIR optionally receives figure screenshots as review evidence.
 const SHOT_DIR = process.env.E2E_SHOT_DIR
 
