@@ -12,7 +12,12 @@ interface Props {
 }
 const { locale = DEFAULT_LOCALE } = Astro.props;
 const copy = ui(locale).meteors;
-const songs = (await getCollection('magicalMirai')).filter(({ data }) => data.youtube);
+const songs = [
+  ...(await getCollection('favorites')).map(({ id, data }) => ({ video: id, title: data.title, artist: data.artist })),
+  ...(await getCollection('magicalMirai')).flatMap(({ data }) =>
+    data.youtube ? [{ video: data.youtube, title: data.title, artist: data.producer }] : [],
+  ),
+];
 
 // The flower is the outline of PETALS overlapping circles. The open card is the
 // same corners pushed out to the edges of the box, so CSS can morph between them.
@@ -36,10 +41,10 @@ const card = outline((angle) => 1 / Math.max(Math.abs(Math.sin(angle)), Math.abs
   <div class="gutter" data-gutter></div>
   <div class="gutter" data-gutter></div>
   <div hidden data-meteor-pool>
-    {songs.map(({ data }) => (
+    {songs.map(({ video, title, artist }) => (
       <a
         class="meteor"
-        href={`https://www.youtube.com/watch?v=${data.youtube}`}
+        href={`https://www.youtube.com/watch?v=${video}`}
         target="_blank"
         rel="noopener noreferrer"
         data-meteor
@@ -49,7 +54,7 @@ const card = outline((angle) => 1 / Math.max(Math.abs(Math.sin(angle)), Math.abs
             ♪
             {/* YouTube's own copy; the note underneath shows if it cannot load. */}
             <img
-              src={`https://i.ytimg.com/vi/${data.youtube}/mqdefault.jpg`}
+              src={`https://i.ytimg.com/vi/${video}/mqdefault.jpg`}
               width="320"
               height="180"
               alt=""
@@ -59,8 +64,8 @@ const card = outline((angle) => 1 / Math.max(Math.abs(Math.sin(angle)), Math.abs
           </span>
         </span>
         <span class="caption" lang="ja">
-          <span class="title">{data.title}</span>
-          <span class="muted">{data.producer}</span>
+          <span class="title">{title}</span>
+          <span class="muted">{artist}</span>
         </span>
       </a>
     ))}

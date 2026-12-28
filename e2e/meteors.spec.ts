@@ -99,6 +99,16 @@ test("the button stops every card, and a reload keeps them stopped", async ({ pa
   await expect(flying(page).first()).toBeAttached()
 })
 
+test("favorites join the Magical Mirai themes, and stay out of the Life anthology", async ({ page }) => {
+  await page.goto("/")
+  const songs = page.locator("[data-meteor]")
+  await expect(songs).toHaveCount(16)
+  await expect(songs.filter({ hasText: "少女レイ" })).toHaveAttribute("href", "https://www.youtube.com/watch?v=JW3N-HvU0MA")
+
+  await page.goto("/life/")
+  await expect(page.locator(".mirai-strip li")).toHaveCount(13)
+})
+
 test("reduced motion hangs the cards still", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.setViewportSize({ width: 1920, height: 900 })
