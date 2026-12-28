@@ -1,7 +1,7 @@
 ---
 // Songs falling like meteors through the empty space on both sides of the
-// page: a glowing, star-shaped thumbnail with a long tail. Each is a real link to its
-// video: hovering or focusing one stops it and opens the star into the
+// page: a glowing, twelve-sided thumbnail with a long tail. Each is a real link to its
+// video: hovering or focusing one stops it and opens the head into the
 // whole 16:9 card, and one button stops them all. Gutters too narrow for that
 // card (windows under 1440px) get nothing and request no thumbnail.
 import { getCollection } from 'astro:content';
@@ -93,7 +93,7 @@ const songs = (await getCollection('magicalMirai')).filter(({ data }) => data.yo
       const held = paused || card.matches(':hover, :focus-visible');
       const gutter = card.parentElement;
       if (held && gutter && gutter !== pool && !card.classList.contains('held')) {
-        // The open card is wider than the star: nudge it back inside.
+        // The open card is wider than the head: nudge it back inside.
         const left = card.getBoundingClientRect().left - gutter.getBoundingClientRect().left;
         const inside = Math.min(Math.max(left, EDGE), gutter.clientWidth - card.offsetWidth - EDGE);
         card.style.setProperty('--shift', `${inside - left}px`);
@@ -110,7 +110,7 @@ const songs = (await getCollection('magicalMirai')).filter(({ data }) => data.yo
       if (!card) return;
       gutter.append(card);
 
-      // The star, as wide as the card is high, may use the whole gutter.
+      // The head, as wide as the card is high, may use the whole gutter.
       const head = (card.offsetWidth * 9) / 16;
       const inset = (card.offsetWidth - head) / 2;
       const free = Math.max(0, gutter.clientWidth - head - EDGE * 2);
@@ -240,7 +240,7 @@ const songs = (await getCollection('magicalMirai')).filter(({ data }) => data.yo
     grid-column: 3;
   }
 
-  /* The link is as wide as the open card; only the star takes the pointer. */
+  /* The link is as wide as the open card; only the head takes the pointer. */
   .meteor {
     --card: clamp(6rem, 80cqi, 14rem);
     --head: calc(var(--card) * 9 / 16);
@@ -279,13 +279,13 @@ const songs = (await getCollection('magicalMirai')).filter(({ data }) => data.yo
   }
 
   .meteor::before {
-    --tail-width: calc(var(--head) * 0.6);
+    --tail-width: calc(var(--head) * 0.86);
     --tail-length: 18rem;
     background: linear-gradient(to top, var(--glow), color-mix(in srgb, var(--glow) 35%, transparent) 45%, transparent);
   }
 
   .meteor::after {
-    --tail-width: calc(var(--head) * 0.26);
+    --tail-width: calc(var(--head) * 0.36);
     --tail-length: 12rem;
     background: linear-gradient(to top, var(--soft), transparent);
   }
@@ -299,11 +299,11 @@ const songs = (await getCollection('magicalMirai')).filter(({ data }) => data.yo
     transition: translate 0.25s ease;
   }
 
-  /* Star and card share ten corners, so one unfolds into the other. The rim is
+  /* Head and card share twelve corners, so one unfolds into the other. The rim is
      the background showing around the slightly smaller picture. */
   .thumb {
-    --star: polygon(50% 2.4%, 67% 31.5%, 100% 38.7%, 77.6% 64%, 80.9% 97.5%, 50% 84%, 19.1% 97.5%, 22.4% 64%, 0 38.7%, 33% 31.5%);
-    --open: polygon(50% 0, 100% 0, 100% 38%, 100% 100%, 80% 100%, 50% 100%, 20% 100%, 0 100%, 0 38%, 0 0);
+    --closed: polygon(63.4% 0, 86.6% 13.4%, 100% 36.6%, 100% 63.4%, 86.6% 86.6%, 63.4% 100%, 36.6% 100%, 13.4% 86.6%, 0 63.4%, 0 36.6%, 13.4% 13.4%, 36.6% 0);
+    --open: polygon(63.4% 0, 100% 0, 100% 36.6%, 100% 63.4%, 100% 100%, 63.4% 100%, 36.6% 100%, 0 100%, 0 63.4%, 0 36.6%, 0 0, 36.6% 0);
     position: relative;
     display: grid;
     place-items: center;
@@ -314,7 +314,7 @@ const songs = (await getCollection('magicalMirai')).filter(({ data }) => data.yo
     border-radius: 0;
     background: var(--soft);
     color: var(--on-glow);
-    clip-path: var(--star);
+    clip-path: var(--closed);
     pointer-events: auto;
     transition:
       width 0.25s ease,
