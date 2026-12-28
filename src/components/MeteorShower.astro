@@ -1,8 +1,9 @@
 ---
-// Song cards falling like meteors through the empty space on both sides of the
-// page. Each card is a real link to its video: it stops while hovered or
-// focused, and one button stops them all. Gutters narrower than a card
-// (windows under 1440px) get nothing.
+// Songs falling like meteors through the empty space on both sides of the
+// page: a round, glowing thumbnail with a long tail. Each is a real link to its
+// video: hovering or focusing one stops it and opens the round head into the
+// whole 16:9 card, and one button stops them all. Gutters too narrow for that
+// card (windows under 1440px) get nothing and request no thumbnail.
 import { getCollection } from 'astro:content';
 import { DEFAULT_LOCALE, ui, type Locale } from '../lib/i18n';
 
@@ -17,7 +18,7 @@ const songs = (await getCollection('magicalMirai')).filter(({ data }) => data.yo
   <div class="gutter" data-gutter></div>
   <div class="gutter" data-gutter></div>
   <div hidden data-meteor-pool>
-    {songs.map(({ id, data }) => (
+    {songs.map(({ data }) => (
       <a
         class="meteor"
         href={`https://www.youtube.com/watch?v=${data.youtube}`}
@@ -25,7 +26,18 @@ const songs = (await getCollection('magicalMirai')).filter(({ data }) => data.yo
         rel="noopener noreferrer"
         data-meteor
       >
-        <span class="thumb mono" aria-hidden="true">♪ {id}</span>
+        <span class="thumb mono" aria-hidden="true">
+          ♪
+          {/* YouTube's own copy; the note underneath shows if it cannot load. */}
+          <img
+            src={`https://i.ytimg.com/vi/${data.youtube}/mqdefault.jpg`}
+            width="320"
+            height="180"
+            alt=""
+            loading="lazy"
+            referrerpolicy="no-referrer"
+          />
+        </span>
         <span class="caption" lang="ja">
           <span class="title">{data.title}</span>
           <span class="muted">{data.producer}</span>
@@ -48,7 +60,7 @@ const songs = (await getCollection('magicalMirai')).filter(({ data }) => data.yo
 
   if (layer && toggle && pool) {
     const PER_GUTTER = 2;
-    const EDGE = 12; // px kept free on each side of a gutter, for tilt and focus ring
+    const EDGE = 12; // px kept free on each side of a gutter, for the glow and focus ring
     const gutters = [...layer.querySelectorAll<HTMLElement>('[data-gutter]')];
     const cards = [...pool.querySelectorAll<HTMLElement>('[data-meteor]')];
     const wide = matchMedia('(min-width: 1440px)');
@@ -77,6 +89,13 @@ const songs = (await getCollection('magicalMirai')).filter(({ data }) => data.yo
 
     const sync = (card: HTMLElement) => {
       const held = paused || card.matches(':hover, :focus-visible');
+      const gutter = card.parentElement;
+      if (held && gutter && gutter !== pool && !card.classList.contains('held')) {
+        // The open card is wider than the round head: nudge it back inside.
+        const left = card.getBoundingClientRect().left - gutter.getBoundingClientRect().left;
+        const inside = Math.min(Math.max(left, EDGE), gutter.clientWidth - card.offsetWidth - EDGE);
+        card.style.setProperty('--shift', `${inside - left}px`);
+      }
       card.classList.toggle('held', held);
       if (held) flights.get(card)?.pause();
       else flights.get(card)?.play();
@@ -89,17 +108,19 @@ const songs = (await getCollection('magicalMirai')).filter(({ data }) => data.yo
       if (!card) return;
       gutter.append(card);
 
-      const free = Math.max(0, gutter.clientWidth - card.offsetWidth - EDGE * 2);
-      const drift = Math.min(free, gutter.clientHeight * 0.15);
-      const from = EDGE + drift + Math.random() * (free - drift);
+      // The round head, as wide as the card is high, may use the whole gutter.
+      const head = (card.offsetWidth * 9) / 16;
+      const inset = (card.offsetWidth - head) / 2;
+      const free = Math.max(0, gutter.clientWidth - head - EDGE * 2);
+      const drift = free * between(0.6, 1);
+      const from = EDGE - inset + drift + Math.random() * (free - drift);
       const top = -card.offsetHeight;
-      const bottom = gutter.clientHeight + card.offsetHeight * 2; // clears the tail
+      const bottom = gutter.clientHeight + 340; // clears the tail
       card.style.setProperty('--slant', `${Math.atan2(drift, bottom - top)}rad`);
-      card.style.setProperty('--tilt', `${between(-6, 6)}deg`);
 
       const flight = card.animate(
         { transform: [`translate(${from}px, ${top}px)`, `translate(${from - drift}px, ${bottom}px)`] },
-        { duration: between(9000, 15000), fill: 'both' },
+        { duration: between(5500, 9000), fill: 'both' },
       );
       flights.set(card, flight);
       flight.onfinish = () => land(card);
@@ -116,7 +137,7 @@ const songs = (await getCollection('magicalMirai')).filter(({ data }) => data.yo
     const schedule = (delay: number) => {
       timer = window.setTimeout(() => {
         if (!document.hidden) launch();
-        schedule(between(2500, 6000));
+        schedule(between(1500, 4000));
       }, delay);
     };
 
@@ -150,6 +171,10 @@ const songs = (await getCollection('magicalMirai')).filter(({ data }) => data.yo
     };
 
     for (const card of cards) {
+      // A removed video answers with a 120px grey stand-in instead of an error.
+      const img = card.querySelector('img');
+      img?.addEventListener('error', () => img.remove());
+      img?.addEventListener('load', () => img.naturalWidth <= 120 && img.remove());
       for (const event of ['pointerenter', 'pointerleave', 'focus', 'blur']) {
         card.addEventListener(event, () => sync(card));
       }
@@ -213,48 +238,82 @@ const songs = (await getCollection('magicalMirai')).filter(({ data }) => data.yo
     grid-column: 3;
   }
 
+  /* The link is as wide as the open card; only the head takes the pointer. */
   .meteor {
+    --card: clamp(6rem, 76cqi, 12rem);
+    --head: calc(var(--card) * 9 / 16);
     position: absolute;
     inset: 0 auto auto 0;
-    width: clamp(6rem, 76cqi, 12rem);
+    width: var(--card);
     color: var(--ink);
     text-decoration: none;
-    pointer-events: auto;
+    outline: none;
   }
 
-  /* The tail points back along the path. */
-  .meteor::before {
+  /* The tail points back along the path: a wide glow and a thin bright core. */
+  .meteor::before,
+  .meteor::after {
     content: '';
     position: absolute;
     left: 50%;
-    bottom: calc(100% - 1rem);
-    width: 16%;
-    height: 9rem;
+    bottom: calc(100% - var(--tail-from));
+    width: var(--tail-width);
+    height: var(--tail-length);
     translate: -50% 0;
     rotate: var(--slant, 0rad);
     transform-origin: bottom;
     clip-path: polygon(50% 0, 100% 100%, 0 100%);
-    background: linear-gradient(to top, var(--glow), transparent);
-    opacity: 0.35;
-    transition: opacity 0.2s ease;
+    opacity: var(--tail-opacity);
+    transition: opacity 0.25s ease;
   }
 
-  :global(:root[data-theme='dark']) .meteor::before {
-    opacity: 0.7;
+  .meteor {
+    --tail-from: calc(var(--head) / 2);
+    --tail-opacity: 0.55;
+  }
+
+  :global(:root[data-theme='dark']) .meteor {
+    --tail-opacity: 0.9;
+  }
+
+  .meteor::before {
+    --tail-width: calc(var(--head) * 0.96);
+    --tail-length: 18rem;
+    background: linear-gradient(to top, var(--glow), color-mix(in srgb, var(--glow) 35%, transparent) 45%, transparent);
+  }
+
+  .meteor::after {
+    --tail-width: calc(var(--head) * 0.4);
+    --tail-length: 12rem;
+    background: linear-gradient(to top, var(--soft), transparent);
   }
 
   .thumb {
     position: relative;
+    z-index: 1;
     display: grid;
     place-items: center;
-    aspect-ratio: 16 / 9;
-    border: 1px solid var(--glow);
-    border-radius: var(--radius);
-    background: color-mix(in srgb, var(--glow) 18%, var(--surface));
-    font-size: 0.8rem;
-    font-weight: 700;
-    rotate: var(--tilt, 0deg);
-    transition: rotate 0.2s ease;
+    width: var(--head);
+    height: var(--head);
+    margin: 0 auto;
+    overflow: hidden;
+    border: 2px solid var(--soft);
+    border-radius: calc(var(--head) / 2);
+    background: color-mix(in srgb, var(--glow) 30%, var(--surface));
+    box-shadow: 0 0 18px 2px var(--glow);
+    pointer-events: auto;
+    transition:
+      width 0.25s ease,
+      border-radius 0.25s ease,
+      translate 0.25s ease;
+  }
+
+  .thumb img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   .caption {
@@ -272,26 +331,35 @@ const songs = (await getCollection('magicalMirai')).filter(({ data }) => data.yo
   }
 
   .meteor.held .thumb {
-    rotate: 0deg;
+    width: var(--card);
+    border-radius: var(--radius);
+    translate: var(--shift, 0px) 0;
   }
 
   .meteor.held .caption {
     opacity: 1;
+    translate: var(--shift, 0px) 0;
   }
 
-  .meteor:focus-visible {
+  .meteor.held::before,
+  .meteor.held::after {
+    opacity: 0;
+  }
+
+  .meteor:focus-visible .thumb {
     outline: 2px solid var(--primary);
     outline-offset: 2px;
-    border-radius: var(--radius);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .meteor::before {
+    .meteor::before,
+    .meteor::after {
       display: none;
     }
 
     .thumb {
-      rotate: 0deg;
+      width: var(--card);
+      border-radius: var(--radius);
     }
 
     .caption {

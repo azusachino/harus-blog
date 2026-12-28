@@ -4,6 +4,11 @@ import { expect, test, type Locator, type Page } from "@playwright/test"
 
 const SHOT_DIR = process.env.E2E_SHOT_DIR
 const flying = (page: Page) => page.locator("[data-gutter] [data-meteor]")
+// The checks do not depend on YouTube; screenshot runs show its real thumbnails.
+const THUMBS = "https://i.ytimg.com/**"
+test.beforeEach(async ({ context }) => {
+  if (!SHOT_DIR) await context.route(THUMBS, (route) => route.fulfill({ path: "docs/assets/images/2021/04/Porcini.webp" }))
+})
 const topOf = async (card: Locator) => (await card.boundingBox())!.y
 const moves = async (page: Page, card: Locator) => {
   const before = await topOf(card)
@@ -20,7 +25,7 @@ for (const width of [1440, 1920]) {
 
     const main = (await page.getByRole("main").boundingBox())!
     for (const card of await flying(page).all()) {
-      const box = (await card.boundingBox())!
+      const box = (await card.locator(".thumb").boundingBox())!
       expect(box.x).toBeGreaterThanOrEqual(0)
       expect(box.x + box.width).toBeLessThanOrEqual(width)
       expect(box.x + box.width <= main.x || box.x >= main.x + main.width).toBe(true)
@@ -47,10 +52,18 @@ test("a card stops under the pointer, shows its title and opens the video in one
   await expect.poll(() => topOf(card), { timeout: 15_000 }).toBeGreaterThan(250)
 
   const box = (await card.boundingBox())!
-  await page.mouse.move(box.x + box.width / 2, box.y + 40)
+  await page.mouse.move(box.x + box.width / 2, box.y + 30)
   await expect(card).toHaveClass(/held/)
   expect(await moves(page, card)).toBe(false)
   await expect(card.locator(".caption")).toHaveCSS("opacity", "1")
+  // The round head has opened into a 16:9 card, still clear of the content.
+  await expect.poll(async () => {
+    const open = (await card.locator(".thumb").boundingBox())!
+    return open.width / open.height
+  }).toBeCloseTo(16 / 9, 1)
+  const open = (await card.locator(".thumb").boundingBox())!
+  const main = (await page.getByRole("main").boundingBox())!
+  expect(open.x + open.width <= main.x || open.x >= main.x + main.width).toBe(true)
   if (SHOT_DIR) await page.screenshot({ path: `${SHOT_DIR}/meteors-hover.png` })
 
   const popup = page.waitForEvent("popup")
@@ -95,12 +108,23 @@ test("reduced motion hangs the cards still", async ({ page }) => {
   await expect(page.locator("[data-meteor-toggle]")).toBeHidden()
 })
 
+test("a thumbnail that cannot load leaves the note, not a broken image", async ({ page, context }) => {
+  await context.route(THUMBS, (route) => route.abort())
+  await page.setViewportSize({ width: 1920, height: 900 })
+  await page.goto("/")
+  await expect(flying(page).first()).toContainText("♪")
+  await expect(flying(page).first().locator("img")).toHaveCount(0)
+})
+
 test("narrow windows and article pages have none", async ({ page }) => {
+  let thumbs = 0
+  page.on("request", (request) => (thumbs += request.url().includes("ytimg.com") ? 1 : 0))
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto("/")
   await page.waitForTimeout(1500)
   await expect(flying(page)).toHaveCount(0)
   await expect(page.locator("[data-meteor-toggle]")).toBeHidden()
+  expect(thumbs).toBe(0)
 
   await page.setViewportSize({ width: 1920, height: 900 })
   await page.goto("/tech/understanding-aeron/")
