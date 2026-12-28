@@ -116,6 +116,15 @@ test('a locale list opens a translation when there is one, and the main page whe
   }
 });
 
+test('every link in the search index and the feed opens a page', async ({ request }) => {
+  const index: { url: string }[] = await (await request.get('/search-index.json')).json();
+  const feed = await (await request.get('/rss.xml')).text();
+  const paths = [...index.map((i) => i.url), ...[...feed.matchAll(/<guid[^>]*>([^<]+)</g)].map((m) => new URL(m[1]).pathname)];
+  expect(paths.length).toBeGreaterThan(index.length);
+  const dead = (await Promise.all(paths.map(async (p) => ((await request.get(p)).ok() ? [] : [p])))).flat();
+  expect(dead).toEqual([]);
+});
+
 test('the header keeps one shape in every language', async ({ page }) => {
   const heights: number[] = [];
   for (const path of ['/', '/zh/', '/ja/', '/tech/', '/zh/tech/', '/ja/tech/']) {

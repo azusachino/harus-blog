@@ -42,7 +42,7 @@ split into type-based sections — **no year-wise layout**. The site code is at 
   `description`, `categories`, optional `tags`, `slug`, `comments: true`, optional `cover` + `cover_alt`
   — in that order. Series chapters need only `title` + `created` + `description` (optional `modified`, `tags`, `slug`, `cover` + `cover_alt`); any other key fails the check, since the series schema would drop it. Series tags are broad topics (`linux`, `java`, `kubernetes`, `concurrency`, `memory`, …), not product or library names that a broader tag already covers (`jvm`, `kafka`, `runc`); add a new tag only when it will cover at least two pages. A cover is the chapter's own image, never one borrowed from another post.
   Categories and tags are **lowercase** (`research`/`practice`, `weekly`/`refresh`/`review`, `life`). Optional `lang`
-  (`en`/`zh-CN`/`ja`) overrides the detected article language. Optional `llm` (`translated`/`improved`), after `lang` and on
+  (`en`/`zh-CN`/`ja`) corrects the language when the filename's is wrong. Optional `llm` (`translated`/`improved`), after `lang` and on
   posts only, says what an LLM did to the text and shows as a label beside the date.
 - `created`/`slug` drive ordering and URLs (`/<section>/<slug>/`); future-dated posts are drafts.
 - Posts stay plain CommonMark: no MDX, no attribute markers, no shortcodes. The cover lives in
@@ -60,9 +60,11 @@ split into type-based sections — **no year-wise layout**. The site code is at 
   *chrome* language. Every page except a post body exists in all three, and every listing (index,
   tag, category, archive, series, shelf) lists the same posts in every locale — each at that
   locale's translation when it has one, otherwise at the post's unprefixed URL, with a language
-  pill when it is not in the page's language. A post is written in one language; a sibling `<slug>.zh.md` / `<slug>.ja.md` puts a translation at that
-  locale's prefix, and no page is built for a locale that has no file. `publishedListing`,
-  `seriesListing` and `taggedTracks` are the listing set; `publishedLocalized`, `seriesAlbums` and
+  pill when it is not in the page's language. The filename says the language: `<name>.zh.md`,
+  `<name>.ja.md`, and no suffix for English; `make check` fails an unsuffixed file that reads as
+  Chinese or Japanese. The first language a post has (English, Chinese, Japanese) gets the
+  unprefixed URL, the others their locale's prefix, and no page is built for a locale that has no
+  file. `publishedListing`, `seriesListing` and `taggedTracks` are the listing set; `publishedLocalized`, `seriesAlbums` and
   the `groupedListings` builders decide which pages exist.
 - **Public content safety**: Never commit `file:///` scheme links or absolute local filesystem paths (`/home/`, `/Users/`) into blog posts or site documents. For repository and code references, always use canonical public GitHub URLs (`https://github.com/azusachino/<repo>/tree/main/...`) or relative site links. Audit authoring diffs with `git grep -E "(file:///|/home/|/Users/)" docs/`.
 

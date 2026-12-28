@@ -1,5 +1,5 @@
 import { SITE } from '../lib/site';
-import { href, published, SECTIONS } from '../lib/posts';
+import { publishedListing, SECTIONS } from '../lib/posts';
 
 const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -7,13 +7,13 @@ const esc = (s: string) =>
 // RSS 2.0 of the latest posts across all sections. Plain string building:
 // the format is small and stable enough not to need a dependency.
 export async function GET() {
-  const all = (await Promise.all(SECTIONS.map(async (s) => (await published(s)).map((post) => ({ s, post })))))
+  const all = (await Promise.all(SECTIONS.map(async (s) => (await publishedListing(s)).map(({ post, href }) => ({ s, post, href })))))
     .flat()
     .sort((a, b) => b.post.data.created.getTime() - a.post.data.created.getTime())
     .slice(0, 30);
   const items = all
-    .map(({ s, post }) => {
-      const link = new URL(href(s, post), SITE.url).href;
+    .map(({ s, post, href }) => {
+      const link = new URL(href, SITE.url).href;
       return `    <item>
       <title>${esc(post.data.title)}</title>
       <link>${link}</link>

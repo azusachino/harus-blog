@@ -1,6 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_META, localePath, normalizePostLang, ui, type Locale } from './i18n';
-import { textLang } from './text-lang';
 
 export type Section = 'tech' | 'journal' | 'life';
 export const SECTIONS: Section[] = ['tech', 'journal', 'life'];
@@ -20,10 +19,11 @@ function fileLocale(id: string): Locale | undefined {
 
 type LangEntry = { id: string; body?: string; data: { lang?: string } };
 
-// Strongest evidence first: filename suffix (.en/.zh/.ja), then frontmatter `lang`,
-// then a body-text guess. A `.ja.md` dense in Han characters must never become zh-CN.
+// The filename says the language: `.zh.md`, `.ja.md`, and no suffix for English.
+// Frontmatter `lang` can correct an unsuffixed file; scripts/frontmatter.ts
+// rejects one that reads as Chinese or Japanese without it.
 function entryLocale(entry: LangEntry): Locale {
-  return fileLocale(entry.id) ?? normalizePostLang(entry.data.lang ?? textLang(entry.body ?? ''));
+  return fileLocale(entry.id) ?? normalizePostLang(entry.data.lang);
 }
 
 function entryLang(entry: LangEntry): string {
@@ -32,7 +32,7 @@ function entryLang(entry: LangEntry): string {
     if (entry.data.lang && normalizePostLang(entry.data.lang) === fromFile) return entry.data.lang;
     return LOCALE_META[fromFile].htmlLang;
   }
-  return entry.data.lang ?? textLang(entry.body ?? '');
+  return entry.data.lang ?? LOCALE_META[DEFAULT_LOCALE].htmlLang;
 }
 
 export function postLocale(post: Post): Locale {
@@ -58,14 +58,14 @@ export interface ResolvedVariant<T> {
   availableLocales: Locale[];
 }
 
-// Group an entry with its translations. The unsuffixed file is the original and
-// owns the unprefixed URL unless an English translation takes that slot.
+// Group an entry with its translations. The unprefixed URL belongs to the first
+// language the group has, in LOCALES order: English, then Chinese, then Japanese.
 export function resolveVariants<T extends { id: string }>(
   group: T[],
   locale: Locale,
   localeOf: (entry: T) => Locale,
 ): ResolvedVariant<T> {
-  const primary = group.find((entry) => !fileLocale(entry.id)) ?? group[0];
+  const primary = LOCALES.map((l) => group.find((entry) => localeOf(entry) === l)).find(Boolean)!;
   const variants = new Map<Locale, T>();
   for (const entry of [primary, ...group.filter((e) => e !== primary)]) {
     const key = localeOf(entry);
@@ -133,17 +133,13 @@ export async function publishedLocalized(section: Section, locale: Locale = DEFA
   return collectPosts(section, locale, 'own');
 }
 
-export async function published(section: Section, locale: Locale = DEFAULT_LOCALE): Promise<Post[]> {
-  return (await publishedLocalized(section, locale)).map((item) => item.post);
-}
-
 // A listing lists every published post once, whatever language it is in: the
 // page locale's translation when there is one, otherwise the post's main page.
 export async function publishedListing(section: Section, locale: Locale = DEFAULT_LOCALE) {
   return collectPosts(section, locale, 'all');
 }
 
-export function href(section: Section, post: Post, locale: Locale = fileLocale(post.id) ?? DEFAULT_LOCALE) {
+function href(section: Section, post: Post, locale: Locale) {
   return localePath(`/${section}/${post.data.slug}/`, locale);
 }
 
@@ -313,7 +309,7 @@ export function albumHref(dir: string, locale: Locale = DEFAULT_LOCALE) {
   return localePath(`/tech/series/${dir}/`, locale);
 }
 
-export function seriesHref(c: { id: string; data: { slug?: string } }, locale: Locale = fileLocale(c.id) ?? DEFAULT_LOCALE) {
+function seriesHref(c: { id: string; data: { slug?: string } }, locale: Locale) {
   return localePath(`/tech/series/${c.id.split('/')[0]}/${chapterSlug(c)}/`, locale);
 }
 
