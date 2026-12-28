@@ -1,7 +1,7 @@
 ---
 title: Monthly Refresh 2025.07
 created: 2025-07-31
-description: wasting time or life
+description: 浪费时间还是生活
 categories:
   - refresh
 slug: month-refresh-2025-07
@@ -12,12 +12,12 @@ cover_alt: "Cover photo: 07 run"
 
 <!-- more -->
 
-## keyword
+## 关键词
 
-- hot summer
-- nothing accomplished
+- 炎热的夏天
+- 一事无成
 
-## things
+## 记录
 
 - 坚持早起, 但无作为, 空虚的自我满足
 - 尝试新玩意确实是一件费时费力, 不讨好的事情… 虽然, 确实很多开源项目都开始采用 gradle 作为编译软件了, 但上手难度也比 maven 高出了不少, 花了很多时间, 以各种方式来使用, 但总是以一种“很复杂, 很难”的心态来对待, 就导致, 效率非常差, 也没有一个比较完整的调研结果.
@@ -27,60 +27,60 @@ cover_alt: "Cover photo: 07 run"
 - 月中爬了一次大山, 一个人出行确实很自由, 时间安排很开放, 也算是“觉悟”了如何更加持久地做事情, 保持住心率; 在半山腰领悟到这点, 后面维持在 150 以下, 最后的这段距离可以说相当轻松, “心不累, 身体也就不累了”
 - elden ring night reign 倒也算不上特别好玩, 但弥补了这几年没有跟朋友联机的“缺点”, 自从盘到了之后, 几乎每天都有在玩, 也确实能看到小伙伴们对这个游戏有更加深入的理解, 也能撑到最后一夜, 虽然打败夜王还是一件有概率的事情…
 
-## conclusion
+## 小结
 
-计划与复盘不够紧密结合, 导致实施效果很差. action is louder than words.
+计划与复盘不够紧密结合, 导致实施效果很差. 行动比言语更有力.
 
-## review
+## 回顾
 
-- aeron learning — got a rough understanding, but failed to modeling the application
-- reading
+- aeron 学习 — 有了个大概的理解, 但没能把应用建模出来
+- 读书
   - tiny habits ❌
   - 人文主义 ❌
-- run if possible — 39 KM
+- 有可能就跑 — 39 KM
 - 把思绪化作文字
 
-## resolution
+## 接下来
 
-- aeron cluster application
-- 2~3 sharing (revise previous contents)
-- running
-- conversation-style, writing-style practice
+- aeron cluster 应用
+- 2~3 次分享 (把前面的内容修一修)
+- 跑步
+- 对话风格、写作风格的练习
 
-## sharing
+## 分享
 
 - 《我认为这辈子完蛋了》
 - https://www.mcsweeneys.net/articles/i-will-do-anything-to-end-homelessness-except-build-more-homes
   - https://news.ycombinator.com/item?id=44325617
-  - so you might be curious about why problems are still there, not solved
+  - 于是你可能会好奇, 为什么问题一直摆在那儿没被解决
 - https://www.complexsystemspodcast.com/episodes/how-to-negotiate-your-salary-package/
   - **薪资谈判至关重要：** 谈判带来的差异会随着时间推移对你的总薪酬产生巨大影响，因此值得投入时间和精力。
   - **避免首先透露期望薪资：** 尽量不要在谈判初期就说出你期望的薪资，而是引导对方先出价。
   - **了解自身价值和公司视角：** 谈判前要清楚自己的市场价值。同时，要理解公司看待员工的视角——他们通常考虑的是“完全成本”（Fully Loaded Cost），而不仅仅是你的工资。这意味着对于公司来说，工资上的小幅差异可能并没有你想象的那么敏感。
   - **积极倾听与反馈：** 在谈判中，仔细倾听对方所说的内容，并尝试复述给他们。这表明你很专注且重视他们的观点。
   - **做笔记的益处：** 在面试和薪资谈判过程中做笔记，这不仅能帮助你记住细节，还能向对方展示你的细致和认真。
-- https://nesslabs.com/is-chatgpt-really-rotting-our-brains The possible negative effect to your brain if using AI tools in the wrong way and long run.
-  - stay actively involved
-  - use AI to challenge your thinking, not replace it
-  - write first, refine later
-  - be mindful of over-reliance
-  - experiment to find your sweet spot
+- https://nesslabs.com/is-chatgpt-really-rotting-our-brains 长期用错 AI 工具, 可能给大脑带来的负面影响.
+  - 保持主动参与
+  - 用 AI 来挑战你的思考, 而不是替代它
+  - 先写出来, 之后再打磨
+  - 留意过度依赖
+  - 多试, 找到自己那个舒服的位置
 - https://youtu.be/NYs-wpYp0bY 一口气了解 A 股上市
 - https://evanhahn.com/how-i-build-software-quickly/
-  - Know how good your code needs to be for the task at hand.
-  - Start with a rough draft/spike.
-  - Try to soften requirements if you can.
-  - Don’t get distracted.
-  - Make small changes.
-  - Practice specific skills.
+  - 清楚手头这件事, 你的代码需要做到多好.
+  - 先来一版粗糙的草稿/试探.
+  - 能放松要求就把要求放松.
+  - 别分心.
+  - 小步改动.
+  - 练具体的技能.
 - https://youtu.be/xSszwsN_lkU
-  - F1 brand itself overall avenue
-  - hosting, livestreaming fee
-  - sponsorships
+  - F1 这个品牌整体的收入路子
+  - 承办和直播的费用
+  - 赞助
 - https://youtu.be/y8my6XzbwpA
-  - what is venture capital
-  - why it is profitable
-  - the comparison with angel list
+  - 什么是风险投资
+  - 为什么它能赚钱
+  - 与 angel list 的对比
 - https://www.youtube.com/watch?v=tm09cMTBTSU
   - 稳定币的三大优势
     - 便捷
@@ -95,7 +95,7 @@ cover_alt: "Cover photo: 07 run"
   - This is what leads most of us to stop drawing. Not because we lack talent, but because we've developed the ability to judge before we've developed the ability to execute. We become connoisseurs of our own inadequacy.
   - “Do.Learn”
 
-## quotes
+## 引用
 
 > 听过最温柔的一句话："我不会因为你不好的一面就离开你，其实我看着你遮遮掩掩感到不安又委屈的时刻我会更想抱紧你"
 >

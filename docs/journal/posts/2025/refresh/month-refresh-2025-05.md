@@ -1,7 +1,7 @@
 ---
 title: Monthly Refresh 2025.05
 created: 2025-06-05
-description: a rough period
+description: 一段不太顺的日子
 categories:
   - refresh
 slug: month-refresh-2025-05
@@ -12,13 +12,13 @@ cover_alt: "Cover photo: 05 mountain"
 
 <!-- more -->
 
-## keyword
+## 关键词
 
-- illness & gaming
+- 生病 & 游戏
 - war hammer 40K
-- running
+- 跑步
 
-## things
+## 记录
 
 - 黄金周前半的爬山还算成功, 不料却给后半带来了“灭顶之灾”. 不清楚是流感还是新冠, 只得在家封闭了一周多的时间, 期间也没啥心思做事情, 一味打游戏, 从另一个方面来说节省了一定的支出.
 - 黄金周的后半花了比较多的时间玩游戏, 毕竟不方便出门; Split Fiction 算得上一个不错的作品吧, 只是如果跟前作《双人成行》相比, 还是能明显感受到剧情设定上的空虚, 特意安排了主角之间相互救赎? 完全没办法让人带入感情
@@ -35,55 +35,55 @@ cover_alt: "Cover photo: 05 mountain"
   - 论据也一样, 从书本上找到特征最强的几个佐之即可
 - 尝试向同事分享 kafka 的相关内容, 在整理材料的时候发现, deepwiki 确实十分好用, 可以让一位从未接触过改 XX 的人, 在大致通读整篇之后获得 80% 左右的理解, 包括整体的架构以及核心的组件. 于是乎, 分享材料几乎变成了 deepwiki 内容的翻版, 我也不知道该如何建立自己的思路去写材料… 这是后续需要思考并熟加锻炼的课题
 
-## conclusion
+## 小结
 
 > _If an outside observer watched me for a week, how serious would they say I am about achieving my goals?_
 
-which one should you prefer?
+你更愿意选哪一个?
 
-1. the priorities you say you have
-2. the priorities your actions show you have
+1. 你说自己拥有的优先事项
+2. 你的行动显示出的优先事项
 
-## review
+## 回顾
 
-- aeron practice ❌
-- reading ❌
+- aeron 练习 ❌
+- 阅读 ❌
   - the 5 types of wealth
   - 1973 のピンボール
   - life skills for a broken world
   - 华尔街是如何写故事的
-- recover and run ✅
-- learn how to write (chinese, english, japanese) ❌
-- genimi live (conversation based association) ❌
-  - absorb everything from daili life (e.g warhammer 40k research)
+- 康复并重新跑步 ✅
+- 学习写作 (中文, 英文, 日文) ❌
+- gemini live (基于对话的联想) ❌
+  - 从日常生活里吸收一切 (比如战锤 40K 的研究)
 
-## resolution
+## 接下来
 
-- aeron learning
-  - aeron cluster sharing
-  - customized demo
+- aeron 学习
+  - aeron cluster 的分享
+  - 定制 demo
 - reading
   - the 5 types of wealth
   - the skills for a broken world
-- run possibly long distance
+- 跑步, 也许长距离
 - 中文写作
-- conversation based thinking model
+- 基于对话的思考模型
 
-## sharing
+## 分享
 
 - https://youtu.be/77omYd0JOeA
-  - how did Venice get built on swamp
+  - 威尼斯是怎么在沼泽上建起来的
 - https://youtu.be/S_jBXqUzm8U
   - アクト
 - https://linuxhandbook.com/cdpath/
-  - use `CDPATH` to place frequent access folders at hand (similar with `PATH`)
+  - 用 `CDPATH` 把常用目录放到手边 (类似 `PATH`)
 - https://nixsanctuary.com/25-essential-linux-commands-for-setting-up-monitoring-and-troubleshooting-computer-networks/
 - https://theorthagonist.substack.com/p/why-reading-business-books-is-a-waste
-  - focus on reality, not narrative
-  - strategy is situational and dynamic
-  - operational knowledge matters
-  - small, smart decisions compound
-  - mastery beats motivation
+  - 关注现实, 而不是叙事
+  - 策略是情境化的, 也是动态的
+  - 操作层面的知识很重要
+  - 小而聪明的决定会产生复利
+  - 熟练胜过动力
 - https://www.youtube.com/watch?v=qm52p9BXh60 -- the faith warhammer 40K fan animation
 - https://youtu.be/eXGXE3CVgjo -- 去了一趟世界尽头
 - https://youtu.be/Op_lsH_ys5g -- 关税过山车, 特朗普究竟想要干嘛
@@ -106,5 +106,5 @@ which one should you prefer?
   >
   > 总结一句话：你不是在为教育公平发声，而是在为自己“用最低代价占最大便宜”的愿望落空找借口。
 - https://dansinker.com/posts/2025-05-23-who-cares/
-  - who cares
-  - and why should you care
+  - 谁在乎
+  - 而你为什么要在乎

@@ -59,6 +59,23 @@ test('a Chinese post heavy in code is tagged Chinese, and an English one is not'
   await expect(page.locator('.tracks a[href="/tech/understanding-aeron/"] .lang-pill')).toHaveCount(0);
 });
 
+test('a translated post switches between its two languages and offers no third', async ({ page }) => {
+  for (const [path, lang, other, otherLang] of [
+    ['/journal/review-2025/', 'en', '/zh/journal/review-2025/', 'zh-CN'],
+    ['/life/miku-symphony-2025/', 'zh-CN', '/ja/life/miku-symphony-2025/', 'ja'],
+  ]) {
+    await page.goto(path);
+    await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    await expect(page.locator('.lang-switch a')).toHaveCount(2);
+    const title = await page.title();
+    await page.locator(`.lang-switch a[hreflang="${otherLang}"]`).click();
+    await expect(page).toHaveURL(new RegExp(`${other}$`));
+    await expect(page.locator('html')).toHaveAttribute('lang', otherLang);
+    // Comments are matched by title, so both languages must share it.
+    expect(await page.title()).toBe(title);
+  }
+});
+
 test('tag and category pages exist in every locale and list the same tracks', async ({ page }) => {
   for (const path of [
     '/tags/kubernetes/',

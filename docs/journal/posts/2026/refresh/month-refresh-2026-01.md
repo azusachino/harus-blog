@@ -60,8 +60,8 @@ cover_alt: "Cover photo: 01 lawson miku"
 - 为什么西餐里很少有炒菜 [https://www.youtube.com/watch?v=mV02PL2RpGM](https://www.youtube.com/watch?v=mV02PL2RpGM)
 - 英国是如何成为黑暗料理界王者的 [https://www.youtube.com/watch?v=fuDpd_xVNrs](https://www.youtube.com/watch?v=fuDpd_xVNrs)
 - 人民币将大幅升值？人民币的真实购买力【汤山老王】 [https://www.youtube.com/watch?v=wKplgwaCG1c](https://www.youtube.com/watch?v=wKplgwaCG1c)
-  - 廉价产品的侧面是廉价的劳动力
-  - 经济发展的目标应该是生产者与消费者都过上高品质的生活
+  - behind cheap products is cheap labor
+  - the goal of economic development should be a high-quality life for both producers and consumers
 - 都是让人上瘾，为啥槟榔没能像茶叶烟草一样风靡世界 https://www.youtube.com/watch?v=ZKigIJ96L4s
 - 为什么泛滥成灾的帝王蟹，还能卖上千元一只 https://www.youtube.com/watch?v=U2o9JxCBc0U
 - 左宗棠鸡、李鸿章杂碎，为什么美国人爱吃的中餐我们都没听过 https://www.youtube.com/watch?v=Ul64We3pOfo
@@ -76,67 +76,67 @@ cover_alt: "Cover photo: 01 lawson miku"
 
 ---
 
-### 天才的孤僻与现实意义上的成功
+### The genius's unsociability and worldly success
 
-这是一个非常犀利且现实的问题。当我们看到乔布斯（Steve Jobs）把私生女拒之门外、在停车场乱停车，或者马斯克（Elon Musk）在公开场合羞辱员工、私生活混乱时，确实会产生一种**“因果错觉”**：是不是想要达到顶级成就，就必须抛弃世俗道德，变成一个偏执狂甚至混蛋？
+This is a very sharp and realistic question. When we see Steve Jobs shut his illegitimate daughter out, park wherever he liked, or Elon Musk humiliate employees in public with a messy private life, we really do get a kind of **"causal illusion"**: to reach the top level of achievement, do you have to throw away worldly morality and turn into a paranoid, or even a jerk?
 
-对于普通人来说，坚持“正派作风”如果不能带来世俗成功，甚至可能成为一种束缚，那么它的价值究竟在哪里？
+For an ordinary person, if sticking to "decent conduct" can't bring worldly success and may even become a constraint, then where does its value lie?
 
-我们需要从**幸存者偏差、博弈论策略、以及“特权护盾”**这三个维度来拆解这个问题。
+We need to break this question down along three dimensions: **survivorship bias, game-theoretic strategy, and the "privilege shield"**.
 
-### 1. “混蛋红利”是有门槛的：天才的特权护盾
+### 1. The "jerk dividend" has a threshold: a genius's privilege shield
 
-乔布斯和马斯克之所以能“作恶”而不倒，不是因为“坏”让他们成功，而是因为他们的**核心价值（不可替代性）**实在太高，高到掩盖了他们的性格缺陷。
+Jobs and Musk could "do evil" and still stand, not because "being bad" made them succeed, but because their **core value (irreplaceability)** was so high that it covered their character flaws.
 
-- **天才的护盾效应：** 只要你能在商业或技术上创造出别人无法替代的价值（比如造出iPhone或回收火箭），社会就会对你的私德无限宽容。他们的才华和远见是他们的“免死金牌”。
-- **普通人的误区：** 对于普通人（哪怕是优秀的工程师或中层管理者）来说，如果我们没有乔布斯那样的“现实扭曲力场”，也没有马斯克那样的亿万身家，而去模仿他们的“暴君行为”或“随心所欲”，结果通常只有一个：**社会性死亡**。
-  - 你若在公司像乔布斯那样辱骂同事，会被HR开除。
-  - 你若像马斯克那样对待伴侣，会众叛亲离，且没有庞大的律师团帮你处理善后。
+- **The genius's shield effect:** as long as you can create value in business or technology that no one else can replace (like making the iPhone or recovering rockets), society will be endlessly tolerant of your private morals. Their talent and foresight are their "get-out-of-jail-free card".
+- **The ordinary person's mistake:** for ordinary people (even excellent engineers or middle managers), if we don't have Jobs's "reality distortion field" or Musk's billions, and imitate their "tyrant behavior" or "doing whatever they like", there's usually only one result: **social death**.
+  - If you insult colleagues in the office like Jobs, HR will fire you.
+  - If you treat your partner like Musk does, you lose everyone around you, and there's no huge legal team to clean up after you.
 
-**结论：** 只有当你强大到可以制定规则时，你才有资格打破规则。普通人模仿天才的“坏”，就像乞丐模仿皇帝的“狂”，结局是截然不同的。
+**Conclusion:** only when you're strong enough to make the rules are you entitled to break them. An ordinary person imitating a genius's "badness" is like a beggar imitating an emperor's "wildness" — the endings are completely different.
 
-### 2. 幸存者偏差：沉默的失败者墓地
+### 2. Survivorship bias: the silent graveyard of failures
 
-你看到了两个成功的“混蛋”，但你没看到成千上万个**性格恶劣且失败**的人。
+You see two successful "jerks", but you don't see the tens of thousands of **nasty-tempered and failed** people.
 
-- **失败的混蛋更多：** 在职场和创业圈中，绝大多数性格偏执、人品糟糕的人，并没有成为乔布斯。他们因为无法与人合作、失去信任、众叛亲离，最终死在了半路上。
-- **正派的成功者也很多：** 比如蒂姆·库克（Tim Cook）、萨提亚·纳德拉（Satya Nadella）、沃伦·巴菲特（Warren Buffett）。他们温和、正派、情绪稳定，同样取得了顶级成就。特别是纳德拉，他接手微软后，用同理心和合作精神让微软重回巅峰。
-  - 这证明：**“变坏”不是成功的必要条件，甚至不是充分条件。**
+- **There are more failed jerks:** in the workplace and in startups, the vast majority of paranoid, awful-character people did not become Jobs. They couldn't cooperate with anyone, lost trust, lost everyone around them, and ended up dead halfway.
+- **There are plenty of decent successful people too:** Tim Cook, Satya Nadella, Warren Buffett. They're gentle, decent, emotionally stable, and they reached the top achievements just the same. Nadella especially: after taking over Microsoft, he used empathy and a cooperative spirit to bring Microsoft back to the top.
+  - Which proves: **"turning bad" is not a necessary condition for success, not even a sufficient one.**
 
-### 3. 博弈论视角：正派是普通人的“最优算法”
+### 3. The game-theory view: decency is the ordinary person's "optimal algorithm"
 
-如果你是一个后端工程师，我们可以用**系统架构**和**算法**来理解这个问题。
+If you're a backend engineer, we can understand this with **system architecture** and **algorithms**.
 
-人生是一场**“重复博弈”**（Repeated Game），而不是一次性博弈。
+Life is a **"repeated game"** (Repeated Game), not a one-shot game.
 
-- **混蛋策略（Defect）：** 在短期博弈中，欺骗、压榨、不讲武德确实可能获得最大收益（比如割韭菜）。但这种策略会导致你的“信用系统”崩塌。
-- **正派策略（Cooperate）：** 对于没有绝对权力垄断的普通人来说，“正派”其实是一种**降低交易成本的手段**。
-  - 如果你诚实、靠谱、有原则，别人与你合作的风险成本最低。
-  - 在这个高度协作的社会，**“靠谱”**（Trustworthiness）是普通人能积累的最具复利效应的资产。
+- **The jerk strategy (Defect):** in a short-term game, cheating, squeezing and playing dirty really can get you the maximum payoff (fleecing the little guy, for example). But this strategy makes your "credit system" collapse.
+- **The decent strategy (Cooperate):** for ordinary people with no absolute monopoly on power, "decency" is really a **way of lowering transaction costs**.
+  - If you're honest, reliable and principled, the risk cost of cooperating with you is the lowest.
+  - In this highly collaborative society, **"trustworthiness"** (Trustworthiness) is the asset with the most compound effect that an ordinary person can accumulate.
 
-为什么还要坚持正派？
+Why still stick to being decent?
 
-因为你不知道哪怕是一次“人设崩塌”在未来会让你付出多大的代价（被行业封杀、被朋友圈拉黑）。正派是普通人在充满不确定性的世界里，最稳健的风险控制策略。
+Because you don't know how much even a single "persona collapse" will cost you in the future (blacklisted by the industry, blocked by your friends). Decency is the ordinary person's most solid risk-control strategy in an uncertain world.
 
-### 4. 重新定义“成就”与“代价”
+### 4. Redefining "achievement" and "cost"
 
-乔布斯临终前并没有那么快乐，他充满了悔恨；马斯克虽然富有，但他的焦虑和孤独感也是肉眼可见的（睡在工厂地板、家庭关系破碎）。
+Jobs wasn't that happy at the end; he was full of regret. Musk is rich, but his anxiety and loneliness are visible to the eye (sleeping on the factory floor, a broken family).
 
-- **必须承认的代价：** 那些为了成就而牺牲人性的人，往往生活在一个极度孤独、充满敌意的世界里。他们必须时刻保持战斗状态，因为他们没有真正的盟友，只有利益相关者。
+- **The cost you have to acknowledge:** people who sacrifice their humanity for achievement often live in an extremely lonely, hostile world. They have to stay in combat mode at all times, because they have no real allies, only stakeholders.
 
-- **普通人的幸福公式：** 作为一个普通人（即使是高收入的工程师），我们的幸福感很大程度上来源于**良好的人际关系**（家庭、朋友、受人尊敬）。
-  - 如果为了追求所谓的“顶级成就”而众叛亲离，对于非偏执狂的普通人来说，这种“成功”带来的痛苦可能远大于快乐。
+- **The ordinary person's happiness formula:** as an ordinary person (even a well-paid engineer), our happiness comes largely from **good relationships** (family, friends, being respected).
+  - If you lose everyone around you chasing so-called "top achievement", then for an ordinary person who isn't a paranoid, that "success" may bring far more pain than joy.
 
-### 总结
+### Summary
 
-对于普通人来说，以“正派作风”要求自己，**非常有必要**。但这不仅仅是为了道德高尚，而是出于**功利主义的生存智慧**：
+For ordinary people, holding yourself to "decent conduct" is **very necessary**. But it's not just for moral high ground: it comes from **utilitarian survival wisdom**:
 
-1. **生存策略：** 我们没有乔布斯的“才华护盾”，正派是我们建立社会合作网络的入场券。
-2. **风控手段：** 正派能让你避开那些毁灭性的“黑天鹅事件”（如身败名裂、牢狱之灾）。
-3. **长期主义：** 在漫长的人生博弈中，**“好人品”带来的复利，往往比“走捷径”带来的暴利更持久。**
+1. **Survival strategy:** we don't have Jobs's "talent shield"; decency is our ticket into a network of social cooperation.
+2. **Risk control:** decency lets you avoid those devastating "black swan events" (a ruined reputation, landing in jail).
+3. **Long-termism:** in a long life's game, **the compound interest of "good character" is often more lasting than the windfall from "taking shortcuts".**
 
-一句话建议：
+One sentence of advice:
 
-你可以学习乔布斯的极致审美和马斯克的第一性原理，但千万不要学习他们的混蛋性格。那是他们成功的副作用，而不是原因。既然我们只是在升级打怪的普通玩家，**“知行合一”**依然是通关副本最稳妥的攻略。
+You can learn Jobs's extreme aesthetics and Musk's first principles, but by all means don't learn their jerk personalities. That was a side effect of their success, not the cause. Since we're just ordinary players leveling up and fighting mobs, **"the unity of knowledge and action"** is still the safest walkthrough for clearing the dungeon.
 
 ---
