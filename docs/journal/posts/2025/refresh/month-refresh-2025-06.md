@@ -5,6 +5,7 @@ description: 想法与做过的事
 categories:
   - refresh
 slug: month-refresh-2025-06
+llm: translated
 comments: true
 cover: "/assets/images/2025/DelicateArch.webp"
 cover_alt: "Cover photo: Delicate Arch"

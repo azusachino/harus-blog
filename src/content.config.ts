@@ -18,6 +18,8 @@ const post = z.object({
   tags: z.array(z.string().regex(/^[a-z0-9-]+$/, 'tags must be lowercase')).optional(),
   slug: z.string(),
   lang: z.string().optional(),
+  // What an LLM did to the text; shown beside the date.
+  llm: z.enum(['translated', 'improved']).optional(),
   comments: z.boolean().default(false),
   // Cover image shown above the post (a /assets/... path) and its alt text.
   cover: z.string().optional(),

@@ -8,6 +8,7 @@ groups (Added, Changed, Fixed, Removed).
 
 ### Added
 
+- Posts whose text an LLM translated or improved say so beside the date (`llm: translated` or `llm: improved` in the frontmatter).
 - Songs fall like meteors through the empty space on both sides of the home page: a flower-shaped video thumbnail, loaded from YouTube, with a glowing tail. Hovering or focusing one stops it and opens it into the whole card, a click opens the video, a button stops them all, reduced motion shows still cards, and windows under 1440px have none.
 - Optional `slug` in series chapter frontmatter: it overrides the URL segment while the filename keeps setting the order, so a chapter can be renumbered without changing its published URL. Used to put Effective C++ chapters 06-08 in the book's order.
 - Workstation-style `make preview` and `make preview-stop` targets in `Makefile`, serving `dist/` on loopback (`127.0.0.1:4342`) and binding Tailscale Serve slot `9442`.

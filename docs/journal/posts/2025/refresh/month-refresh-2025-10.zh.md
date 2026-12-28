@@ -5,6 +5,7 @@ description: 选难的那一个
 categories:
   - refresh
 slug: month-refresh-2025-10
+llm: translated
 comments: true
 cover: "/assets/images/2025/10-fleurs.webp"
 cover_alt: "Cover photo: 10 fleurs"

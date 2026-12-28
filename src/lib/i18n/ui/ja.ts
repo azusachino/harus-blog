@@ -80,6 +80,7 @@ export const ja: UiCopy = {
     nextTrack: '次の記事 →',
     comments: 'コメント',
     moreNav: 'もっと見る',
+    llm: { translated: 'LLM 翻訳', improved: 'LLM 推敲' },
   },
   search: {
     modalLabel: 'クイック検索',

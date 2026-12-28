@@ -5,6 +5,7 @@ description: 愤世嫉俗很容易, 但走不通
 categories:
   - review
 slug: review-2025
+llm: translated
 comments: true
 cover: "/assets/images/2025/ordinary-life.webp"
 cover_alt: "Cover photo: ordinary life"

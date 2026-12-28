@@ -83,6 +83,7 @@ export const en = {
     nextTrack: 'next track →',
     comments: 'Comments',
     moreNav: 'More',
+    llm: { translated: 'LLM-translated', improved: 'LLM-improved' },
   },
   search: {
     modalLabel: 'Quick switcher',

@@ -5,6 +5,7 @@ description: consistency is the hard choice
 categories:
   - refresh
 slug: month-refresh-2025-11
+llm: translated
 comments: true
 cover: "/assets/images/2025/11-yamanote.webp"
 cover_alt: "Cover photo: 11 yamanote"

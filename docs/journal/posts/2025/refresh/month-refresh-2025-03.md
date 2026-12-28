@@ -5,6 +5,7 @@ description: 体验生活
 categories:
   - refresh
 slug: month-refresh-2025-03
+llm: translated
 comments: true
 cover: "/assets/images/2025/03-services.webp"
 cover_alt: "Cover photo: 03 services"

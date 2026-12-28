@@ -5,6 +5,7 @@ description: the curse of knowledge
 categories:
   - refresh
 slug: month-refresh-2026-01
+llm: translated
 comments: true
 cover: "/assets/images/2026/01-lawson-miku.webp"
 cover_alt: "Cover photo: 01 lawson miku"

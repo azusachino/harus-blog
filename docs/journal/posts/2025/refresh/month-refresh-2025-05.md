@@ -5,6 +5,7 @@ description: 一段不太顺的日子
 categories:
   - refresh
 slug: month-refresh-2025-05
+llm: translated
 comments: true
 cover: "/assets/images/2025/05-mountain.webp"
 cover_alt: "Cover photo: 05 mountain"

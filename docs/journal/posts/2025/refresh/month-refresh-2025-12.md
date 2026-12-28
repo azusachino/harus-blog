@@ -5,6 +5,7 @@ description: timeless
 categories:
   - refresh
 slug: month-refresh-2025-12
+llm: translated
 comments: true
 ---
 

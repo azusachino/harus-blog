@@ -5,6 +5,7 @@ description: 夏が終わっていく
 categories:
   - life
 slug: yorushika-live-2025-09-30
+llm: translated
 comments: true
 cover: "/assets/images/2025/10-live.webp"
 cover_alt: "Cover photo: 10 live"

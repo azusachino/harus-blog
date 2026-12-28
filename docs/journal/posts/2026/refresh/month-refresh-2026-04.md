@@ -5,6 +5,7 @@ description: the country-side life
 categories:
   - refresh
 slug: month-refresh-2026-04
+llm: translated
 comments: true
 cover: "/assets/images/2026/04-tottori.webp"
 cover_alt: "Cover photo: 04 tottori"

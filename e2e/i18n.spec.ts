@@ -68,6 +68,7 @@ test('a translated post switches between its two languages and offers no third',
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
     await expect(page.locator('.lang-switch a')).toHaveCount(2);
     const title = await page.title();
+    await expect(page.locator('.meta .llm')).toHaveText('LLM-translated');
     const neighbours = () => page.locator('nav.prevnext a').evaluateAll((links) => links.map((a) => a.getAttribute('href')!.replace(/^\/(zh|ja)\//, '/')));
     const before = await neighbours();
     expect(before.length).toBeGreaterThan(0);
@@ -76,8 +77,11 @@ test('a translated post switches between its two languages and offers no third',
     await expect(page.locator('html')).toHaveAttribute('lang', otherLang);
     // Comments are matched by title, so both languages must share it.
     expect(await page.title()).toBe(title);
+    await expect(page.locator('.meta .llm')).toHaveText(otherLang === 'ja' ? 'LLM 翻訳' : 'LLM 翻译');
     expect(await neighbours()).toEqual(before);
   }
+  await page.goto('/life/how-to-read-a-book/');
+  await expect(page.locator('.meta .llm')).toHaveCount(0);
 });
 
 test('tag and category pages exist in every locale and list the same tracks', async ({ page }) => {

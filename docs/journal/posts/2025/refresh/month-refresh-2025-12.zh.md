@@ -5,6 +5,7 @@ description: 永恒
 categories:
   - refresh
 slug: month-refresh-2025-12
+llm: translated
 comments: true
 ---
 

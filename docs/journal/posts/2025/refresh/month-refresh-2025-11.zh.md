@@ -5,6 +5,7 @@ description: 坚持才是难的那个选择
 categories:
   - refresh
 slug: month-refresh-2025-11
+llm: translated
 comments: true
 cover: "/assets/images/2025/11-yamanote.webp"
 cover_alt: "Cover photo: 11 yamanote"

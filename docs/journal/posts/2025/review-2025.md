@@ -5,6 +5,7 @@ description: cynicism is easy, but leads to nowhere
 categories:
   - review
 slug: review-2025
+llm: translated
 comments: true
 cover: "/assets/images/2025/ordinary-life.webp"
 cover_alt: "Cover photo: ordinary life"
@@ -74,29 +75,29 @@ If an outside observer watched me for a week, how serious would they say I am ab
 
 ---
 
-People of different classes think differently and decide differently. So if you want to influence others efficiently, you have to master a **tiered communication strategy**.
+不同阶层的人，思维方式不同，决策逻辑不同，因此，想要高效影响他人，就必须掌握**分层沟通的策略**。
 
-### People at the bottom live in emotion
+### 底层人活在情绪里
 
-They lack enough information and logical training, so they're more easily driven by emotion. Lofty reasoning does them no good; what they need is **emotional resonance**, a **sense of belonging**, a **simple us-and-them divide**.
+他们缺乏足够的信息和逻辑训练，更容易被情感驱动。对他们讲大道理没用，他们需要的是**情绪共鸣**、是**归属感**、是**简单的敌我划分**。
 
-### People in the middle rely on logic
+### 中层人依赖逻辑
 
-They're educated and able to analyze, but they're also trapped in the rules. They need a "**reasonable**" explanation, a "**correct**" process, and a **conclusion** that can be proven.
+他们受过教育，有分析能力，但也困在规则里。他们需要“**合理**”的解释，需要“**正确**”的流程，需要能被证明的**结论**。
 
-### People at the top recognize only interest
+### 上层人只认利益
 
-They've long seen through every rule and every moral cloak, and care only about "**is it worth it**". To them, **emotion is a tool, logic is a means, and only interest is eternal**.
+他们早已看透一切规则和道德的外衣，只关心“**值不值得**”。对他们来说，**情绪是工具，逻辑是手段，唯有利益永恒**。
 
 ---
 
-When "be political" is demanded over and over, it really means the facts can no longer be spoken of;
-when "take a stance" is preached again and again, it really means fairness is no longer intended;
-when "the big picture matters most" starts being stressed, it means they know full well it's unreasonable and are going to force it through anyway.
-The so-called "be political, take a stance, the big picture matters most" is just hooliganism, just unreasonableness, just lawlessness, just the law of the jungle where the strong prey on the weak.
-Every swindler in the world has only one trick: invent a glorious past, promise you a splendid future, and then ask you to sacrifice your present.
+当反复要求要“讲政治”时，其实就是没法再讲事实了；
+当一再宣传“讲立场”时，其实就是不打算讲公正了；
+当开始强调“大局为重”时，意思就是知道明明不合情理，也要霸王硬上弓了。
+所谓“讲政治、讲立场、大局为重”，其实就是耍流氓、就是不讲理、就是无法无天、就是弱肉强食的丛林法则。
+全天下的骗子只有一个伎俩，那就是编造辉煌的过去，并许诺你精彩的未来，然后要你牺牲你的现在。
 
-——易中天 (translated from the Chinese)
+——易中天
 
 ---
 

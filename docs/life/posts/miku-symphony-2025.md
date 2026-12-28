@@ -5,6 +5,7 @@ description: wowaka 桑, 谢谢
 categories:
   - life
 slug: miku-symphony-2025
+llm: translated
 comments: true
 cover: "/assets/images/2025/10-symphony.webp"
 cover_alt: "Cover photo: 10 symphony"

@@ -5,6 +5,7 @@ description: 没有成果便是无意义
 categories:
   - refresh
 slug: month-refresh-2025-02
+llm: translated
 comments: true
 ---
 
