@@ -5,17 +5,18 @@ description: 没有成果便是无意义
 categories:
   - refresh
 slug: month-refresh-2025-02
+llm: translated
 comments: true
 ---
 
 近乎一事无成的二月.
 
-## keyword
+## 关键词
 
-- strict work session
+- 严格的工作时段
 - cdk & kong gateway
 
-## things
+## 记录
 
 - 工作上没有太多进展, 很多回头返工的事情, 也有很多做了没能落地的事情
 - 学习上, 基本上也是进展缓慢, 还是没有分清重点是什么, 太容易被每天早上看资讯的时间干扰, 就忘记今天应该做什么了
@@ -24,14 +25,14 @@ comments: true
 - tailscale 组网相当好用, 简单一行就可以让所有的个人设备都互联互通, 虽然没办法像 VPN 一样设置路由规则, 但使用下来倒也没有太大差距
 - 晚上睡觉时间往后推迟不少, 即便如此, 晚上其实也没有完成任何“完整”的事情, 游戏也没有怎么玩, 提不起太大的兴趣
 
-## conclusion
+## 小结
 
 - 虽然每天都列了计划, 但大多都没有实现
 - 月初干劲很足, 月末就慢慢懈怠了
 
-## review
+## 回顾
 
-- reading with questions
+- 带着问题阅读
   - 想象的共同体 ❌
   - 比较的幽灵 ❌
   - 社会学的想象力 ❌
@@ -42,22 +43,22 @@ comments: true
 - 口语练习, with gemini live
   - 月初还做了几次, 月末就渐渐忘记了
 
-## resolution
+## 接下来
 
 - aeron in practice https://github.com/azusachino/sakuranbo
-- running (weekly twice maybe)
-- gemini live maybe more frequently
-- reading
+- 跑步 (也许一周两次)
+- gemini live 或许更频繁一些
+- 阅读
   - 查理之道
   - 芒格之道
   - 性心理学
   - 叔本华的治疗
 
-## what I read
+## 读过
 
 - 《打开一颗心》
 
-## sharing
+## 分享
 
 > Once something is obvious and working, people tend to underestimate it.
 

@@ -39,6 +39,7 @@ const link = (p?: LocalizedPost) => p && { href: p.href, title: p.post.data.titl
     created={day(post.data.created)}
     modified={post.data.modified ? day(post.data.modified) : undefined}
     length={trackLength(post.body)}
+    llm={post.data.llm}
     tags={[...post.data.categories, ...(post.data.tags ?? [])]}
     headings={headings}
     prev={link(older)}

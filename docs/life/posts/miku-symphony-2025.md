@@ -1,10 +1,11 @@
 ---
 title: 初音ミクシンフォニー2025
 created: 2025-10-05
-description: wowakaさん、ありがとう
+description: wowaka 桑, 谢谢
 categories:
   - life
 slug: miku-symphony-2025
+llm: translated
 comments: true
 cover: "/assets/images/2025/10-symphony.webp"
 cover_alt: "Cover photo: 10 symphony"
@@ -12,7 +13,7 @@ cover_alt: "Cover photo: 10 symphony"
 
 <!-- more -->
 
-Rella 先生、wowaka さん、 ヒトリエの皆さん、指揮の栗田さん、東京りぃルハーモニー交响楽団の皆さんに感謝の気持ちを送ります、ありがとうございました。
+想对 Rella 先生, wowaka 桑, ヒトリエ 的各位, 指挥的栗田桑, 東京りぃルハーモニー交响楽団的各位说声感谢, 谢谢你们.
 
 说实话, 这还只是我第二次听交响乐, 应该来说有一定的进步了吧, 至少能够注意到不同的音部, 合唱的切入时机, 尤其是架子鼓的节奏 maker?
 
@@ -30,7 +31,7 @@ Rella 先生、wowaka さん、 ヒトリエの皆さん、指揮の栗田さん
 
 ![.](/assets/images/2025/10/miku-symphony-02.webp)
 
-## todays yokohama
+## 今日横滨
 
 ![.](/assets/images/2025/10/miku-symphony-03.webp)
 

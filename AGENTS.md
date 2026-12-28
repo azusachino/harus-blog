@@ -22,7 +22,10 @@ split into type-based sections — **no year-wise layout**. The site code is at 
 - **Owner-only `docs/`** — Every Markdown file under `docs/` (tech posts, series chapters, journals,
   life essays) is written by the owner. Agents work on site code (`src/`, `scripts/`, `public/`),
   build/lint/frontmatter checks, and images/assets (LLM-assisted art, resizing, EXIF stripping), and
-  never draft, rewrite, or polish prose under `docs/`.
+  never draft, rewrite, or polish prose under `docs/`. One exception: when the owner asks for it,
+  agents translate a post into its sibling language files. Lines already in the target language stay
+  as written, a translated quotation with a named author is marked as a translation, every file
+  with translated text carries `llm: translated`, and the owner reads it before it is published.
 - **Tech** — `docs/tech/posts/` + `docs/tech/series/<name>/NN.<title>.md` (ordered tutorials; the
   filename sets the order and, by default, the URL: `/tech/series/<name>/NN.<title>/`; an optional `slug` overrides the URL segment so a renumbered chapter keeps its published URL).
 - **Journal** — `docs/journal/posts/<YYYY>/…`: weekly reports, monthly refreshes, yearly reviews.
@@ -39,7 +42,8 @@ split into type-based sections — **no year-wise layout**. The site code is at 
   `description`, `categories`, optional `tags`, `slug`, `comments: true`, optional `cover` + `cover_alt`
   — in that order. Series chapters need only `title` + `created` + `description` (optional `modified`, `tags`, `slug`, `cover` + `cover_alt`); any other key fails the check, since the series schema would drop it. Series tags are broad topics (`linux`, `java`, `kubernetes`, `concurrency`, `memory`, …), not product or library names that a broader tag already covers (`jvm`, `kafka`, `runc`); add a new tag only when it will cover at least two pages. A cover is the chapter's own image, never one borrowed from another post.
   Categories and tags are **lowercase** (`research`/`practice`, `weekly`/`refresh`/`review`, `life`). Optional `lang`
-  (`en`/`zh-CN`/`ja`) overrides the detected article language.
+  (`en`/`zh-CN`/`ja`) overrides the detected article language. Optional `llm` (`translated`/`improved`), after `lang` and on
+  posts only, says what an LLM did to the text and shows as a label beside the date.
 - `created`/`slug` drive ordering and URLs (`/<section>/<slug>/`); future-dated posts are drafts.
 - Posts stay plain CommonMark: no MDX, no attribute markers, no shortcodes. The cover lives in
   frontmatter; embeds get components, not syntax inside posts.
@@ -54,9 +58,9 @@ split into type-based sections — **no year-wise layout**. The site code is at 
 - URLs of published pages never change.
 - **Locales**: `en` is unprefixed, `/zh/` and `/ja/` are the other two. A locale is the site's
   *chrome* language. Every page except a post body exists in all three, and every listing (index,
-  tag, category, archive, series, shelf) lists the same posts in every locale — each at the URL the
-  post owns, with a language pill when it is not in the page's language. A post is written in one
-  language and owns one URL; a sibling `<slug>.zh.md` / `<slug>.ja.md` puts a translation at that
+  tag, category, archive, series, shelf) lists the same posts in every locale — each at that
+  locale's translation when it has one, otherwise at the post's unprefixed URL, with a language
+  pill when it is not in the page's language. A post is written in one language; a sibling `<slug>.zh.md` / `<slug>.ja.md` puts a translation at that
   locale's prefix, and no page is built for a locale that has no file. `publishedListing`,
   `seriesListing` and `taggedTracks` are the listing set; `publishedLocalized`, `seriesAlbums` and
   the `groupedListings` builders decide which pages exist.

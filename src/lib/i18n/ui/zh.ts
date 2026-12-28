@@ -80,6 +80,7 @@ export const zh: UiCopy = {
     nextTrack: '下一篇 →',
     comments: '评论',
     moreNav: '更多',
+    llm: { translated: 'LLM 翻译', improved: 'LLM 润色' },
   },
   search: {
     modalLabel: '快速搜索',

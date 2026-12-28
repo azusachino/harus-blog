@@ -5,6 +5,7 @@ description: cynicism is easy, but leads to nowhere
 categories:
   - review
 slug: review-2025
+llm: translated
 comments: true
 cover: "/assets/images/2025/ordinary-life.webp"
 cover_alt: "Cover photo: ordinary life"
@@ -18,8 +19,8 @@ fire watcher
 
 ---
 
-- 不要为过去而后悔，也不要为将来而担忧，全神贯注于此刻，如此就能获得心安。
-- 无论是习惯于为过去后悔，还是为未来担忧的人，他们都过度自信。过去的事情已经过去，所有人都知道无论怎么想也改变不了即成事实，那么他们忍不住去后悔，说明他们有一种自信，可以不承认现实，可以逆转时空，可以修改因果，所以才愿意不断花时间花精力。
+- Don't regret the past and don't worry about the future; focus entirely on this moment, and you'll find peace of mind.
+- Whether a person is used to regretting the past or worrying about the future, they are all overconfident. What's done is done, and everyone knows that no matter how much you think about it, you can't change an accomplished fact. So the fact that they still can't help regretting means they have a kind of confidence: that they can refuse to accept reality, reverse time and space, and rewrite cause and effect. That's why they're willing to keep spending time and energy on it.
 
 ---
 
@@ -100,24 +101,24 @@ If an outside observer watched me for a week, how serious would they say I am ab
 
 ---
 
-建议大家千万不要「一边做，一边怀疑」
+My advice: never "do while doubting"
 
-高能量的人能够看到事实的简单框架：然后解决和面对，在这个过程中没有任何的情绪干扰，创伤的反应，幻觉的扰乱，就是看见，处理，一气呵成，剩下时间去感受体验生活的美，又能补充能量，所以精神能量状态始终都是高于别人。
+High-energy people see the simple framework of the facts, and then face and solve them. In that process there's no emotional interference, no trauma response, no hallucination getting in the way — just see it, handle it, all in one go — and with the time left they feel and experience the beauty of life, which replenishes energy, so their mental energy is always higher than other people's.
 
-低能量的人则相反：看不清事实的本质，还没看到问题的核心是什么，恐惧/担忧/焦虑等负面情绪就自动袭来，整个人就陷入到糟糕的情绪里面耗能严重，既无力解决问题也没心情享乐，而日还容易自责，导致能量回血慢，所以长期处干低能量的状态。
+Low-energy people are the opposite: they can't see the essence of the facts, and before they've even found what the core of the problem is, negative emotions like fear/worry/anxiety come rushing in on their own, and the whole person sinks into bad feelings, burning through energy fast. They have no strength to solve the problem and no mood to enjoy anything, and they easily blame themselves, so their energy recovers slowly, and they stay in a low-energy state for the long run.
 
-在行动中，最忌讳的是还没有付出多少努力和行动，就开始对各种细节和问题怀疑和犹豫不决。
+In taking action, the worst thing is to start doubting and hesitating over every detail and problem before you've put in much effort or action.
 
-这种怀疑和犹豫，正是你行动力的最大杀手。你总是过于担心自己是否足够好，是否完美，但从来没有真正开始去做。你陷入了思维的泥潭，而忘了最初的目标——行动。
+That doubt and hesitation is the biggest killer of your drive to act. You always worry too much about whether you're good enough, whether it's perfect, but you never really start doing it. You fall into the mud of thinking and forget the original goal — action.
 
-如果你总是被自己的情绪所牵制，停滞不前，那你就错过了最宝贵的机会。你要相信：真正能改变一切的，不是完美的计划，而是毫不犹豫的行动。无论开始多么不完美，迈出第一步，才是改变现状的起点。
+If you're always held back by your own emotions and stand still, you miss the most precious opportunity. Believe this: what truly changes everything is not a perfect plan, but action without hesitation. No matter how imperfect the start, taking the first step is where changing your situation begins.
 
-不要再被焦虑束缚，走出舒适区，全力投入每一次行动，不管结果如何，过程本身会给你带来更多的成长和反馈。只要开始了，一切都会变得越来越顺利。
+Stop being bound by anxiety, step out of your comfort zone, throw yourself fully into every action; whatever the result, the process itself brings you more growth and feedback. As long as you've started, everything gets smoother and smoother.
 
-你接纳什么，什么就消失
+Whatever you accept, disappears
 
-你排斥什么，什么就存在
+Whatever you reject, persists
 
-无论任何事情都要先去做, 不管做的有多么糟糕， 再慢慢改，一个粗糙的开始，就是最好的开始。 想干一件事，可以先懒惰的去干，非常粗糙的去干，丢掉一切的得失心去干。不要等自己所有都准备完美了，再去干。 先混上一段时间，你就会发现，你的这个技能就突发猛进了，就突然变得厉害了，只要开始了,后边会越来越上手起来，越有正面反馈，然后就会有起色的。 无从下手的时候，就随便糊弄一下，假装自己游刃有余就好了。 这个其实就是一个由低到高，由慢到快，量变决定质变的过程，干的烂总比没有干好。 记住，先完成再完美！
+Whatever it is, do it first — no matter how badly you do it — and then slowly fix it. A rough start is the best start. If you want to do something, you can do it lazily first, do it very roughly, drop all thought of gain and loss and just do it. Don't wait until you've prepared everything perfectly to start. Mess around with it for a while first, and you'll find this skill of yours suddenly leaps forward, suddenly gets good; once you've started, the rest gets easier and easier, with more positive feedback, and then things pick up. When you don't know where to start, just muddle through it and pretend you know what you're doing. This is really a process from low to high, from slow to fast, where quantity decides quality. Doing it badly is always better than not doing it. Remember: finish first, then make it perfect!
 
 ---

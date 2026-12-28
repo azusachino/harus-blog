@@ -23,6 +23,7 @@ interface Props {
   created?: string;
   modified?: string;
   length: string;
+  llm?: 'translated' | 'improved';
   tags?: string[];
   headings: { depth: number; slug: string; text: string }[];
   prev?: Link;
@@ -39,6 +40,7 @@ const {
   created,
   modified,
   length,
+  llm,
   tags = [],
   headings,
   prev,
@@ -65,6 +67,7 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
         </time>
       )}
       <span>♪ {length}</span>
+      {llm && <span class="llm">{copy.article.llm[llm]}</span>}
       {tags.map((t) => <a class="tag" href={localePath(`/tags/${t}/`, locale)}>#{t}</a>)}
     </p>
     <Waveform seed={title} />
@@ -120,6 +123,12 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
   .meta time,
   .meta span {
     white-space: nowrap;
+  }
+
+  .meta .llm {
+    padding: 0 0.55rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
   }
 
   .meta .modified {

@@ -5,6 +5,7 @@ description: the country-side life
 categories:
   - refresh
 slug: month-refresh-2026-04
+llm: translated
 comments: true
 cover: "/assets/images/2026/04-tottori.webp"
 cover_alt: "Cover photo: 04 tottori"
@@ -43,16 +44,16 @@ The countryside life was great, but I have to remind myself that it isn't real l
 - 最近爆火的 Harness Engineering 到底是个啥 https://www.youtube.com/watch?v=3DlXq9nsQOE
 - 量化绞杀 https://youtu.be/-rUBUbYpuXM
 - 将蓝莓拉下神坛 https://youtu.be/0U8euiflpJ0
-  - 更加理智地看待事物, 这才是“正确”的生活态度
+  - looking at things more rationally — that's the "correct" attitude to life
 
 ---
 
-### 量化绞杀
+### Quantitative Strangulation
 
-- 一分钟杀猪（虚假挂单）：利用开盘前的撮合机制虚假挂单诱多，在最后一秒撤单并反手融券砸盘，让散户由于 T+1 规则被套 [02:50]。
-- 定向爆破心理防线：通过大数据计算出散户密集止损位，利用集中抛售瞬间击穿，触发散户自动割肉后再低位接回 [03:56]。
-- 资讯收割：AI（如接入 DeepSeek）在 0.01 秒内完成新闻解读并下单，当散户看到新闻推送时，股价早已透支利好 [04:51]。
-- 规则霸凌（T+0 降维打击）：散户受限于 T+1，而量化机构通过底仓和融券实质上实现了 T+0。在行情突变时，量化能瞬间锁定利润，散户只能看着灰色的卖出按钮叹息 [05:22]。
-- 高频轮动（电风扇行情）：量化通过高频监测人为制造板块快速轮动，诱导散户频繁换股，从而在每一步切换中进行收割 [05:53]。
+- One-minute pig slaughtering (fake orders): use the pre-open matching mechanism to place fake orders and lure in the bulls, cancel at the last second and flip to shorting to smash the price, trapping retail investors under the T+1 rule [02:50].
+- Targeted demolition of the psychological line: calculate the levels where retail investors cluster their stop-losses from big data, then break through them in an instant with concentrated selling, triggering retail investors to cut their losses automatically and then buying back at the bottom [03:56].
+- News harvesting: AI (hooked up to DeepSeek, say) reads a news item and places an order within 0.01 seconds; by the time retail investors see the news push, the stock price has already priced in the good news [04:51].
+- Rule bullying (a T+0 dimensional strike): retail investors are limited by T+1, while quant institutions effectively get T+0 through base positions and margin shorting. When the market turns suddenly, quant can lock in profit in an instant, while retail investors can only sigh at a greyed-out sell button [05:22].
+- High-frequency rotation (the electric-fan market): quant uses high-frequency monitoring to artificially create rapid sector rotation, luring retail investors into switching stocks constantly, and harvesting at every switch [05:53].
 
 ---

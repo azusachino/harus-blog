@@ -1,10 +1,11 @@
 ---
 title: ヨルシカ 盗作再演
 created: 2025-10-05
-description: 夏が終わっていく
+description: 夏天渐近尾声
 categories:
   - life
 slug: yorushika-live-2025-09-30
+llm: translated
 comments: true
 cover: "/assets/images/2025/10-live.webp"
 cover_alt: "Cover photo: 10 live"
@@ -12,7 +13,7 @@ cover_alt: "Cover photo: 10 live"
 
 <!-- more -->
 
-## thoughts
+## 感想
 
 百日红, 无疑是这出演唱会中出现过最多的字眼, 朗诵的内容, 歌词.
 
@@ -24,26 +25,26 @@ cover_alt: "Cover photo: 10 live"
 
 ### 百日红 サルスベリ
 
-百日紅という花について：
+关于百日红这种花:
 
-- 夏から秋にかけて長期間咲く花木です
-- 名前の通り「百日間紅い花が咲く」という意味
-- ピンク、赤、白、紫など様々な色があります
-- 樹皮がツルツルしていて、猿も滑ると言われることから「猿滑（さるすべり）」とも呼ばれます
+- 从夏天到秋天长时间开花的观赏树木
+- 正如名字所说, 就是“一百天里红花盛开”的意思
+- 有粉色、红色、白色、紫色等各种颜色
+- 树皮滑溜溜的, 据说连猴子也会滑下来, 所以也被叫做“猿滑 (さるすべり)”
 
-込められた思い：
+寄托的寓意:
 
-百日紅には以下のような思いや象徴が込められています：
+百日红里寄托着这样一些寓意与象征:
 
-**雄弁・愛嬌** - 華やかで長く咲き続ける姿から
+**雄辩、爱娇** - 源自华丽而长久盛开的样子
 
-**あなたを信じる** - 長期間咲き続ける忠実さから
+**相信你** - 源自长期持续盛开的忠实
 
-**潔白** - 特に白い百日紅に
+**洁白** - 尤其指白色的百日红
 
-**活力・元気** - 暑い夏の間も元気に咲く姿から
+**活力、元气** - 源自炎热夏天里也照样精神盛开的样子
 
-日本の文学や詩歌でも、夏の風物詩として親しまれ、その鮮やかな色と長く咲き続ける姿が、情熱や持続する愛情の象徴として表現されることがあります。
+在日本的文学和诗歌里, 它也作为夏日的风物为人所熟知, 那鲜艳的颜色和长久盛开的样子, 有时会被描写成热情与持续的爱情的象征.
 
 ### 盗作
 
@@ -60,8 +61,8 @@ cover_alt: "Cover photo: 10 live"
     <li>思想犯<span class="lyrics"><a href="https://www.uta-net.com/song/286906/" target="_blank">歌詞</a></span></li>
     <li>逃亡<span class="lyrics"><a href="https://www.uta-net.com/song/288470/" target="_blank">歌詞</a></span></li>
     <li>幼年期、思い出の中</li>
-    <li>夜行<span class="lyrics"><a href="https://www.uta-net.com/song/282379/" target="_blank">歌詞</a></span><span class="font01">アニメーション映画『泣きたい私は猫をかぶる』挿入歌</span></li>
-    <li>花に亡霊<span class="lyrics"><a href="https://www.uta-net.com/song/284491/" target="_blank">歌詞</a></span><span class="font01">アニメーション映画『泣きたい私は猫をかぶる』主題歌</span></li>
+    <li>夜行<span class="lyrics"><a href="https://www.uta-net.com/song/282379/" target="_blank">歌詞</a></span><span class="font01">动画电影《泣きたい私は猫をかぶる》插入曲</span></li>
+    <li>花に亡霊<span class="lyrics"><a href="https://www.uta-net.com/song/284491/" target="_blank">歌詞</a></span><span class="font01">动画电影《泣きたい私は猫をかぶる》主题曲</span></li>
 </ol>
 
 ## 横浜

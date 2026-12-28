@@ -5,6 +5,7 @@ description: consistency is the hard choice
 categories:
   - refresh
 slug: month-refresh-2025-11
+llm: translated
 comments: true
 cover: "/assets/images/2025/11-yamanote.webp"
 cover_alt: "Cover photo: 11 yamanote"
@@ -35,15 +36,15 @@ adapt, and be adept.
 
 ## review
 
-- AI 工具, next level
+- AI tools, next level
   - more experience on claude code
-- running, 尝试半马
+- running, try a half-marathon
   - half marathon twice
-- 读书, 笔记 & 心得更加完备
+- reading, notes & reflections more complete
   - failed in every way
-- 工作, 本番上线做好准备
+- work, get ready for the go-live
   - switched to a complete different project
-- 材料, 开始着手打印出现有的部分, 以及日语翻译件查缺补漏
+- materials, starting to print out what I have so far, and filling in the gaps in the Japanese translations
   - not started yet
 
 ## resolution
@@ -61,12 +62,12 @@ adapt, and be adept.
   - https://youtu.be/1PfxP7YVKlw
 - 一房毁三代，高层住宅，没有未来【汤山老王】
   - https://youtu.be/7GAIcgdKUiY
-  - 高價購買了「貧民窟」
+  - bought a "slum" at a high price
 
 **Happiness is your reality minus your expectations.**
 
 > [!quote]
-> 其实这就是判断，你适合不适合一个领域的核心方法：一看你能不能快速学会，这个领域的知识和方法。二看你在这个领域，做得久了之后，会不会感到厌烦，会不会主动去回忆和思考，之前学到的东西。
+> Actually, this is the core way to judge whether you fit a field: one, see whether you can quickly learn that field's knowledge and methods. Two, see whether after you've been in the field long enough, you get bored of it, or whether you'd still actively recall and think about what you learned before.
 
 we are human capital, and the education is the only short-cut to "success" (having more value than others)?
 

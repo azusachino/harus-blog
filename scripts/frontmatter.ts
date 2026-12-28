@@ -9,7 +9,7 @@ const DOCS = new URL('../docs/', import.meta.url).pathname;
 const CONTENT_DIRS = ['tech/posts', 'tech/series', 'journal', 'life'];
 const REQUIRED = ['title', 'created', 'description', 'categories', 'slug', 'comments'];
 // Optional keys still have a fixed place in canonical sequence.
-const ORDER = ['title', 'created', 'modified', 'description', 'categories', 'tags', 'slug', 'lang', 'comments', 'cover', 'cover_alt'];
+const ORDER = ['title', 'created', 'modified', 'description', 'categories', 'tags', 'slug', 'lang', 'llm', 'comments', 'cover', 'cover_alt'];
 const SERIES_REQUIRED = ['title', 'created', 'description'];
 // The series schema (src/content.config.ts) silently drops any other key.
 const SERIES_ALLOWED = ['title', 'created', 'modified', 'description', 'tags', 'slug', 'lang', 'cover', 'cover_alt'];

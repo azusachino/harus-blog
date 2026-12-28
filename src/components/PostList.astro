@@ -2,8 +2,8 @@
 import { day, postLang, trackLength, type LocalizedPost } from '../lib/posts';
 import { DEFAULT_LOCALE, LOCALE_META, normalizePostLang, type Locale } from '../lib/i18n';
 
-// Each row links to the URL the post owns, not to the listing's locale: a
-// listing in one language still points at posts written in another.
+// Each row links to the item's own href, not to the listing's locale: a listing
+// in one language still points at posts that have no translation into it.
 interface Props {
   items: LocalizedPost[];
   total?: number;
