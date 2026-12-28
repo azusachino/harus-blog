@@ -14,6 +14,8 @@ groups (Added, Changed, Fixed, Removed).
 
 ### Changed
 
+- The home page's release card shows the post's description under its title.
+- The Chinese and Japanese interface text reads as written in those languages rather than translated from English, starting with the home page headline. The About page keeps its wording.
 - Post lists in a narrow column, such as the three on the home page, put the date and length under the title instead of beside it, so titles no longer break after every word or two.
 - A listing is the same set in every language: the `/zh/` and `/ja/` index, tag, category, journal-archive, series and shelf pages list every published post at the URL it owns, with a language pill on the ones not written in the page's language. The page's locale now changes only the chrome, so the three locales differ in copy and nothing else.
 - The header is two lanes at every width above 52rem — brand and controls, then the nav — and three rows below it. The nav no longer wraps, so the header keeps one height in English, Chinese and Japanese instead of reflowing when the labels change width.
