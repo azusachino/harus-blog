@@ -38,6 +38,11 @@ export const zh: UiCopy = {
     newRelease: '最新发布',
     currently: '近况',
   },
+  meteors: {
+    label: '喜欢的歌',
+    pause: '暂停歌曲流星',
+    play: '播放歌曲流星',
+  },
   sections: {
     tech: { name: '技术', lead: '工程笔记、架构拆解与生产环境复盘。' },
     journal: { name: '日志', lead: '周报、月度回顾与年度总结。' },

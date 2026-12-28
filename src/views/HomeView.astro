@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Illustration from '../components/Illustration.astro';
+import MeteorShower from '../components/MeteorShower.astro';
 import PostList from '../components/PostList.astro';
 import Waveform from '../components/Waveform.astro';
 import { DEFAULT_LOCALE, localePath, ui, type Locale } from '../lib/i18n';
@@ -71,6 +72,8 @@ const names = {
       </ul>
     </section>
   </div>
+
+  <MeteorShower locale={locale} />
 </Base>
 
 <style>

@@ -38,6 +38,11 @@ export const ja: UiCopy = {
     newRelease: '最新リリース',
     currently: '近況',
   },
+  meteors: {
+    label: 'お気に入りの曲',
+    pause: '曲の流星を止める',
+    play: '曲の流星を流す',
+  },
   sections: {
     tech: { name: '技術', lead: 'エンジニアリングノート、アーキテクチャ解説、本番障害の振り返り。' },
     journal: { name: '日誌', lead: '週報、月次リフレッシュ、年次レビュー。' },
