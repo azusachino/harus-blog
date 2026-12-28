@@ -4,12 +4,13 @@
 // Usage: bun scripts/frontmatter.ts  (exits 1 and lists every problem)
 import { readFileSync } from 'node:fs';
 import { Glob } from 'bun';
+import { textLang } from '../src/lib/text-lang';
 
 const DOCS = new URL('../docs/', import.meta.url).pathname;
 const CONTENT_DIRS = ['tech/posts', 'tech/series', 'journal', 'life'];
 const REQUIRED = ['title', 'created', 'description', 'categories', 'slug', 'comments'];
 // Optional keys still have a fixed place in canonical sequence.
-const ORDER = ['title', 'created', 'modified', 'description', 'categories', 'tags', 'slug', 'lang', 'comments', 'cover', 'cover_alt'];
+const ORDER = ['title', 'created', 'modified', 'description', 'categories', 'tags', 'slug', 'lang', 'llm', 'comments', 'cover', 'cover_alt'];
 const SERIES_REQUIRED = ['title', 'created', 'description'];
 // The series schema (src/content.config.ts) silently drops any other key.
 const SERIES_ALLOWED = ['title', 'created', 'modified', 'description', 'tags', 'slug', 'lang', 'cover', 'cover_alt'];
@@ -29,6 +30,12 @@ function check(rel: string): string[] {
   const expected = ORDER.filter((k) => keys.includes(k));
   if (present.join() !== expected.join()) problems.push(`key order [${present}] should be [${expected}]`);
   if (required.includes('comments') && !/^comments:\s*true\s*$/m.test(match[1])) problems.push("'comments' must be true");
+
+  // The filename carries the language; without a suffix the site says English.
+  if (!/\.(en|zh|ja)\.md$/.test(rel) && !keys.includes('lang')) {
+    const lang = textLang(text.slice(match[0].length));
+    if (lang !== 'en') problems.push(`reads as ${lang}: name it .${lang.slice(0, 2)}.md, or set 'lang: en' if it is English`);
+  }
 
   // Prevent local machine path and file URI leaks in public markdown
   if (/file:\/\/\//.test(text)) problems.push("forbidden 'file:///' scheme URL found");

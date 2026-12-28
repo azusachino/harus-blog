@@ -13,7 +13,7 @@ interface Props {
 }
 const { section, locale = DEFAULT_LOCALE } = Astro.props;
 const copy = ui(locale);
-const items = await publishedListing(section);
+const items = await publishedListing(section, locale);
 const posts = items.map((item) => item.post);
 const title = copy.sections[section].name;
 const subtitle = copy.sections[section].lead;

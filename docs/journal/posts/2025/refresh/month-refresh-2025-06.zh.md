@@ -1,10 +1,11 @@
 ---
 title: Monthly Refresh 2025.06
 created: 2025-06-30
-description: thoughts and deeds
+description: 想法与做过的事
 categories:
   - refresh
 slug: month-refresh-2025-06
+llm: translated
 comments: true
 cover: "/assets/images/2025/DelicateArch.webp"
 cover_alt: "Cover photo: Delicate Arch"
@@ -12,13 +13,13 @@ cover_alt: "Cover photo: Delicate Arch"
 
 <!-- more -->
 
-## keyword
+## 关键词
 
-- a bit tired
-- home
-- figuring out what’s next
+- 有点累
+- 回家
+- 想想接下来做什么
 
-## things
+## 记录
 
 - 一整个月都不是很舒服, 尤其是肚子很不习惯国内的饮食, 油腻而且很辣
 - 读书上稍微放下了很多执念, 毕竟自己读书其实没有太多见解, 这也是文学修养不高的表现, 于是乎, 决定不浪费这部分时间, 不如利用好 AI, 书籍也不过是论点论据, 而且大多时候作者会根据论点强行组织论据, 读来如同和尚念经
@@ -28,51 +29,51 @@ cover_alt: "Cover photo: Delicate Arch"
 - 回国一周, 农村也还是那样, 生机勃勃的植物(杂草)追赶着即将步入暮年的老农民们, 他们也不需要所谓“出人头地”的那一天
 - 费了非常大的力气才把电脑主机从国内带过来, 一路上只损耗了行李箱的一个轮子, 还算是战损比比较小的, 可是, 虽然, 也不是说真的想玩什么游戏才买.
 
-## conclusion
+## 小结
 
 一到周末就没有任何进展的情况仍在继续.
 
-## review
+## 回顾
 
-- aeron learning
-  - aeron cluster sharing — 有进展, 但不够深入
-  - customized demo — NO
-- reading
+- aeron 学习
+  - aeron cluster 分享 — 有进展, 但不够深入
+  - 定制 demo — 没有
+- 读书
   - the 5 types of wealth — AI 总结
   - the skills for a broken world — 没开展
-- run possibly long distance — 天气热了, 没怎么跑
+- 尽可能跑长距离 — 天气热了, 没怎么跑
 - 中文写作 — 没开展
-- conversation based thinking model — 不够明确
+- 基于对话的思考模型 — 不够明确
 
-## resolution
+## 接下来
 
-- aeron learning
-  - fully functioning application
-- reading
+- aeron 学习
+  - 一个完整可用的应用
+- 读书
   - tiny habits
   - 人文主义
-- run if possible
+- 有可能就跑
 - 把思绪化作文字
 
-## sharing
+## 分享
 
 - https://xxchan.me/ai/2025/06/08/ai-coding.html
 - https://www.confluent.io/blog/kip-848-consumer-rebalance-protocol/ — **Introducing KIP-848: The Next Generation of the Consumer Rebalance Protocol**
 - https://fellerts.no/projects/epoch.html — **Mechanical Watch: Exploded View**
 - https://psyche.co/guides/how-to-get-better-at-striking-up-more-rewarding-conversations — **How to strike up a friendly conversation**
-  - many of us are missing out on connections
-  - recognize overlooked opportunities to talk
-  - be open to trying and failing
-  - seek an initial spark for conversation
-  - help search for topics you both care about
-  - show interest and ask follow-up questions
-  - beware topics starters and “bommerasking”
-  - make mental notes for next time
-- Skinner's Law says that to get yourself to do something, you need to either:
-  - Make the pain of not doing it greater than the pain of doing it, or
-  - Make the pleasure of doing it greater than the pleasure of not doing it
+  - 我们中很多人都错过了这些联结
+  - 认出那些被忽略的搭话机会
+  - 愿意去试, 也不怕失败
+  - 先找一个能点起火花的开场
+  - 帮着一起找双方都在意的话题
+  - 表现出兴趣, 多追问几句
+  - 提防话题引子和“bommerasking”
+  - 心里记下要点, 留给下一次
+- 斯金纳定律说, 想让自己去做一件事, 你有两条路:
+  - 让不去做的痛苦大过去做的痛苦, 或者
+  - 让做的快感大过不做的快感
 
-### quote
+### 引用
 
 ---
 

@@ -1,10 +1,11 @@
 ---
 title: Monthly Refresh 2025.09
 created: 2025-09-28
-description: today is a good day to start
+description: 今天是个开始的好日子
 categories:
   - refresh
 slug: month-refresh-2025-09
+llm: translated
 comments: true
 cover: "/assets/images/2025/09-running.webp"
 cover_alt: "Cover photo: 09 running"
@@ -12,13 +13,13 @@ cover_alt: "Cover photo: 09 running"
 
 <!-- more -->
 
-## keyword
+## 关键词
 
-- reading
-- running
+- 读书
+- 跑步
 - [[the course of love]]
 
-## things
+## 记录
 
 - 工作上, 由于小组成员请假的比较多, 可以认为是比较轻松, 很多事情都被安排到比较靠后的时间节点上, 于是乎有更多时间可以放在自己的事情上了
 - 天气虽然还有些反覆无常, 但差不多进入到一个比较适合跑步的阶段了, 也是学着去利用人性, 约朋友一起出门跑步, 就这样跑出了今年内第一个 10km, 有了这个开头, 后面的进展和安排都比较有保障了
@@ -30,32 +31,32 @@ cover_alt: "Cover photo: 09 running"
   > 婚姻不过是给予了两个人相互学习、了解的机会, 要拿出学生时代, 老师谆谆教导学生那样, 给予理解与宽待, 而不是遇到事情之后冲昏头脑, 付诸情绪
 - claude code 确实助我很多, 有些小想法, 基本上能够快速实现, 而且由于强大的自我纠察能力, 不需要太多干预就能直接上线, 比如整了个 grafana panel 去看日元汇率的走势, 给我的 telegram bot 加新功能, 支持通过 command 记录个人数据, 俯卧撑数量之类的...
 
-## conclusion
+## 小结
 
-cynicism is easy, but leads to nowhere.
+愤世嫉俗很容易, 但走不通.
 
-## review
+## 回顾
 
-- learn and share ✅
+- 学习和分享 ✅
   - 借助 AI, 学习进展很快, 但分享比较匮乏, 对自己的掌握程度没有一个清晰的认识
-- run 1 hour / 10 km ✅
+- 跑 1 小时 / 10 公里 ✅
   - 皇居跑道确实不错, 而且跑步的人也不少, 有一定的激励作用
   - 一周内跑了三个 10KM, 证明能力是够的, 只是心境一直不在线
-- residential materials preparation ❌
+- 永住申请的材料准备 ❌
   - 还是再等等, 把现有的材料弄出来, 找时间去现场咨询
 
-## resolution
+## 接下来
 
-- AI 工具, next level
+- AI 工具, 再上一个台阶
 - running, 尝试半马
 - 读书, 笔记 & 心得更加完备
 - 工作, 本番上线做好准备
 - 材料, 开始着手打印出现有的部分, 以及日语翻译件查缺补漏
 
-## sharing
+## 分享
 
 - [https://uncloud.run/blog/connect-docker-containers-across-hosts-wireguard](https://uncloud.run/blog/connect-docker-containers-across-hosts-wireguard)
-  - peer2peer VPN
+  - 点对点 VPN
 - [https://www.stochasticlifestyle.com/a-guide-to-gen-ai-llm-vibecoding-for-expert-programmers/](https://www.stochasticlifestyle.com/a-guide-to-gen-ai-llm-vibecoding-for-expert-programmers/)
 - [门票 145 块还要爬 900 级台阶，赛里木湖值不值？](https://sspai.com/post/102157)
 - [年轻的朋友，咱们不要太心急：关于耐心的 3 点思考](https://sspai.com/post/101302)
@@ -72,13 +73,13 @@ cynicism is easy, but leads to nowhere.
   - 权限控制, 监控体系, 安全相关可以参考
 - how to use banana https://github.com/PicoTrex/Awesome-Nano-Banana-images/blob/main/README_en.md
 - The Most Dangerous Building in Manhattan https://www.youtube.com/watch?v=Q56PMJbCFXQ
-  - the chevron bracing system to make the building lightweight and cost effective
-  - the TMD (tuned mass damper) to reduce oscillations and improve occupant comfort
+  - 人字形斜撑体系, 让大楼又轻又省钱
+  - TMD (调谐质块阻尼器), 用来减小摇摆, 让楼里的人待得舒服
 - [This is the natural disaster to worry about](https://www.youtube.com/watch?v=AFXLZ7FEJc4)
-  - why rubber is the most important factor in the world
-  - and why the natural one is irreplaceable by the synthetics
+  - 为什么橡胶是这世上最重要的因素
+  - 以及为什么天然的那个是合成的替代不了的
 - [Rating 26 years of Java changes](https://neilmadden.blog/2025/09/12/rating-26-years-of-java-changes/)
-  - the good and bad tastes on changes
+  - 各项改动的好 taste 与坏 taste
 - [一口气了解伊朗经济](https://www.youtube.com/watch?v=uQJF5fcjFbg)
   - 两只不可见的大手 - 实质上都是最高领导背书
     - “基金会”
@@ -88,21 +89,21 @@ cynicism is easy, but leads to nowhere.
   - 出口受限、黑市、走私
   - 能源出口、内销
 - [Small, Easy Acts of Joy Mean Big Gains in Happiness](https://www.scientificamerican.com/article/how-small-easy-acts-of-joy-improve-happiness-and-well-being/)
-  1. laughter
-  2. gratitude
-  3. kindness
-  4. values
-  5. loving kindness
-  6. reframing
-  7. celebration & awe
+  1. 大笑
+  2. 感恩
+  3. 善意
+  4. 价值观
+  5. 慈爱
+  6. 换个角度重看
+  7. 庆祝与敬畏
 - [【ピアノ】初音ミク 39 曲メドレー](https://www.youtube.com/watch?v=dDom2cNkuEk)
 - [數萬精銳近乎覆滅，上億凡人化作塵埃，賭上性命的巴爾決戰！【達奇】戰錘 40K 故事](https://www.youtube.com/watch?v=SaXcfrfLS-c)
   - 圣血天使子嗣为保卫巴尔的绝命一战
   - 既然没有完美的生命, 那就向帝皇, 圣吉列斯献上完美的死亡
 - [This liquid explodes when shaken](https://www.youtube.com/watch?v=onr80iOoEXs)
-  - the story of Alfred Nobel
-  - the developing stages of nitroglycerine
-  - the man who created the "killing machine" and also nobel prize
+  - Alfred Nobel 的故事
+  - 硝化甘油的几个发展阶段
+  - 造出"杀人机器"、也造出诺贝尔奖的那个人
 - [米津玄師, 宇多田ヒカル Kenshi Yonezu, Hikaru Utada - JANE DOE](https://www.youtube.com/watch?v=sPLqsLsooJY)
 - [Canon1hour/Instrument Music/Pachelbel /Piano/CANACANA](https://www.youtube.com/watch?v=ZrmqqFUVT8Y)
 - [The Most Beautiful & Relaxing Piano Pieces](https://www.youtube.com/watch?v=DkNddVhKR1I)
@@ -111,7 +112,7 @@ cynicism is easy, but leads to nowhere.
 
 ---
 
-see [https://www.v2ex.com/t/1156743](https://www.v2ex.com/t/1156743)
+详见 [https://www.v2ex.com/t/1156743](https://www.v2ex.com/t/1156743)
 
 我的建议是多尝试，另外结婚更多的是看她自己的意思，父母的想法只能是参考，当然太难搞的父母也不要去逼自己适应，现在难，以后只会更难。
 

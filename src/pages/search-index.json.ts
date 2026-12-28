@@ -1,5 +1,5 @@
 import { getCollection } from 'astro:content';
-import { day, href, published, SECTIONS, seriesHref } from '../lib/posts';
+import { day, publishedListing, SECTIONS, seriesListing } from '../lib/posts';
 
 export async function GET() {
   const items: Array<{
@@ -12,11 +12,10 @@ export async function GET() {
   }> = [];
 
   for (const section of SECTIONS) {
-    const posts = await published(section);
-    for (const p of posts) {
+    for (const { post: p, href } of await publishedListing(section)) {
       items.push({
         title: p.data.title,
-        url: href(section, p),
+        url: href,
         section,
         date: day(p.data.created),
         tags: [...p.data.categories, ...(p.data.tags ?? [])],
@@ -25,12 +24,11 @@ export async function GET() {
     }
   }
 
-  const allSeries = await getCollection('series');
-  for (const chapter of allSeries) {
-    if (chapter.id.includes('/')) {
+  for (const album of await seriesListing()) {
+    for (const { chapter, href } of album.localizedChapters) {
       items.push({
         title: chapter.data.title,
-        url: seriesHref(chapter),
+        url: href,
         section: 'series',
         date: chapter.data.created ? day(chapter.data.created) : undefined,
         tags: chapter.data.tags,
