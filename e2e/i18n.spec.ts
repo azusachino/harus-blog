@@ -68,11 +68,15 @@ test('a translated post switches between its two languages and offers no third',
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
     await expect(page.locator('.lang-switch a')).toHaveCount(2);
     const title = await page.title();
+    const neighbours = () => page.locator('nav.prevnext a').evaluateAll((links) => links.map((a) => a.getAttribute('href')!.replace(/^\/(zh|ja)\//, '/')));
+    const before = await neighbours();
+    expect(before.length).toBeGreaterThan(0);
     await page.locator(`.lang-switch a[hreflang="${otherLang}"]`).click();
     await expect(page).toHaveURL(new RegExp(`${other}$`));
     await expect(page.locator('html')).toHaveAttribute('lang', otherLang);
     // Comments are matched by title, so both languages must share it.
     expect(await page.title()).toBe(title);
+    expect(await neighbours()).toEqual(before);
   }
 });
 

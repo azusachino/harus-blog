@@ -29,7 +29,7 @@ fire watcher
 - 2月: kong-gateway
 - 3月: tailscale, homelab 搭建
 - 4月: project dts
-- 5月: 攀岩, war hammer 40k
+- 5月: 爬山, war hammer 40k
 - 6月: 老家
 - 7月: 鸡蛋布丁 (微波炉)
 - 8月: elden ring NR

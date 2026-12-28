@@ -96,7 +96,7 @@ when "the big picture matters most" starts being stressed, it means they know fu
 The so-called "be political, take a stance, the big picture matters most" is just hooliganism, just unreasonableness, just lawlessness, just the law of the jungle where the strong prey on the weak.
 Every swindler in the world has only one trick: invent a glorious past, promise you a splendid future, and then ask you to sacrifice your present.
 
-——易中天
+——易中天 (translated from the Chinese)
 
 ---
 

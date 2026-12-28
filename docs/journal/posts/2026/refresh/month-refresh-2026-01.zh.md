@@ -54,7 +54,7 @@ cover_alt: "Cover photo: 01 lawson miku"
 ## 分享
 
 - https://andrew.grahamyooll.com/blog/Try-to-Take-My-Position/
-  - 最难忘的一次有人想取代我工程经理的位置, 是队里一个比较初级的工程师. 他跑来跟我说: "我有个把 服务故障数量降下来的提案. RFC 写在这里, 我觉得执行起来要 4 周."
+  - 最难忘的一次有人想取代我工程经理的位置, 是队里一个比较初级的工程师. 他跑来跟我说: "我有个把服务故障数量降下来的提案. RFC 写在这里, 我觉得执行起来要 4 周."
   - 做六个月, 不是六天.
 - 为什么韩国人如此热衷于喝冰美式 [https://www.youtube.com/watch?v=nP00Z71OaBU](https://www.youtube.com/watch?v=nP00Z71OaBU)
 - 为什么西餐里很少有炒菜 [https://www.youtube.com/watch?v=mV02PL2RpGM](https://www.youtube.com/watch?v=mV02PL2RpGM)

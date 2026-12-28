@@ -1,14 +1,16 @@
 ---
 import PostView from '../../../views/PostView.astro';
 import { NON_DEFAULT_LOCALES, type Locale } from '../../../lib/i18n';
-import { publishedLocalized, SECTIONS } from '../../../lib/posts';
+import { publishedListing, SECTIONS } from '../../../lib/posts';
 
 export async function getStaticPaths() {
   const paths = [];
   for (const locale of NON_DEFAULT_LOCALES) {
     for (const section of SECTIONS) {
-      const items = await publishedLocalized(section, locale);
+      const items = await publishedListing(section, locale);
       items.forEach((item, i) => {
+        // Numbers and neighbours come from the whole list; only translations get a page.
+        if (!item.hasOwnUrl) return;
         paths.push({
           params: { locale, section, slug: item.post.data.slug },
           props: {

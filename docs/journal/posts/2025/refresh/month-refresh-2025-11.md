@@ -37,11 +37,11 @@ adapt, and be adept.
 
 - AI tools, next level
   - more experience on claude code
-- running, tried a half-marathon
+- running, try a half-marathon
   - half marathon twice
 - reading, notes & reflections more complete
   - failed in every way
-- work, ready for go-live
+- work, get ready for the go-live
   - switched to a complete different project
 - materials, starting to print out what I have so far, and filling in the gaps in the Japanese translations
   - not started yet

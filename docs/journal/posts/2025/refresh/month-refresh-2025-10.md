@@ -40,12 +40,12 @@ from a pragmatism perspective, life is "Cut through the noise. Focus on what mat
 
 - AI tools, next level ❌
   - but knew a few patterns on learning language, philosophy concepts
-- running, tried a half-marathon - half ✅
+- running, try a half-marathon - half ✅
   - PB is 13km, the rest is still challenge
 - reading, notes & reflections more complete
   - AI for the rescue
   - but the key is to speak in your own word
-- work, ready for go-live
+- work, get ready for the go-live
   - not started, like what?
 - materials, starting to print out what I have so far, and filling in the gaps in the Japanese translations
   - not started, but had a rough understanding, TODO
@@ -333,14 +333,14 @@ This fantasy of the ideal partner does not come from women's “nature”; it is
 Janice A. Radway, the author of Reading the Romance, points out that romance novels serve a “compensatory satisfaction” for women: trapped in real life and under the long-term pressure of being a wife and mother, they can only escape the unchanging routine in the act of reading a romance novel.
 In watching the heroine receive love, women also receive emotional nourishment and care indirectly, on the level of imagination.
 
-Janice A. Radway holds that the male character in these novels is “not just the image of a lover” but also fulfils women's pre-Oedipal wish, the longing to be merged with the mother.
+Janice A. Radway holds that the male character in these novels is not just the image of a lover but also fulfils women's pre-Oedipal wish, the longing to be merged with the mother.
 
 In other words, the gentle, empathetic, caring perfect male lead does the job of “motherhood”; we long for someone to accept us unconditionally and give us attention at every moment, just as a baby expects from its mother. But that brings a deeper structural lack: women draw hope from love stories, then find in reality that such a man does not exist at all.
 
 Men are taught to pursue career and success rather than fine emotional empathy; a man's tenderness is always stamped “weak”.
 So women are forever troubled that men “don't understand me”, and men wonder “am I still not doing enough?”.
 
-As 张爱玲 wrote in 《流言》: “people like us, who grew up in urban culture, always see the picture of the sea before we see the sea; we read romance novels before we know love; our experience of life is usually second-hand, by way of staged drama, so it is hard to draw the line between life and the dramatisation of life.”
+As 张爱玲 wrote in 《流言》: “people like us, who grew up in urban culture, always see the picture of the sea before we see the sea; we read romance novels before we know love; our experience of life is usually second-hand, by way of staged drama, so it is hard to draw the line between life and the dramatisation of life.” (translated from the Chinese)
 
 Karen Horney also captures this precisely in The Neurotic Personality of Our Time: in our culture love is overvalued as a vital need, and becomes a phantom used to disguise all sorts of wishes that have nothing to do with love, until people are stuck needing a great deal of love while finding it hard to get.
 
@@ -357,7 +357,7 @@ Envy is about things, jealousy is about people
 ---
 
 “History is not the story that gets told, but the silence that is left behind after it has been suppressed.”
-\- Michel Foucault
+\- Michel Foucault (translated from the Chinese)
 
 - the silent majority in history (peasants, slaves, women, labourers at the bottom) are usually **the written**, not **the writers**.
 - their fate, experience, suffering and thought rarely become respected “knowledge” or “history”.
