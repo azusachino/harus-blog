@@ -53,14 +53,14 @@ const card = outline((angle) => 1 / Math.max(Math.abs(Math.sin(angle)), Math.abs
           <span class="thumb mono">
             ♪
             {/* YouTube's own copy; the note underneath shows if it cannot load. */}
-            <img
+            <span class="picture"><img
               src={`https://i.ytimg.com/vi/${video}/mqdefault.jpg`}
               width="320"
               height="180"
               alt=""
               loading="lazy"
               referrerpolicy="no-referrer"
-            />
+            /></span>
           </span>
         </span>
         <span class="caption" lang="ja">
@@ -198,8 +198,8 @@ const card = outline((angle) => 1 / Math.max(Math.abs(Math.sin(angle)), Math.abs
     for (const card of cards) {
       // A removed video answers with a 120px grey stand-in instead of an error.
       const img = card.querySelector('img');
-      img?.addEventListener('error', () => img.remove());
-      img?.addEventListener('load', () => img.naturalWidth <= 120 && img.remove());
+      img?.addEventListener('error', () => img.parentElement?.remove());
+      img?.addEventListener('load', () => img.naturalWidth <= 120 && img.parentElement?.remove());
       for (const event of ['pointerenter', 'pointerleave', 'focus', 'blur']) {
         card.addEventListener(event, () => sync(card));
       }
@@ -342,14 +342,26 @@ const card = outline((angle) => 1 / Math.max(Math.abs(Math.sin(angle)), Math.abs
       clip-path 0.25s ease;
   }
 
-  .thumb img {
+  .picture {
     position: absolute;
     inset: 3px;
-    width: calc(100% - 6px);
-    height: calc(100% - 6px);
-    object-fit: cover;
+    overflow: hidden;
     clip-path: inherit;
     border-radius: inherit;
+  }
+
+  /* Zoomed in the flower to push out the black bars some thumbnails carry. */
+  .picture img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    scale: 1.22;
+    transition: scale 0.25s ease;
+  }
+
+  .meteor.held .picture img {
+    scale: 1;
   }
 
   .caption {
@@ -401,6 +413,10 @@ const card = outline((angle) => 1 / Math.max(Math.abs(Math.sin(angle)), Math.abs
       width: var(--card);
       border-radius: var(--radius);
       clip-path: var(--open);
+    }
+
+    .picture img {
+      scale: 1;
     }
 
     .caption {
