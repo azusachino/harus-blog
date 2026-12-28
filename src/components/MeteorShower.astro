@@ -1,7 +1,7 @@
 ---
 // Songs falling like meteors through the empty space on both sides of the
-// page: a round, glowing thumbnail with a long tail. Each is a real link to its
-// video: hovering or focusing one stops it and opens the round head into the
+// page: a glowing, star-shaped thumbnail with a long tail. Each is a real link to its
+// video: hovering or focusing one stops it and opens the star into the
 // whole 16:9 card, and one button stops them all. Gutters too narrow for that
 // card (windows under 1440px) get nothing and request no thumbnail.
 import { getCollection } from 'astro:content';
@@ -26,17 +26,19 @@ const songs = (await getCollection('magicalMirai')).filter(({ data }) => data.yo
         rel="noopener noreferrer"
         data-meteor
       >
-        <span class="thumb mono" aria-hidden="true">
-          ♪
-          {/* YouTube's own copy; the note underneath shows if it cannot load. */}
-          <img
-            src={`https://i.ytimg.com/vi/${data.youtube}/mqdefault.jpg`}
-            width="320"
-            height="180"
-            alt=""
-            loading="lazy"
-            referrerpolicy="no-referrer"
-          />
+        <span class="head" aria-hidden="true">
+          <span class="thumb mono">
+            ♪
+            {/* YouTube's own copy; the note underneath shows if it cannot load. */}
+            <img
+              src={`https://i.ytimg.com/vi/${data.youtube}/mqdefault.jpg`}
+              width="320"
+              height="180"
+              alt=""
+              loading="lazy"
+              referrerpolicy="no-referrer"
+            />
+          </span>
         </span>
         <span class="caption" lang="ja">
           <span class="title">{data.title}</span>
@@ -91,7 +93,7 @@ const songs = (await getCollection('magicalMirai')).filter(({ data }) => data.yo
       const held = paused || card.matches(':hover, :focus-visible');
       const gutter = card.parentElement;
       if (held && gutter && gutter !== pool && !card.classList.contains('held')) {
-        // The open card is wider than the round head: nudge it back inside.
+        // The open card is wider than the star: nudge it back inside.
         const left = card.getBoundingClientRect().left - gutter.getBoundingClientRect().left;
         const inside = Math.min(Math.max(left, EDGE), gutter.clientWidth - card.offsetWidth - EDGE);
         card.style.setProperty('--shift', `${inside - left}px`);
@@ -108,7 +110,7 @@ const songs = (await getCollection('magicalMirai')).filter(({ data }) => data.yo
       if (!card) return;
       gutter.append(card);
 
-      // The round head, as wide as the card is high, may use the whole gutter.
+      // The star, as wide as the card is high, may use the whole gutter.
       const head = (card.offsetWidth * 9) / 16;
       const inset = (card.offsetWidth - head) / 2;
       const free = Math.max(0, gutter.clientWidth - head - EDGE * 2);
@@ -238,9 +240,9 @@ const songs = (await getCollection('magicalMirai')).filter(({ data }) => data.yo
     grid-column: 3;
   }
 
-  /* The link is as wide as the open card; only the head takes the pointer. */
+  /* The link is as wide as the open card; only the star takes the pointer. */
   .meteor {
-    --card: clamp(6rem, 76cqi, 12rem);
+    --card: clamp(6rem, 80cqi, 14rem);
     --head: calc(var(--card) * 9 / 16);
     position: absolute;
     inset: 0 auto auto 0;
@@ -277,43 +279,57 @@ const songs = (await getCollection('magicalMirai')).filter(({ data }) => data.yo
   }
 
   .meteor::before {
-    --tail-width: calc(var(--head) * 0.96);
+    --tail-width: calc(var(--head) * 0.6);
     --tail-length: 18rem;
     background: linear-gradient(to top, var(--glow), color-mix(in srgb, var(--glow) 35%, transparent) 45%, transparent);
   }
 
   .meteor::after {
-    --tail-width: calc(var(--head) * 0.4);
+    --tail-width: calc(var(--head) * 0.26);
     --tail-length: 12rem;
     background: linear-gradient(to top, var(--soft), transparent);
   }
 
-  .thumb {
+  .head {
     position: relative;
     z-index: 1;
+    display: block;
+    border-radius: var(--radius);
+    filter: drop-shadow(0 0 7px var(--glow));
+    transition: translate 0.25s ease;
+  }
+
+  /* Star and card share ten corners, so one unfolds into the other. The rim is
+     the background showing around the slightly smaller picture. */
+  .thumb {
+    --star: polygon(50% 2.4%, 67% 31.5%, 100% 38.7%, 77.6% 64%, 80.9% 97.5%, 50% 84%, 19.1% 97.5%, 22.4% 64%, 0 38.7%, 33% 31.5%);
+    --open: polygon(50% 0, 100% 0, 100% 38%, 100% 100%, 80% 100%, 50% 100%, 20% 100%, 0 100%, 0 38%, 0 0);
+    position: relative;
     display: grid;
     place-items: center;
     width: var(--head);
     height: var(--head);
     margin: 0 auto;
     overflow: hidden;
-    border: 2px solid var(--soft);
-    border-radius: calc(var(--head) / 2);
-    background: color-mix(in srgb, var(--glow) 30%, var(--surface));
-    box-shadow: 0 0 18px 2px var(--glow);
+    border-radius: 0;
+    background: var(--soft);
+    color: var(--on-glow);
+    clip-path: var(--star);
     pointer-events: auto;
     transition:
       width 0.25s ease,
       border-radius 0.25s ease,
-      translate 0.25s ease;
+      clip-path 0.25s ease;
   }
 
   .thumb img {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    inset: 3px;
+    width: calc(100% - 6px);
+    height: calc(100% - 6px);
     object-fit: cover;
+    clip-path: inherit;
+    border-radius: inherit;
   }
 
   .caption {
@@ -333,6 +349,10 @@ const songs = (await getCollection('magicalMirai')).filter(({ data }) => data.yo
   .meteor.held .thumb {
     width: var(--card);
     border-radius: var(--radius);
+    clip-path: var(--open);
+  }
+
+  .meteor.held .head {
     translate: var(--shift, 0px) 0;
   }
 
@@ -346,7 +366,7 @@ const songs = (await getCollection('magicalMirai')).filter(({ data }) => data.yo
     opacity: 0;
   }
 
-  .meteor:focus-visible .thumb {
+  .meteor:focus-visible .head {
     outline: 2px solid var(--primary);
     outline-offset: 2px;
   }
@@ -360,6 +380,7 @@ const songs = (await getCollection('magicalMirai')).filter(({ data }) => data.yo
     .thumb {
       width: var(--card);
       border-radius: var(--radius);
+      clip-path: var(--open);
     }
 
     .caption {

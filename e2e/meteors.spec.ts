@@ -56,7 +56,7 @@ test("a card stops under the pointer, shows its title and opens the video in one
   await expect(card).toHaveClass(/held/)
   expect(await moves(page, card)).toBe(false)
   await expect(card.locator(".caption")).toHaveCSS("opacity", "1")
-  // The round head has opened into a 16:9 card, still clear of the content.
+  // The star has opened into a 16:9 card, still clear of the content.
   await expect.poll(async () => {
     const open = (await card.locator(".thumb").boundingBox())!
     return open.width / open.height

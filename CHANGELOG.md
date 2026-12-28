@@ -8,12 +8,13 @@ groups (Added, Changed, Fixed, Removed).
 
 ### Added
 
-- Songs fall like meteors through the empty space on both sides of the home page: a round video thumbnail, loaded from YouTube, with a glowing tail. Hovering or focusing one stops it and opens it into the whole card, a click opens the video, a button stops them all, reduced motion shows still cards, and windows under 1440px have none.
+- Songs fall like meteors through the empty space on both sides of the home page: a star-shaped video thumbnail, loaded from YouTube, with a glowing tail. Hovering or focusing one stops it and opens it into the whole card, a click opens the video, a button stops them all, reduced motion shows still cards, and windows under 1440px have none.
 - Optional `slug` in series chapter frontmatter: it overrides the URL segment while the filename keeps setting the order, so a chapter can be renumbered without changing its published URL. Used to put Effective C++ chapters 06-08 in the book's order.
 - Workstation-style `make preview` and `make preview-stop` targets in `Makefile`, serving `dist/` on loopback (`127.0.0.1:4342`) and binding Tailscale Serve slot `9442`.
 
 ### Changed
 
+- Post lists in a narrow column, such as the three on the home page, put the date and length under the title instead of beside it, so titles no longer break after every word or two.
 - A listing is the same set in every language: the `/zh/` and `/ja/` index, tag, category, journal-archive, series and shelf pages list every published post at the URL it owns, with a language pill on the ones not written in the page's language. The page's locale now changes only the chrome, so the three locales differ in copy and nothing else.
 - The header is two lanes at every width above 52rem — brand and controls, then the nav — and three rows below it. The nav no longer wraps, so the header keeps one height in English, Chinese and Japanese instead of reflowing when the labels change width.
 - `make dev` starts the dev server, the name the workstation KB and Apricot sites use; `make local` still works. CI runs `make check` instead of repeating its steps.
