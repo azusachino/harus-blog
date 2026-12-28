@@ -52,6 +52,13 @@ test('a Chinese original owns the unprefixed URL, keeps its lang, and has no dup
   expect(duplicate?.status()).toBe(404);
 });
 
+test('a Chinese post heavy in code is tagged Chinese, and an English one is not', async ({ page }) => {
+  await page.goto('/tech/');
+  for (const slug of ['runc-intro', 'practice-grpc-protobuf', 'compare-go-and-node', 'java-file-reading'])
+    await expect(page.locator(`.tracks a[href="/tech/${slug}/"] .lang-pill`), slug).toHaveText('中文');
+  await expect(page.locator('.tracks a[href="/tech/understanding-aeron/"] .lang-pill')).toHaveCount(0);
+});
+
 test('tag and category pages exist in every locale and list the same tracks', async ({ page }) => {
   for (const path of [
     '/tags/kubernetes/',

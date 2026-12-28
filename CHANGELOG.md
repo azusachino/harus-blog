@@ -27,6 +27,7 @@ groups (Added, Changed, Fixed, Removed).
 
 ### Fixed
 
+- Posts get the right language tag when they carry a lot of code. The guess counted code, tags and URLs as English words, so Chinese posts such as the runc and gRPC ones were marked English. It now reads prose only and weighs a Chinese character against a word by reading time. Two 2024 weekly reports state their language in `lang`.
 - `/zh/` and `/ja/` no longer render a heading and a waveform with nothing under them. `/zh/tech/`, `/zh/journal/`, `/zh/life/`, `/zh/tags/` and `/zh/tech/series/` were empty shells, and the home page dropped its release card and section lists, because the locale pages filtered posts by the page's language while every post is written in one language at one URL.
 - Tag, category, journal-archive and series-album pages build under `/zh/` and `/ja/` as well, so a locale index links to pages that exist instead of 404s.
 - CI pins rumdl to 0.3.4 instead of the newest 0.3 release. A release under three days old
