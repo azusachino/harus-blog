@@ -1,6 +1,6 @@
 ---
 // Songs falling like meteors through the empty space on both sides of the
-// page: a glowing, twelve-sided thumbnail with a long tail. Each is a real link to its
+// page: a glowing, flower-shaped thumbnail with a long tail. Each is a real link to its
 // video: hovering or focusing one stops it and opens the head into the
 // whole 16:9 card, and one button stops them all. Gutters too narrow for that
 // card (windows under 1440px) get nothing and request no thumbnail.
@@ -13,8 +13,26 @@ interface Props {
 const { locale = DEFAULT_LOCALE } = Astro.props;
 const copy = ui(locale).meteors;
 const songs = (await getCollection('magicalMirai')).filter(({ data }) => data.youtube);
+
+// The flower is the outline of PETALS overlapping circles. The open card is the
+// same corners pushed out to the edges of the box, so CSS can morph between them.
+const PETALS = 6;
+const CORNERS = 96; // a multiple of 8 puts one on each corner of the open card
+const REACH = 0.6; // how far out the petals sit; the rest of the radius is their own
+const outline = (radius: (angle: number) => number) =>
+  `polygon(${Array.from({ length: CORNERS }, (_, i) => {
+    const angle = (i / CORNERS) * 2 * Math.PI;
+    const at = (v: number) => `${(50 + 50 * radius(angle) * v).toFixed(1)}%`;
+    return `${at(Math.sin(angle))} ${at(-Math.cos(angle))}`;
+  }).join(', ')})`;
+const flower = outline((angle) => {
+  const petal = (2 * Math.PI) / PETALS;
+  const off = angle - Math.round(angle / petal) * petal;
+  return REACH * Math.cos(off) + Math.sqrt((1 - REACH) ** 2 - (REACH * Math.sin(off)) ** 2);
+});
+const card = outline((angle) => 1 / Math.max(Math.abs(Math.sin(angle)), Math.abs(Math.cos(angle))));
 ---
-<section class="meteors" aria-label={copy.label} data-meteors>
+<section class="meteors" aria-label={copy.label} style={`--flower: ${flower}; --open: ${card}`} data-meteors>
   <div class="gutter" data-gutter></div>
   <div class="gutter" data-gutter></div>
   <div hidden data-meteor-pool>
@@ -279,7 +297,7 @@ const songs = (await getCollection('magicalMirai')).filter(({ data }) => data.yo
   }
 
   .meteor::before {
-    --tail-width: calc(var(--head) * 0.86);
+    --tail-width: calc(var(--head) * 0.8);
     --tail-length: 18rem;
     background: linear-gradient(to top, var(--glow), color-mix(in srgb, var(--glow) 35%, transparent) 45%, transparent);
   }
@@ -299,11 +317,8 @@ const songs = (await getCollection('magicalMirai')).filter(({ data }) => data.yo
     transition: translate 0.25s ease;
   }
 
-  /* Head and card share twelve corners, so one unfolds into the other. The rim is
-     the background showing around the slightly smaller picture. */
+  /* The rim is the background showing around the slightly smaller picture. */
   .thumb {
-    --closed: polygon(63.4% 0, 86.6% 13.4%, 100% 36.6%, 100% 63.4%, 86.6% 86.6%, 63.4% 100%, 36.6% 100%, 13.4% 86.6%, 0 63.4%, 0 36.6%, 13.4% 13.4%, 36.6% 0);
-    --open: polygon(63.4% 0, 100% 0, 100% 36.6%, 100% 63.4%, 100% 100%, 63.4% 100%, 36.6% 100%, 0 100%, 0 63.4%, 0 36.6%, 0 0, 36.6% 0);
     position: relative;
     display: grid;
     place-items: center;
@@ -314,7 +329,7 @@ const songs = (await getCollection('magicalMirai')).filter(({ data }) => data.yo
     border-radius: 0;
     background: var(--soft);
     color: var(--on-glow);
-    clip-path: var(--closed);
+    clip-path: var(--flower);
     pointer-events: auto;
     transition:
       width 0.25s ease,
