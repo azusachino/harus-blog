@@ -14,8 +14,8 @@ interface Props {
 const { locale = DEFAULT_LOCALE } = Astro.props;
 const copy = ui(locale);
 
-// A listing is the same set in every language; only the chrome changes.
-const lists = await Promise.all(SECTIONS.map(async (s) => ({ section: s, items: await publishedListing(s) })));
+// The same posts in every language, each in this page's language when translated.
+const lists = await Promise.all(SECTIONS.map(async (s) => ({ section: s, items: await publishedListing(s, locale) })));
 // The newest post across every section, in whatever language it was written.
 const latest = lists
   .filter(({ items }) => items.length > 0)

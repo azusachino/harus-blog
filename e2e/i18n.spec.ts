@@ -92,7 +92,7 @@ test('tag and category pages exist in every locale and list the same tracks', as
   }
 });
 
-test('a locale index lists the same rows as the unprefixed one, at the posts own URLs', async ({ page }) => {
+test('a locale index lists the same rows as the unprefixed one, untranslated posts at their own URLs', async ({ page }) => {
   const rows = async (path: string) => {
     await page.goto(path);
     return page.locator('main .tracks > li').count();
@@ -102,11 +102,33 @@ test('a locale index lists the same rows as the unprefixed one, at the posts own
   expect(await rows('/zh/tech/')).toBe(english);
   expect(await rows('/ja/tech/')).toBe(english);
 
-  // A post is written in one language and owns one URL, so a listing in another
-  // locale links to the unprefixed path instead of a 404 under /zh/ or /ja/.
+  // No tech post has a translation, so a listing in another locale links to the
+  // unprefixed path instead of a 404 under /zh/ or /ja/.
   await page.goto('/zh/tech/');
   const hrefs = await page.locator('main .tracks > li > a').evaluateAll((links) => links.map((a) => a.getAttribute('href') ?? ''));
   expect(hrefs.filter((h) => !h.startsWith('/tech/'))).toEqual([]);
+});
+
+test('a locale list opens the translation when there is one, and the main page when there is none', async ({ page, request }) => {
+  const slugs = (hrefs: string[]) => hrefs.map((h) => h.replace(/^\/(zh|ja)\//, '/'));
+  for (const [section, locale, translated, untranslated] of [
+    ['journal', 'zh', 'journal/review-2025', 'journal/month-refresh-2025-09'],
+    ['life', 'ja', 'life/miku-symphony-2025', 'life/how-to-read-a-book'],
+  ]) {
+    const hrefs = async (path: string) => {
+      await page.goto(path);
+      return page.locator('main .tracks > li > a').evaluateAll((links) => links.map((a) => a.getAttribute('href') ?? ''));
+    };
+    const main = await hrefs(`/${section}/`);
+    const local = await hrefs(`/${locale}/${section}/`);
+    expect(slugs(local)).toEqual(main);
+    expect(local).toContain(`/${locale}/${translated}/`);
+    expect(local).toContain(`/${untranslated}/`);
+    for (const href of local) expect((await request.get(href)).status(), href).toBe(200);
+
+    const row = page.locator('main .tracks > li', { has: page.locator(`a[href="/${locale}/${translated}/"]`) });
+    await expect(row.locator('.lang-pill')).toHaveCount(0);
+  }
 });
 
 test('the header keeps one shape in every language', async ({ page }) => {

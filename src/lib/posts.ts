@@ -86,6 +86,13 @@ export function resolveVariants<T extends { id: string }>(
   };
 }
 
+// The variant a listing links to: this locale's own page when it has one,
+// otherwise the root variant at the unprefixed URL.
+function listedVariant<T extends { id: string }>(group: T[], locale: Locale, localeOf: (entry: T) => Locale) {
+  const variant = resolveVariants(group, locale, localeOf);
+  return variant.hasOwnUrl ? variant : resolveVariants(group, DEFAULT_LOCALE, localeOf);
+}
+
 export interface LocalizedPost extends ResolvedVariant<Post> {
   post: Post;
   href: string;
@@ -97,7 +104,7 @@ export interface LocalizedChapter extends ResolvedVariant<SeriesEntry> {
 }
 
 // Future-dated posts are drafts, as in the MkDocs build.
-export async function publishedLocalized(section: Section, locale: Locale = DEFAULT_LOCALE): Promise<LocalizedPost[]> {
+async function collectPosts(section: Section, locale: Locale, scope: ListingScope): Promise<LocalizedPost[]> {
   const now = Date.now();
   const all = await getCollection(section);
   const nonDrafts = all.filter((p: Post) => p.data.created.getTime() <= now);
@@ -111,26 +118,28 @@ export async function publishedLocalized(section: Section, locale: Locale = DEFA
 
   const resolved: LocalizedPost[] = [];
   for (const group of groups.values()) {
-    const variant = resolveVariants(group, locale, postLocale);
+    const variant = (scope === 'all' ? listedVariant : resolveVariants)(group, locale, postLocale);
     // A non-default locale builds pages only for translations it actually has;
     // the default (unprefixed) route always renders every post's root variant.
-    if (locale !== DEFAULT_LOCALE && !variant.hasOwnUrl) continue;
+    if (scope === 'own' && locale !== DEFAULT_LOCALE && !variant.hasOwnUrl) continue;
     resolved.push({ ...variant, post: variant.item, href: href(section, variant.item, variant.urlLocale) });
   }
 
   return resolved.sort((a, b) => b.post.data.created.getTime() - a.post.data.created.getTime());
 }
 
+export async function publishedLocalized(section: Section, locale: Locale = DEFAULT_LOCALE) {
+  return collectPosts(section, locale, 'own');
+}
+
 export async function published(section: Section, locale: Locale = DEFAULT_LOCALE): Promise<Post[]> {
   return (await publishedLocalized(section, locale)).map((item) => item.post);
 }
 
-// A listing lists every published post once, at the URL the post owns; the page
-// locale changes only the chrome around it. Nothing is filtered, because a post
-// is written in one language and is not duplicated per locale. The unprefixed
-// route already resolves every translation group exactly once, so it is the set.
-export async function publishedListing(section: Section): Promise<LocalizedPost[]> {
-  return publishedLocalized(section, DEFAULT_LOCALE);
+// A listing lists every published post once, whatever language it is in: the
+// page locale's translation when there is one, otherwise the post's main page.
+export async function publishedListing(section: Section, locale: Locale = DEFAULT_LOCALE) {
+  return collectPosts(section, locale, 'all');
 }
 
 export function href(section: Section, post: Post, locale: Locale = fileLocale(post.id) ?? DEFAULT_LOCALE) {
@@ -223,10 +232,9 @@ export function chapterSlug(c: { id: string; data: { slug?: string } }) {
 
 // Series ("albums"): chapters grouped by directory, in filename order.
 // `own` keeps the chapters this locale has a file for, which is what decides
-// whether an album page is built; `all` lists every chapter at the URL it owns.
+// whether an album page is built; `all` lists every chapter, translated or not.
 async function collectAlbums(locale: Locale, scope: ListingScope) {
   const copy = ui(locale);
-  const resolveLocale = scope === 'all' ? DEFAULT_LOCALE : locale;
   const allChapters = (await getCollection('series')).sort((a: SeriesEntry, b: SeriesEntry) => a.id.localeCompare(b.id));
   const albums = new Map<string, Map<string, SeriesEntry[]>>();
 
@@ -250,7 +258,7 @@ async function collectAlbums(locale: Locale, scope: ListingScope) {
     .map(([dir, bySlug], idx) => {
       const resolvedChapters: LocalizedChapter[] = [];
       for (const group of bySlug.values()) {
-        const variant = resolveVariants(group, resolveLocale, chapterLocale);
+        const variant = (scope === 'all' ? listedVariant : resolveVariants)(group, locale, chapterLocale);
         if (scope === 'own' && locale !== DEFAULT_LOCALE && !variant.hasOwnUrl) continue;
         resolvedChapters.push({ ...variant, chapter: variant.item, href: seriesHref(variant.item, variant.urlLocale) });
       }
@@ -275,7 +283,7 @@ export async function seriesAlbums(locale: Locale = DEFAULT_LOCALE) {
   return collectAlbums(locale, 'own');
 }
 
-// Every album and chapter at the URL it owns; `locale` picks only the copy.
+// Every album and chapter; `locale` picks the copy and any translation it has.
 export async function seriesListing(locale: Locale = DEFAULT_LOCALE) {
   return collectAlbums(locale, 'all');
 }
@@ -344,7 +352,7 @@ export async function taggedTracks(locale: Locale = DEFAULT_LOCALE): Promise<Tag
   };
   const tracks: TaggedTrack[] = [];
   for (const section of SECTIONS) {
-    for (const { post: p, href: postHref } of await publishedListing(section)) {
+    for (const { post: p, href: postHref } of await publishedListing(section, locale)) {
       tracks.push({
         tags: p.data.tags ?? [],
         title: p.data.title,
@@ -414,9 +422,9 @@ export async function tagListings() {
 }
 
 export async function categoryListings() {
-  return groupedListings<string, LocalizedPost[]>(async () => {
+  return groupedListings<string, LocalizedPost[]>(async (locale) => {
     const byCategory = new Map<string, LocalizedPost[]>();
-    for (const item of await publishedListing('tech')) {
+    for (const item of await publishedListing('tech', locale)) {
       for (const category of item.post.data.categories) {
         byCategory.set(category, [...(byCategory.get(category) ?? []), item]);
       }
@@ -426,9 +434,9 @@ export async function categoryListings() {
 }
 
 export async function journalArchiveListings() {
-  return groupedListings<string, LocalizedPost[]>(async () => {
+  return groupedListings<string, LocalizedPost[]>(async (locale) => {
     const byYear = new Map<string, LocalizedPost[]>();
-    for (const item of await publishedListing('journal')) {
+    for (const item of await publishedListing('journal', locale)) {
       const year = String(item.post.data.created.getUTCFullYear());
       byYear.set(year, [...(byYear.get(year) ?? []), item]);
     }

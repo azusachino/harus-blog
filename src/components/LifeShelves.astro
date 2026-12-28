@@ -10,7 +10,7 @@ interface Props {
 const { items } = Astro.props;
 
 const posts = items.map((item) => item.post);
-// A listing links to the URL each post owns, not to the listing's locale.
+// The listing already chose each post's page; not every post has this locale's.
 const linkOf = new Map(items.map((item) => [item.post.id, item.href]));
 
 const isBook = (p: Post) => Boolean(p.data.cover?.startsWith('/assets/book/'));
