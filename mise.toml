@@ -1,5 +1,5 @@
 [tools]
-bun = "1.4"
+bun = "1.5"
 rumdl = "0.4"
 typst = "0.15"
 
