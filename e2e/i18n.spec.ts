@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test';
+import { textLang } from '../src/lib/text-lang';
+import { SECTIONS, translations } from './posts';
 
 test('home renders en by default with hreflang alternates and switches to zh and ja', async ({ page }) => {
   await page.goto('/');
@@ -52,36 +54,33 @@ test('a Chinese original owns the unprefixed URL, keeps its lang, and has no dup
   expect(duplicate?.status()).toBe(404);
 });
 
-test('a Chinese post heavy in code is tagged Chinese, and an English one is not', async ({ page }) => {
-  await page.goto('/tech/');
-  for (const slug of ['runc-intro', 'practice-grpc-protobuf', 'compare-go-and-node', 'java-file-reading'])
-    await expect(page.locator(`.tracks a[href="/tech/${slug}/"] .lang-pill`), slug).toHaveText('中文');
-  await expect(page.locator('.tracks a[href="/tech/understanding-aeron/"] .lang-pill')).toHaveCount(0);
+test('the language guess reads prose, not code, tags or addresses', () => {
+  const code = '\n```go\n' + 'func main() { fmt.Println(err) }\n'.repeat(40) + '```\n';
+  const chinese = '这一段是中文正文, 用来说明程序的行为. '.repeat(5);
+  const english = 'This paragraph is plain English prose about a program. '.repeat(5);
+  expect(textLang(chinese + code + 'https://example.com/a/long/path '.repeat(20))).toBe('zh-CN');
+  expect(textLang(english + code)).toBe('en');
+  expect(textLang(english + '一个中文词')).toBe('en');
+  expect(textLang('この段落は日本語の文章で、プログラムの動きを説明しています。'.repeat(3))).toBe('ja');
 });
 
-test('a translated post switches between its two languages and offers no third', async ({ page }) => {
-  for (const [path, lang, other, otherLang] of [
-    ['/journal/review-2025/', 'en', '/zh/journal/review-2025/', 'zh-CN'],
-    ['/life/miku-symphony-2025/', 'zh-CN', '/ja/life/miku-symphony-2025/', 'ja'],
-  ]) {
+test('a translated post switches between its languages and keeps its title and place', async ({ page }) => {
+  const posts = translations();
+  test.skip(posts.length === 0, 'no post has a translation');
+  const neighbours = () => page.locator('nav.prevnext a').evaluateAll((links) => links.map((a) => a.getAttribute('href')!.replace(/^\/(zh|ja)\//, '/')));
+  for (const { section, slug, locale, llm } of posts) {
+    const path = `/${section}/${slug}/`;
     await page.goto(path);
-    await expect(page.locator('html')).toHaveAttribute('lang', lang);
-    await expect(page.locator('.lang-switch a')).toHaveCount(2);
     const title = await page.title();
-    await expect(page.locator('.meta .llm')).toHaveText('LLM-translated');
-    const neighbours = () => page.locator('nav.prevnext a').evaluateAll((links) => links.map((a) => a.getAttribute('href')!.replace(/^\/(zh|ja)\//, '/')));
-    const before = await neighbours();
-    expect(before.length).toBeGreaterThan(0);
-    await page.locator(`.lang-switch a[hreflang="${otherLang}"]`).click();
-    await expect(page).toHaveURL(new RegExp(`${other}$`));
-    await expect(page.locator('html')).toHaveAttribute('lang', otherLang);
-    // Comments are matched by title, so both languages must share it.
-    expect(await page.title()).toBe(title);
-    await expect(page.locator('.meta .llm')).toHaveText(otherLang === 'ja' ? 'LLM 翻訳' : 'LLM 翻译');
-    expect(await neighbours()).toEqual(before);
+    const place = await neighbours();
+    await page.locator(`.lang-switch [data-lang-switch="${locale}"]`).click();
+    await expect(page).toHaveURL(new RegExp(`/${locale}${path}$`));
+    await expect(page.locator('html'), path).toHaveAttribute('lang', locale === 'zh' ? 'zh-CN' : locale);
+    // Comments are matched by title, so every language must share it.
+    expect(await page.title(), path).toBe(title);
+    expect(await neighbours(), path).toEqual(place);
+    await expect(page.locator('.meta .llm'), path).toHaveCount(llm ? 1 : 0);
   }
-  await page.goto('/life/how-to-read-a-book/');
-  await expect(page.locator('.meta .llm')).toHaveCount(0);
 });
 
 test('tag and category pages exist in every locale and list the same tracks', async ({ page }) => {
@@ -100,42 +99,20 @@ test('tag and category pages exist in every locale and list the same tracks', as
   }
 });
 
-test('a locale index lists the same rows as the unprefixed one, untranslated posts at their own URLs', async ({ page }) => {
-  const rows = async (path: string) => {
+test('a locale list opens a translation when there is one, and the main page when there is none', async ({ page, request }) => {
+  const hrefs = async (path: string) => {
     await page.goto(path);
-    return page.locator('main .tracks > li').count();
+    return page.locator('main .tracks > li > a').evaluateAll((links) => links.map((a) => a.getAttribute('href') ?? ''));
   };
-  const english = await rows('/tech/');
-  expect(english).toBeGreaterThan(0);
-  expect(await rows('/zh/tech/')).toBe(english);
-  expect(await rows('/ja/tech/')).toBe(english);
-
-  // No tech post has a translation, so a listing in another locale links to the
-  // unprefixed path instead of a 404 under /zh/ or /ja/.
-  await page.goto('/zh/tech/');
-  const hrefs = await page.locator('main .tracks > li > a').evaluateAll((links) => links.map((a) => a.getAttribute('href') ?? ''));
-  expect(hrefs.filter((h) => !h.startsWith('/tech/'))).toEqual([]);
-});
-
-test('a locale list opens the translation when there is one, and the main page when there is none', async ({ page, request }) => {
-  const slugs = (hrefs: string[]) => hrefs.map((h) => h.replace(/^\/(zh|ja)\//, '/'));
-  for (const [section, locale, translated, untranslated] of [
-    ['journal', 'zh', 'journal/review-2025', 'journal/month-refresh-2025-09'],
-    ['life', 'ja', 'life/miku-symphony-2025', 'life/how-to-read-a-book'],
-  ]) {
-    const hrefs = async (path: string) => {
-      await page.goto(path);
-      return page.locator('main .tracks > li > a').evaluateAll((links) => links.map((a) => a.getAttribute('href') ?? ''));
-    };
+  const translated = new Set(translations().map((t) => `/${t.locale}/${t.section}/${t.slug}/`));
+  for (const section of SECTIONS) {
     const main = await hrefs(`/${section}/`);
-    const local = await hrefs(`/${locale}/${section}/`);
-    expect(slugs(local)).toEqual(main);
-    expect(local).toContain(`/${locale}/${translated}/`);
-    expect(local).toContain(`/${untranslated}/`);
-    for (const href of local) expect((await request.get(href)).status(), href).toBe(200);
-
-    const row = page.locator('main .tracks > li', { has: page.locator(`a[href="/${locale}/${translated}/"]`) });
-    await expect(row.locator('.lang-pill')).toHaveCount(0);
+    expect(main.length, section).toBeGreaterThan(0);
+    for (const locale of ['zh', 'ja']) {
+      const expected = main.map((href) => (translated.has(`/${locale}${href}`) ? `/${locale}${href}` : href));
+      expect(await hrefs(`/${locale}/${section}/`), `${locale} ${section}`).toEqual(expected);
+      for (const href of expected.filter((h) => translated.has(h))) expect((await request.get(href)).status(), href).toBe(200);
+    }
   }
 });
 

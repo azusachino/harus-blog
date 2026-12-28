@@ -6,7 +6,8 @@ import MeteorShower from '../components/MeteorShower.astro';
 import PostList from '../components/PostList.astro';
 import Waveform from '../components/Waveform.astro';
 import { DEFAULT_LOCALE, localePath, ui, type Locale } from '../lib/i18n';
-import { day, publishedListing, SECTIONS, textLang, trackLength } from '../lib/posts';
+import { day, publishedListing, SECTIONS, trackLength } from '../lib/posts';
+import { textLang } from '../lib/text-lang';
 
 interface Props {
   locale?: Locale;
