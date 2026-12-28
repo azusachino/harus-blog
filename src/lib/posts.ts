@@ -168,11 +168,17 @@ export function chapterLang(chapter: SeriesEntry) {
 }
 
 export function textLang(body: string) {
-  const kana = (body.match(/[぀-ヿ]/g) ?? []).length;
-  const han = (body.match(/[㐀-鿿]/g) ?? []).length;
-  const words = (body.match(/[A-Za-z]+/g) ?? []).length;
+  // Only prose counts: code, tags and URLs are Latin in every language.
+  const prose = body
+    .replace(/^( *)(```|~~~)[\s\S]*?^\1?\2.*$/gm, '')
+    .replace(/<!--[\s\S]*?-->|<[^>]+>|`[^`\n]*`|https?:\S+/g, '')
+    .replace(/\]\([^)]*\)/g, ']');
+  const kana = (prose.match(/[぀-ヿ]/g) ?? []).length;
+  const han = (prose.match(/[㐀-鿿]/g) ?? []).length;
+  const words = (prose.match(/[A-Za-z]+/g) ?? []).length;
   if (kana > 20 && kana > han) return 'ja';
-  if (han > words) return 'zh-CN';
+  // Weighed by reading time, as in trackSeconds: a character is less than a word.
+  if (han / 400 > words / 220) return 'zh-CN';
   return 'en';
 }
 

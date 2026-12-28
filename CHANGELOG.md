@@ -8,11 +8,15 @@ groups (Added, Changed, Fixed, Removed).
 
 ### Added
 
+- Songs fall like meteors through the empty space on both sides of the home page: a flower-shaped video thumbnail, loaded from YouTube, with a glowing tail. Hovering or focusing one stops it and opens it into the whole card, a click opens the video, a button stops them all, reduced motion shows still cards, and windows under 1440px have none.
 - Optional `slug` in series chapter frontmatter: it overrides the URL segment while the filename keeps setting the order, so a chapter can be renumbered without changing its published URL. Used to put Effective C++ chapters 06-08 in the book's order.
 - Workstation-style `make preview` and `make preview-stop` targets in `Makefile`, serving `dist/` on loopback (`127.0.0.1:4342`) and binding Tailscale Serve slot `9442`.
 
 ### Changed
 
+- The home page's release card shows the post's description under its title.
+- The Chinese and Japanese interface text reads as written in those languages rather than translated from English, starting with the home page headline. The About page keeps its wording.
+- Post lists in a narrow column, such as the three on the home page, put the date and length under the title instead of beside it, so titles no longer break after every word or two.
 - A listing is the same set in every language: the `/zh/` and `/ja/` index, tag, category, journal-archive, series and shelf pages list every published post at the URL it owns, with a language pill on the ones not written in the page's language. The page's locale now changes only the chrome, so the three locales differ in copy and nothing else.
 - The header is two lanes at every width above 52rem — brand and controls, then the nav — and three rows below it. The nav no longer wraps, so the header keeps one height in English, Chinese and Japanese instead of reflowing when the labels change width.
 - `make dev` starts the dev server, the name the workstation KB and Apricot sites use; `make local` still works. CI runs `make check` instead of repeating its steps.
@@ -23,6 +27,7 @@ groups (Added, Changed, Fixed, Removed).
 
 ### Fixed
 
+- Posts get the right language tag when they carry a lot of code. The guess counted code, tags and URLs as English words, so Chinese posts such as the runc and gRPC ones were marked English. It now reads prose only and weighs a Chinese character against a word by reading time. Two 2024 weekly reports state their language in `lang`.
 - `/zh/` and `/ja/` no longer render a heading and a waveform with nothing under them. `/zh/tech/`, `/zh/journal/`, `/zh/life/`, `/zh/tags/` and `/zh/tech/series/` were empty shells, and the home page dropped its release card and section lists, because the locale pages filtered posts by the page's language while every post is written in one language at one URL.
 - Tag, category, journal-archive and series-album pages build under `/zh/` and `/ja/` as well, so a locale index links to pages that exist instead of 404s.
 - CI pins rumdl to 0.3.4 instead of the newest 0.3 release. A release under three days old

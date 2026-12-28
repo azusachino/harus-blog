@@ -50,6 +50,11 @@ export const en = {
     newRelease: 'New release',
     currently: 'Currently',
   },
+  meteors: {
+    label: 'Favorite songs',
+    pause: 'Pause falling songs',
+    play: 'Play falling songs',
+  },
   sections: {
     tech: { name: 'Tech', lead: 'Engineering notes, architecture deep-dives, and production postmortems.' },
     journal: { name: 'Journal', lead: 'Weekly reports, monthly refreshes, and yearly reviews.' },

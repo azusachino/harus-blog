@@ -17,6 +17,42 @@ test("first route renders without console errors", async ({ page }) => {
   expect(errors).toEqual([])
 })
 
+test("release card shows the newest post's description", async ({ page }) => {
+  await page.goto("/")
+  const card = page.locator("a.release")
+  const description = (await card.locator(".description").innerText()).trim()
+  expect(description).not.toBe("")
+  if (process.env.E2E_SHOT_DIR) {
+    for (const lang of ["zh", "ja"]) {
+      await page.goto(`/${lang}/`)
+      await page.screenshot({ path: `${process.env.E2E_SHOT_DIR}/home-${lang}.png` })
+    }
+    await page.goto("/")
+  }
+
+  // It is the post's own description, the one its page gives search engines.
+  await card.click()
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", description)
+})
+
+test("home lists give the title the row and put the date under it; index pages keep one row", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  const boxes = async () => {
+    const row = page.locator(".tracks li", { hasText: "Monthly Refresh" }).first()
+    return { title: (await row.locator("a").boundingBox())!, meta: (await row.locator(".meta").boundingBox())! }
+  }
+  await page.goto("/")
+  const home = await boxes()
+  expect(home.title.height).toBeLessThan(40) // one line
+  expect(home.meta.y).toBeGreaterThanOrEqual(home.title.y + home.title.height)
+  if (process.env.E2E_SHOT_DIR) await page.screenshot({ path: `${process.env.E2E_SHOT_DIR}/home-lists.png`, fullPage: true })
+
+  await page.goto("/journal/")
+  const index = await boxes()
+  expect(index.meta.x).toBeGreaterThan(index.title.x + index.title.width)
+  expect(index.meta.y).toBeLessThan(index.title.y + index.title.height)
+})
+
 test("code block carries a copy button that copies code to clipboard", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"])
   await page.goto("/tech/understanding-aeron/")

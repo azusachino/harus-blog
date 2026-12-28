@@ -5,6 +5,7 @@ description: know your restrictions
 categories:
   - weekly
 slug: week-report-2024-41
+lang: zh-CN
 comments: true
 cover: "/assets/images/2024/psn20241011.webp"
 cover_alt: "Cover photo: psn20241011"

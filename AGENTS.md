@@ -47,7 +47,7 @@ split into type-based sections — **no year-wise layout**. The site code is at 
   only on pages that have one, colored by the palette). Math: `$…$` inline, `$$…$$` or a paragraph
   holding one formula for display, rendered at build time by KaTeX (`src/lib/math.ts`). A literal
   dollar in a paragraph that has another one is written `\$` (prices), or the two pair up as math.
-- Images live in `docs/assets`, never on an external host (a dead CDN cost ten images once). Before
+- Images live in `docs/assets`, never on an external host (a dead CDN cost ten images once). One exception, the owner's call: `MeteorShower` shows video thumbnails straight from YouTube, with a fallback when one fails. Before
   committing a photo, resize to ≤2000px and strip EXIF/GPS (phone photos carry home coordinates).
 - Giscus comments map threads by page title (`<title> - Idealistic Daydreamer`): never change a
   published post's title or the title format.

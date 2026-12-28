@@ -67,6 +67,15 @@ const magicalMirai = defineCollection({
   }),
 });
 
+// Songs for the home page's meteors; the id is the YouTube video ID.
+const favorites = defineCollection({
+  loader: file('src/data/favorites.yaml'),
+  schema: z.object({
+    title: z.string(),
+    artist: z.string(),
+  }),
+});
+
 // Ordered tutorials: tech/series/<name>/NN.<slug>.md.
 const series = defineCollection({
   loader: glob({
@@ -171,6 +180,7 @@ const cv = defineCollection({
 });
 
 export const collections = {
+  favorites,
   series,
   cv,
   trips,

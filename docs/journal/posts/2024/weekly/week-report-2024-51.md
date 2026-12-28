@@ -5,6 +5,7 @@ description: summer? vacation!
 categories:
   - weekly
 slug: week-report-2024-51
+lang: zh-CN
 comments: true
 cover: "/assets/images/2024/yomi.webp"
 cover_alt: "Cover photo: yomi"

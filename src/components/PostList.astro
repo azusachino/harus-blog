@@ -36,11 +36,12 @@ const { items, total = items.length, locale = DEFAULT_LOCALE } = Astro.props;
     list-style: none;
     padding: 0;
     margin: 0;
+    container-type: inline-size;
   }
 
   li {
     display: grid;
-    grid-template-columns: 3.4rem 1fr auto;
+    grid-template-columns: 3.4rem minmax(0, 1fr) auto;
     align-items: baseline;
     gap: 0.75rem;
     padding: 0.65rem 0.6rem;
@@ -117,9 +118,16 @@ const { items, total = items.length, locale = DEFAULT_LOCALE } = Astro.props;
     white-space: nowrap;
   }
 
-  @media (max-width: 40rem) {
+  /* A narrow list (a home column, a phone) gives the title the whole row and
+     puts the date under it. */
+  @container (max-width: 36rem) {
     li {
-      grid-template-columns: 3rem 1fr;
+      grid-template-columns: 3rem minmax(0, 1fr);
+      row-gap: 0.15rem;
+    }
+
+    li a {
+      line-height: 1.5;
     }
 
     .meta {
