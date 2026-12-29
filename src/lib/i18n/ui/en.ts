@@ -156,7 +156,6 @@ export const en = {
     title: 'CV',
     eyebrow: 'Curriculum Vitae',
     downloadPdf: 'Download PDF',
-    born: 'Born',
     experience: 'Experience',
     projects: 'Projects',
     skills: 'Skills',

@@ -164,8 +164,6 @@ const cv = defineCollection({
       name: z.string(),
       headline: z.string(),
       email: z.email(),
-      phones: z.array(z.string()),
-      born: z.string(),
       github: z.url(),
       linkedin: z.url(),
       summary: z.string(),

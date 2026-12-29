@@ -153,7 +153,6 @@ export const zh: UiCopy = {
     title: '简历',
     eyebrow: '个人简历',
     downloadPdf: '下载 PDF',
-    born: '出生年份',
     experience: '工作经历',
     projects: '个人项目',
     skills: '技能栈',

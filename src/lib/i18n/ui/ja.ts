@@ -153,7 +153,6 @@ export const ja: UiCopy = {
     title: '履歴書',
     eyebrow: 'Curriculum Vitae',
     downloadPdf: 'PDF をダウンロード',
-    born: '生年',
     experience: '職歴',
     projects: '個人プロジェクト',
     skills: 'スキル',
