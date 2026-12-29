@@ -7,7 +7,7 @@
 # the part of text that becomes the link.
 
 profile:
-  updated: "2026-12-22"
+  updated: "2026-12-29"
   name: Yinchun Pang
   headline: Backend Engineer · Trading Systems · Agent-driven Engineering
   email: azusa146@gmail.com
@@ -146,17 +146,37 @@ projects:
 skills:
   title: Skills
   rows:
-    - label: Programming
-      value: Java, Rust, Go, TypeScript
-    - label: Backend
-      value: Spring Boot, Netty, gRPC, Kafka, Aeron, MySQL, Redis, ELK
-    - label: Infrastructure
-      value: AWS (CDK, EKS), Kubernetes (cdk8s, Argo CD), Nix, Prometheus, Grafana
+    - label: Trading systems
+      value: >-
+        Build features across order handling, matching, market data and
+        real-time push in Java and Spring, and recover those services in
+        production while on call.
+    - label: Data pipelines
+      value: >-
+        Stream MySQL changes through Kafka into Redshift, keeping offsets
+        correct through retries and loading each batch atomically.
+    - label: Kubernetes
+      value: >-
+        Design a deployment layer that other engineers add services to (cdk8s,
+        Argo CD, Amazon EKS), build operators with their own CRDs, and patch and
+        upgrade clusters.
+    - label: Real-time calls
+      value: >-
+        Build the server-side SDKs and gateways that bring clients into a call,
+        and trace call-quality problems from device logs with ELK.
+    - label: Agent-driven work
+      value: >-
+        Set up the knowledge base, runbooks and skills a team's coding agents
+        work from, and design checks that make agent-written changes reviewable.
+    - label: Own products
+      value: >-
+        Take a tool from idea to release alone: a Rust CLI and server published
+        on crates.io, and a Go and Svelte data cockpit on Postgres and PostGIS.
     - label: Certification
       value: AWS Certified Solutions Architect – Professional
       href: https://www.credly.com/badges/5dd714e3-6476-4389-925e-6b61bfa668fd
     - label: Languages spoken
-      value: Chinese (Native), Japanese (JLPT N1, 2017), English (IELTS 6.5, 2019)
+      value: Chinese (Native), Japanese (JLPT N1, 2017), English (working proficiency)
     - label: Education
       value: >-
         B.Sc. Information Management and Information System, Changsha

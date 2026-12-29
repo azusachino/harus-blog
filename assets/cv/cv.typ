@@ -100,7 +100,7 @@
 #block(breakable: false, grid(
   columns: (auto, 1fr),
   column-gutter: 1.2em,
-  row-gutter: 0.55em,
+  row-gutter: 1em,
   ..cv.skills.rows.map(r => (
     text(weight: "bold", size: 9.5pt)[#r.label],
     text(size: 9.5pt)[#if "href" in r { link(r.href)[#r.value] } else { r.value }],
