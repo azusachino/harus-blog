@@ -20,6 +20,7 @@ groups (Added, Changed, Fixed, Removed).
 - Currently is ordered by date: the page lists the most recently updated entry first, and home shows the newest of each section instead of the first by name.
 - Use lists Winc as an editor in place of Visual Studio Code, and no longer lists agy or Google Gemini.
 - New headline in all three languages, also used as the site description: "Head in the clouds, hands on the keys." The tagline ends in "(idealistic daydreamer)", as on the About page.
+- The CV's summary leads with the trading work, and the spot price and Kafka-to-Redshift entries say what they changed.
 - The CV's skills section says what I can do, each row backed by the experience above it, instead of listing technologies. English is stated as working proficiency, without the 2019 test score.
 - The CV page and PDF no longer give phone numbers or a birth date, and the PDF button sits on the right of the name. Under Projects, harus-skills replaces cappuccino.
 - Filenames carry the language: Chinese and Japanese posts end in `.zh.md` and `.ja.md`, English ones have no suffix, and the site no longer guesses it from the text. `make check` rejects a Chinese or Japanese post without its suffix.
