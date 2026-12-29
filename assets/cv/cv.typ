@@ -73,8 +73,7 @@
     #set par(leading: 0.5em)
     #link("mailto:" + p.email)[#p.email] \
     #link(p.github)[#p.github.trim("https://", at: start)] ·
-    #link(p.linkedin)[#p.linkedin.trim("https://www.", at: start).trim("/", at: end)] \
-    Born #p.born
+    #link(p.linkedin)[#p.linkedin.trim("https://www.", at: start).trim("/", at: end)]
   ],
 )
 #v(0.3em)

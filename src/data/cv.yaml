@@ -1,6 +1,6 @@
 # The CV: one source for the /cv page (src/pages/cv.astro) and the PDF
 # (assets/cv/cv.typ, `make cv`). English only, no CJK text. Public: no
-# phone numbers, infrastructure counts, hostnames or access paths, and generic names for
+# phone numbers, birth date, infrastructure counts, hostnames or access paths, and generic names for
 # employers' internal systems. Bump `updated` when anything changes.
 #
 # A bullet is a string, or { text, link: { text, href } } where link.text is
@@ -11,7 +11,6 @@ profile:
   name: Yinchun Pang
   headline: Backend Engineer · Trading Systems · Agent-driven Engineering
   email: azusa146@gmail.com
-  born: "1996.09.09"
   github: https://github.com/azusachino
   linkedin: https://www.linkedin.com/in/azusachino/
   summary: >-
@@ -112,14 +111,6 @@ experience:
 projects:
   title: Projects
   projects:
-    - name: cappuccino
-      tag: Kotlin · Swift · Rust
-      href: https://github.com/azusachino/cappuccino
-      text: >-
-        Native iPhone and Android app for the coding agents already running on
-        my machines: read each conversation, send prompts, stop runs and answer
-        approvals from the phone, through a Rust bridge reached peer-to-peer
-        over iroh.
     - name: iroha
       tag: Go · Svelte
       href: https://github.com/azusachino/iroha
@@ -134,6 +125,13 @@ projects:
         Knowledge-graph CLI and server, published on crates.io, that lets
         agents pick up tasks, decisions and known pitfalls across sessions and
         machines instead of rediscovering them.
+    - name: harus-skills
+      tag: Agent skills
+      href: https://github.com/azusachino/harus-skills
+      text: >-
+        The skills my coding agents share, packaged for Claude Code and Codex:
+        check a web change in a real browser, keep lessons and dead ends for
+        later work, and reach for the right command-line tool.
     - name: harus-aeron-rs
       tag: Rust · WIP
       href: https://github.com/azusachino/harus-aeron-rs
