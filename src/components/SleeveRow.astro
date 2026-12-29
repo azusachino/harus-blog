@@ -1,0 +1,123 @@
+---
+// One shelf on the home page: a heading and a sideways-scrolling row of sleeves.
+import LangPill from './LangPill.astro';
+import Sleeve from './Sleeve.astro';
+import type { Locale } from '../lib/i18n';
+
+export interface SleeveItem {
+  href: string;
+  title: string;
+  lang: string;
+  meta: string;
+  cover?: string;
+  category?: string;
+}
+interface Props {
+  name: string;
+  href: string;
+  total: number;
+  items: SleeveItem[];
+  locale: Locale;
+}
+const { name, href, total, items, locale } = Astro.props;
+---
+<section class="shelf">
+  <h2><a href={href}>{name}</a> <span class="mono muted">{total}</span></h2>
+  <ul>
+    {items.map((item, i) => (
+      <li>
+        <a href={item.href}>
+          <Sleeve title={item.title} cover={item.cover} category={item.category} index={i} />
+          <span class="title" lang={item.lang}>{item.title}</span>
+          <span class="mono muted meta">{item.meta}<LangPill lang={item.lang} locale={locale} /></span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .shelf {
+    margin-bottom: 2.4rem;
+  }
+
+  h2 {
+    margin: 0 0 0.6rem;
+    font-size: 1.3rem;
+  }
+
+  h2 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  h2 a:hover {
+    color: var(--primary);
+  }
+
+  h2 span {
+    font-size: 0.85rem;
+    font-weight: 400;
+  }
+
+  /* The padding, undone by the margin, keeps focus rings inside the scroller. */
+  ul {
+    list-style: none;
+    margin: 0 -0.5rem;
+    padding: 0.5rem 0.5rem 0.9rem;
+    scroll-padding-inline: 0.5rem;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 11.5rem;
+    gap: 1.2rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-color: var(--soft) transparent;
+    scrollbar-width: thin;
+  }
+
+  li {
+    scroll-snap-align: start;
+    min-width: 0;
+  }
+
+  li a {
+    display: grid;
+    gap: 0.35rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  li a :global(.sleeve) {
+    transition: transform 0.2s ease;
+  }
+
+  li a:hover :global(.sleeve) {
+    transform: translateY(-3px);
+  }
+
+  li a:hover .title {
+    color: var(--primary);
+  }
+
+  .title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .meta {
+    font-size: 0.7rem;
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    li a:hover :global(.sleeve) {
+      transform: none;
+    }
+  }
+</style>

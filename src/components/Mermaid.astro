@@ -3,6 +3,8 @@
 // them data-language="mermaid", and this script swaps each for a diagram.
 // The mermaid library loads only on pages that have one, and diagrams take
 // their colors from the site tokens, redrawing on palette or mode change.
+// A box the post fills itself (classDef, style) keeps that fill in both modes,
+// so its label takes whichever of --ink and --bg reads better on it.
 ---
 <script>
   const root = document.documentElement;
@@ -20,6 +22,25 @@
 
     const { default: mermaid } = await import('mermaid');
     let id = 0;
+
+    const luminance = (color: string) => {
+      const [r, g, b] = (color.match(/[\d.]+/g) ?? []).map((c) => Number(c) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const contrast = (a: number, b: number) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    const fixLabels = (figure: HTMLElement) => {
+      const { color: ink, backgroundColor: bg } = getComputedStyle(root);
+      for (const node of figure.querySelectorAll('.node')) {
+        const shape = [...node.querySelectorAll<SVGElement>('.label-container, rect, circle, polygon, path')].find((el) => el.style.fill && el.style.fill !== 'none');
+        if (!shape) continue;
+        const fill = luminance(getComputedStyle(shape).fill);
+        const color = contrast(luminance(ink), fill) >= contrast(luminance(bg), fill) ? ink : bg;
+        for (const label of node.querySelectorAll<HTMLElement | SVGElement>('.nodeLabel, .nodeLabel p, text, tspan')) {
+          label.style.setProperty('color', color, 'important');
+          label.style.setProperty('fill', color, 'important');
+        }
+      }
+    };
 
     const render = async () => {
       const css = getComputedStyle(root);
@@ -56,6 +77,7 @@
         try {
           const { svg } = await mermaid.render(`mermaid-${id++}`, figure.dataset.source ?? '');
           figure.innerHTML = svg;
+          fixLabels(figure);
           figure.classList.remove('failed');
         } catch {
           // Keep the source readable if a diagram does not parse.

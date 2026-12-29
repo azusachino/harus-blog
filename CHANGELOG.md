@@ -15,6 +15,11 @@ groups (Added, Changed, Fixed, Removed).
 
 ### Changed
 
+- The home page opens with the headline on a full-width stage, beside color buttons for the four palettes. The newest post is a player bar on its edge, and Tech, Journal, Life and Series are rows of record sleeves, each showing the post's cover or, when it has none, its date as the artwork. Posts in another language keep their language pill.
+- Games and projects under Currently link to their official sites and repositories, on the home page as well. An entry can link single names inside its text with `links`.
+- Currently is ordered by date: the page lists the most recently updated entry first, and home shows the newest of each section instead of the first by name.
+- Use lists Winc as an editor in place of Visual Studio Code, and no longer lists agy or Google Gemini.
+- New headline in all three languages, also used as the site description: "Head in the clouds, hands on the keys." The tagline ends in "(idealistic daydreamer)", as on the About page.
 - The CV's skills section says what I can do, each row backed by the experience above it, instead of listing technologies. English is stated as working proficiency, without the 2019 test score.
 - The CV page and PDF no longer give phone numbers or a birth date, and the PDF button sits on the right of the name. Under Projects, harus-skills replaces cappuccino.
 - Filenames carry the language: Chinese and Japanese posts end in `.zh.md` and `.ja.md`, English ones have no suffix, and the site no longer guesses it from the text. `make check` rejects a Chinese or Japanese post without its suffix.
@@ -31,6 +36,8 @@ groups (Added, Changed, Fixed, Removed).
 
 ### Fixed
 
+- Labels in Mermaid boxes that a post fills with its own pale color are readable in dark mode. They kept the page's near-white text.
+- The Kafka architecture diagram's legend names Kafka's parts instead of Archify's default "User UI" and "Agent logic".
 - Posts get the right language tag when they carry a lot of code. The guess counted code, tags and URLs as English words, so Chinese posts such as the runc and gRPC ones were marked English. It now reads prose only and weighs a Chinese character against a word by reading time. Two 2024 weekly reports state their language in `lang`.
 - `/zh/` and `/ja/` no longer render a heading and a waveform with nothing under them. `/zh/tech/`, `/zh/journal/`, `/zh/life/`, `/zh/tags/` and `/zh/tech/series/` were empty shells, and the home page dropped its release card and section lists, because the locale pages filtered posts by the page's language while every post is written in one language at one URL.
 - Tag, category, journal-archive and series-album pages build under `/zh/` and `/ja/` as well, so a locale index links to pages that exist instead of 404s.

@@ -1,0 +1,66 @@
+---
+// The site's palettes as color buttons, next to the home headline. The header
+// pill shuffles the same setting and follows it.
+import { PALETTES } from '../lib/site';
+
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+---
+<div class="swatches" role="group" aria-label={label}>
+  {PALETTES.map((p) => (
+    <button type="button" data-swatch={p.id} aria-label={p.name} title={p.name} style={`--swatch: var(--swatch-${p.id})`}></button>
+  ))}
+</div>
+
+<script>
+  const root = document.documentElement;
+  const swatches = document.querySelectorAll<HTMLButtonElement>('[data-swatch]');
+  const sync = () => {
+    const current = root.dataset.palette ?? 'teal';
+    for (const swatch of swatches) swatch.setAttribute('aria-pressed', String(swatch.dataset.swatch === current));
+  };
+  for (const swatch of swatches) {
+    swatch.addEventListener('click', () => {
+      const id = swatch.dataset.swatch!;
+      if (id === 'teal') delete root.dataset.palette;
+      else root.dataset.palette = id;
+      localStorage.setItem('palette', id);
+    });
+  }
+  new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-palette'] });
+  sync();
+</script>
+
+<style>
+  .swatches {
+    display: flex;
+    gap: 0.7rem;
+  }
+
+  button {
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 3px solid var(--bg);
+    border-radius: 50%;
+    background: var(--swatch);
+    box-shadow: 0 0 0 1px var(--muted);
+    cursor: pointer;
+  }
+
+  button:hover {
+    box-shadow: 0 0 0 2px var(--primary);
+  }
+
+  button[aria-pressed='true'] {
+    box-shadow: 0 0 0 3px var(--ink);
+  }
+
+  button:focus-visible {
+    outline-color: var(--primary);
+    outline-offset: 5px;
+    border-radius: 50%;
+  }
+</style>

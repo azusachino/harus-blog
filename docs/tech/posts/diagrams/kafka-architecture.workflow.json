@@ -4,7 +4,23 @@
   "meta": {
     "title": "Apache Kafka Internal Architecture & Replication Engine",
     "quality_profile": "standard",
-    "output": "kafka-architecture.workflow.html"
+    "output": "kafka-architecture.workflow.html",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "Clients"
+        },
+        "backend": {
+          "label": "Broker request path"
+        },
+        "database": {
+          "label": "Log storage"
+        },
+        "security": {
+          "label": "Coordination and metadata"
+        }
+      }
+    }
   },
   "lanes": [
     {

@@ -50,3 +50,32 @@ test("diagram renders inside its figure and survives a theme redraw", async ({ p
   await expect.poll(() => fitsInBorder(page), { timeout: 10_000 }).toBe(true)
   expect(errors).toEqual([])
 })
+
+// Posts may fill boxes with their own colors, which stay the same in dark mode.
+for (const route of ["/tech/inside-kafka/", ROUTE]) {
+  for (const theme of ["light", "dark"]) {
+    test(`every box label is readable on its fill: ${route} ${theme}`, async ({ page }) => {
+      await page.addInitScript((t) => localStorage.setItem("theme", t), theme)
+      await page.goto(route)
+      const figures = page.getByTestId("mermaid-diagram")
+      await expect(page.locator('pre[data-language="mermaid"]')).toHaveCount(0)
+      const count = await figures.count()
+      for (let i = 0; i < count; i++) await expect(figures.nth(i).locator("svg")).toBeVisible()
+      const labels = await figures.evaluateAll((all) => {
+        const lum = (color: string) => {
+          const [r, g, b] = color.match(/[\d.]+/g)!.map((c) => Number(c) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+          return 0.2126 * r + 0.7152 * g + 0.0722 * b
+        }
+        return all.flatMap((figure) => [...figure.querySelectorAll(".node")]).map((node) => {
+          const label = node.querySelector(".nodeLabel p, .nodeLabel, text")!
+          const text = lum(getComputedStyle(label).color)
+          const fill = lum(getComputedStyle(node.querySelector(".label-container, rect, polygon, path")!).fill)
+          return { name: label.textContent, ratio: (Math.max(text, fill) + 0.05) / (Math.min(text, fill) + 0.05) }
+        })
+      })
+      if (SHOT_DIR) await figures.filter({ has: page.locator('[style*="fill:"].label-container') }).first().screenshot({ path: `${SHOT_DIR}/labels-${route.split("/")[2]}-${theme}.png` })
+      expect(labels.length).toBeGreaterThan(5)
+      expect(labels.filter(({ ratio }) => ratio < 4.5)).toEqual([])
+    })
+  }
+}

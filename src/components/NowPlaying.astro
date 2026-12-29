@@ -21,13 +21,15 @@ import { PALETTES, PIECE } from '../lib/site';
     const button = document.querySelector('[data-shuffle]');
     const label = document.querySelector('[data-palette-name]');
     const current = () => palettes.find((p) => p.id === (root.dataset.palette ?? 'teal')) ?? palettes[0];
-    label.textContent = current().name;
+    const sync = () => (label.textContent = current().name);
+    sync();
+    // The home swatches change the palette too.
+    new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-palette'] });
     button.addEventListener('click', () => {
       const next = palettes[(palettes.indexOf(current()) + 1) % palettes.length];
       if (next.id === 'teal') delete root.dataset.palette;
       else root.dataset.palette = next.id;
       localStorage.setItem('palette', next.id);
-      label.textContent = next.name;
     });
   })();
 </script>

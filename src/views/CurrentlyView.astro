@@ -1,8 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import CurrentlyValue from '../components/CurrentlyValue.astro';
 import Sequencer from '../components/Sequencer.astro';
 import Waveform from '../components/Waveform.astro';
+import { currentlyEntries } from '../lib/currently';
 import { githubActivity } from '../lib/github';
 import { DEFAULT_LOCALE, ui, type Locale } from '../lib/i18n';
 import { day } from '../lib/posts';
@@ -13,7 +15,7 @@ interface Props {
 const { locale = DEFAULT_LOCALE } = Astro.props;
 const copy = ui(locale);
 
-const entries = await getCollection('currently');
+const entries = await currentlyEntries();
 const updated = new Date(Math.max(...entries.map((e) => e.data.updated.getTime())));
 const gh = await githubActivity();
 // Use: one compact row per kind ("Coding agent: Claude Code · Pi · ..."), grouped as in use.yaml.
@@ -55,7 +57,7 @@ const sections = [
           {s.items.map(({ data }) => (
             <li class="card">
               <p class="eyebrow">{data.kind}</p>
-              <p class="value">{data.url ? <a href={data.url}>{data.value}</a> : data.value}</p>
+              <p class="value"><CurrentlyValue value={data.value} url={data.url} links={data.links} /></p>
               {data.detail && <p class="detail muted">{data.detail}</p>}
               <p class="mono muted stamp">{day(data.updated)}</p>
             </li>

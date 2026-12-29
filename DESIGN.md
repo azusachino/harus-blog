@@ -71,6 +71,7 @@ components:
 ## Layout
 
 - **Structure**: Single-column reading container (`max-width: 840px`), centered, with generous horizontal padding on viewports `<640px`.
+- **Home**: a full-width stage (headline, palette swatches, illustration), the newest post as a player bar on its edge, then one sideways-scrolling row of square sleeves per section. A post without a cover shows its date as the artwork (`Sleeve.astro`), never a borrowed or generated image.
 - **Section Types**:
   - Tech articles and tutorials (`/tech/`).
   - Personal journals and monthly refreshes (`/journal/`).

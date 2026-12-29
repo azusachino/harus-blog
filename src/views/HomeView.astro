@@ -1,12 +1,16 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import CurrentlyValue from '../components/CurrentlyValue.astro';
 import Illustration from '../components/Illustration.astro';
+import LangPill from '../components/LangPill.astro';
 import MeteorShower from '../components/MeteorShower.astro';
-import PostList from '../components/PostList.astro';
+import PaletteSwatches from '../components/PaletteSwatches.astro';
+import Sleeve from '../components/Sleeve.astro';
+import SleeveRow from '../components/SleeveRow.astro';
 import Waveform from '../components/Waveform.astro';
+import { currentlyEntries } from '../lib/currently';
 import { DEFAULT_LOCALE, localePath, ui, type Locale } from '../lib/i18n';
-import { day, publishedListing, SECTIONS, trackLength } from '../lib/posts';
+import { albumHref, chapterLang, day, postLang, publishedListing, SECTIONS, seriesListing, trackLength } from '../lib/posts';
 import { textLang } from '../lib/text-lang';
 
 interface Props {
@@ -14,6 +18,7 @@ interface Props {
 }
 const { locale = DEFAULT_LOCALE } = Astro.props;
 const copy = ui(locale);
+const ROW = 12;
 
 // The same posts in every language, each in this page's language when translated.
 const lists = await Promise.all(SECTIONS.map(async (s) => ({ section: s, items: await publishedListing(s, locale) })));
@@ -25,181 +30,251 @@ const latest = lists
 // textLang needs a whole body to call kana Japanese; in one line any kana does.
 const description = latest?.item.post.data.description ?? '';
 const descriptionLang = /[ぁ-ヿ]/.test(description) ? 'ja' : textLang(description);
-// One entry per section for the Home strip.
-const currently = Object.values(
-  Object.fromEntries((await getCollection('currently')).reverse().map((e) => [e.data.section, e])),
-);
+// The most recently updated entry of each section for the Home strip.
+const entries = await currentlyEntries();
+const currently = ['play', 'practice', 'read-watch'].flatMap((section) => entries.find((e) => e.data.section === section) ?? []);
 const names = {
   tech: copy.sections.tech.name,
   journal: copy.sections.journal.name,
   life: copy.sections.life.name,
 };
+const albums = await seriesListing(locale);
+const shelves = [
+  ...lists.map(({ section, items }) => ({
+    name: names[section],
+    href: localePath(`/${section}/`, locale),
+    total: items.length,
+    // The newest post is already in the player.
+    items: items.filter(({ href }) => href !== latest?.item.href).slice(0, ROW).map(({ post, href }) => ({
+      href,
+      title: post.data.title,
+      lang: postLang(post),
+      meta: `${day(post.data.created)} · ♪ ${trackLength(post.body)}`,
+      cover: post.data.cover,
+      category: post.data.categories[0],
+    })),
+  })),
+  {
+    name: copy.nav.series,
+    href: localePath('/tech/series/', locale),
+    total: albums.length,
+    items: albums.map((album) => ({
+      href: albumHref(album.dir, locale),
+      title: album.name,
+      lang: chapterLang(album.chapters[0]),
+      meta: `${copy.series.tracksCount(album.chapters.length)} · ♪ ${album.totalLength}`,
+      cover: album.chapters.find((c) => c.data.cover)?.data.cover,
+    })),
+  },
+].filter(({ items }) => items.length > 0);
 ---
 <Base title={copy.home.title} locale={locale}>
-  <section class="hero">
-    <div>
-      <p class="eyebrow">{copy.home.eyebrow}</p>
-      <h1>{copy.home.headlineLine1}<br />{copy.home.headlineLine2}</h1>
-      <Waveform seed="idealistic-daydreamer" bars={64} />
-      <p class="muted">{copy.home.tagline}</p>
+  <section class="stage">
+    <div class="act">
+      <div>
+        <h1><span>{copy.home.headlineLine1}</span> <span>{copy.home.headlineLine2}</span></h1>
+        <p>{copy.home.tagline}</p>
+        <PaletteSwatches label={copy.home.palette} />
+      </div>
+      <Illustration name="hero" eager />
     </div>
-    <Illustration name="hero" eager />
   </section>
 
   {latest && (
-    <a class="release card" href={latest.item.href}>
-      <div class="release-header">
-        <span class="release-pill mono">{copy.home.newRelease} · {names[latest.section]}</span>
-        <span class="mono muted release-meta">{day(latest.item.post.data.created)} · ♪ {trackLength(latest.item.post.body)}</span>
-      </div>
-      <span class="title">{latest.item.post.data.title}</span>
-      <span class="description muted" lang={descriptionLang}>{description}</span>
-      <Waveform seed={latest.item.post.data.title} bars={48} />
+    <a class="release" href={latest.item.href}>
+      <Sleeve title={latest.item.post.data.title} cover={latest.item.post.data.cover} category={latest.item.post.data.categories[0]} index={1} eager />
+      <span class="what">
+        <span class="mono release-meta">
+          {copy.home.newRelease} · {names[latest.section]} · {day(latest.item.post.data.created)}<LangPill lang={postLang(latest.item.post)} locale={locale} />
+        </span>
+        <span class="title" lang={postLang(latest.item.post)}>{latest.item.post.data.title}</span>
+        <span class="description muted" lang={descriptionLang}>{description}</span>
+      </span>
+      <span class="wave-slot"><Waveform seed={latest.item.post.data.title} bars={36} /></span>
+      <span class="length mono"><span aria-hidden="true">▶</span> {trackLength(latest.item.post.body)}</span>
     </a>
   )}
 
-  <div class="sections">
-    {lists.map(({ section, items }) => (
-      <section>
-        <h2><a href={localePath(`/${section}/`, locale)}>{names[section]}</a></h2>
-        <PostList items={items.slice(0, 4)} total={items.length} locale={locale} />
-      </section>
-    ))}
-  </div>
+  {shelves.map((shelf) => <SleeveRow {...shelf} locale={locale} />)}
 
-  <div class="currently-strip">
-    <section>
-      <h2><a href={localePath('/currently/', locale)}>{copy.home.currently}</a></h2>
-      <ul>
-        {currently.map(({ data }) => (
-          <li><span class="eyebrow">{data.kind}</span> {data.value}</li>
-        ))}
-      </ul>
-    </section>
-  </div>
+  <section class="currently-strip">
+    <h2><a href={localePath('/currently/', locale)}>{copy.home.currently}</a></h2>
+    <ul>
+      {currently.map(({ data }) => (
+        <li><span class="eyebrow">{data.kind}</span> <CurrentlyValue value={data.value} url={data.url} links={data.links} /></li>
+      ))}
+    </ul>
+  </section>
 
   <MeteorShower locale={locale} />
 </Base>
 
 <style>
-  .hero {
-    padding: 1.5rem 0 1rem;
+  /* The stage is wider than <main>, so the page clips instead of <main>. */
+  :global(main:has(> .stage)) {
+    overflow-x: visible;
+  }
+
+  :global(body:has(.stage)) {
+    overflow-x: clip;
+  }
+
+  /* contrast.ts checks the headline and tagline on the 34% --glow wash. */
+  .stage {
+    width: 100vw;
+    margin: -2.5rem calc(50% - 50vw) 0;
+    padding: clamp(2rem, 4vw, 3.5rem) 1.25rem 5.5rem;
+    background:
+      radial-gradient(circle at 12% 20%, color-mix(in srgb, var(--glow) 34%, transparent), transparent 55%),
+      radial-gradient(circle at 90% 90%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 50%);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .act {
+    width: min(100%, 68rem);
+    margin: 0 auto;
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
     gap: 2.5rem;
     align-items: center;
   }
 
-  @media (max-width: 52rem) {
-    .hero {
-      grid-template-columns: minmax(0, 1fr);
-    }
+  h1 {
+    font-size: clamp(2rem, 1rem + 3.4vw, 3.6rem);
+    line-height: 1.14;
+    letter-spacing: -0.03em;
   }
 
-  .hero h1 {
-    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.2rem);
-    line-height: 1.35;
-    letter-spacing: -0.01em;
-    text-wrap: balance;
-    max-width: 34ch;
+  h1:is(:lang(zh), :lang(ja)) {
+    font-size: clamp(1.8rem, 1rem + 2.7vw, 3rem);
+    line-height: 1.3;
+    letter-spacing: 0;
+    word-break: auto-phrase;
   }
 
+  h1 span {
+    display: block;
+  }
+
+  h1 span + span {
+    color: var(--primary);
+  }
+
+  .act p {
+    margin: 1rem 0 1.3rem;
+  }
+
+  /* The newest post, a player bar across the edge of the stage. */
   .release {
+    position: relative;
     display: grid;
-    gap: 0.5rem;
-    margin: 2rem 0 3rem;
-    padding: 1.4rem 1.6rem;
-    text-decoration: none;
-    color: var(--ink);
-    border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+    grid-template-columns: 7.5rem minmax(0, 1fr) auto auto;
+    gap: 1.4rem;
+    align-items: center;
+    margin: -3.6rem 0 3rem;
+    padding: 0.9rem 1.4rem 0.9rem 0.9rem;
+    border: 1px solid var(--line);
     border-radius: var(--radius);
-    background: color-mix(in srgb, var(--accent) 4%, var(--surface));
-    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    background: var(--surface);
+    box-shadow: 0 10px 34px color-mix(in srgb, var(--key-black) 18%, transparent);
+    color: var(--ink);
+    text-decoration: none;
   }
 
   .release:hover {
     border-color: var(--accent);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px color-mix(in srgb, var(--accent) 14%, transparent);
   }
 
-  .release-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  .release-pill {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    padding: 0.15rem 0.55rem;
-    border-radius: 999px;
-    color: var(--on-accent);
-    background: var(--accent);
+  .what {
+    display: grid;
+    gap: 0.15rem;
+    line-height: 1.5;
   }
 
   .release-meta {
-    font-size: 0.85rem;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--accent);
   }
 
-  .release .title {
-    font-size: 1.35rem;
+  .title {
+    font-size: 1.45rem;
     font-weight: 700;
-    line-height: 1.3;
+    line-height: 1.25;
     text-wrap: balance;
   }
 
-  .release .description {
+  .description {
     text-wrap: pretty;
   }
 
-  .sections {
+  .length {
+    padding: 0.5rem 1.1rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .currently-strip {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
-    gap: 2.5rem;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.8rem 2.5rem;
+    align-items: baseline;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--line);
   }
 
-  .sections h2,
   .currently-strip h2 {
-    margin: 0 0 0.8rem;
+    margin: 0;
+    font-size: 1.3rem;
   }
 
-  .sections h2 a,
   .currently-strip h2 a {
     color: var(--ink);
     text-decoration: none;
   }
 
-  .sections h2 a:hover,
   .currently-strip h2 a:hover {
     color: var(--primary);
   }
 
-  .currently-strip {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
-    gap: 2.5rem;
-    margin-top: 3.5rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--line);
-  }
-
   .currently-strip ul {
     list-style: none;
-    padding: 0;
     margin: 0;
-    display: grid;
-    gap: 0.65rem;
-  }
-
-  .currently-strip li {
+    padding: 0;
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.35rem 0.7rem;
+    gap: 0.5rem 2.2rem;
+  }
+
+  @media (max-width: 52rem) {
+    .act {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.4rem;
+    }
+
+    .release {
+      grid-template-columns: 5.5rem minmax(0, 1fr);
+      gap: 1rem;
+    }
+
+    .wave-slot,
+    .length {
+      display: none;
+    }
+
+    .title {
+      font-size: 1.15rem;
+    }
+
+    .description {
+      font-size: 0.85rem;
+    }
+
+    .currently-strip {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>

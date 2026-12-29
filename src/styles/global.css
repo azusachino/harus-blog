@@ -14,6 +14,12 @@
   /* Ink used on the --glow band (footer, ID mark) in both modes. */
   --on-glow: #2b2f32;
   --key-black: #373b3e;
+  /* Each palette's --glow, for the swatches that pick one (contrast.ts keeps
+     them equal). */
+  --swatch-teal: #39c5bb;
+  --swatch-snow: #6ac2f3;
+  --swatch-sakura: #ee99bd;
+  --swatch-sunset: #e8a868;
 
   --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro", "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans SC", "Noto Sans JP", "Microsoft YaHei", sans-serif;
   --font-mono: "JetBrains Mono", "SF Mono", Menlo, Monaco, Consolas, monospace;
