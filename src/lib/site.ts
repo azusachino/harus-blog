@@ -5,7 +5,7 @@ export const SITE = {
   title: 'Idealistic Daydreamer',
   author: 'haru',
   url: 'https://azusachino.com',
-  description: 'Daydream in full color; make one percent real.',
+  description: 'Head in the clouds, hands on the keys.',
 };
 
 // Main navigation, in display order.

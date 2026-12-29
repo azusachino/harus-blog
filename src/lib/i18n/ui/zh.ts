@@ -31,8 +31,8 @@ export const zh: UiCopy = {
   },
   home: {
     title: '首页',
-    headlineLine1: '白日梦，要做彩色的；',
-    headlineLine2: '百分之一，要做成真的。',
+    headlineLine1: '心在云端，',
+    headlineLine2: '手在键上。',
     tagline: '99% 理论 + 1% 实践 = 我（idealistic daydreamer）',
     palette: '配色',
     newRelease: '新作',

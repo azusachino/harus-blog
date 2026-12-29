@@ -31,8 +31,8 @@ export const ja: UiCopy = {
   },
   home: {
     title: 'ホーム',
-    headlineLine1: '空想は、フルカラーで。',
-    headlineLine2: '1% は、かたちに。',
+    headlineLine1: '頭は雲の上、',
+    headlineLine2: '指は鍵盤の上。',
     tagline: '99% 理論 + 1% 実践 = 私（idealistic daydreamer）',
     palette: '配色',
     newRelease: '新譜',

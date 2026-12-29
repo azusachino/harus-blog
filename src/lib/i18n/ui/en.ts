@@ -43,8 +43,8 @@ export const en = {
   },
   home: {
     title: 'Home',
-    headlineLine1: 'Daydream in full color;',
-    headlineLine2: 'make one percent real.',
+    headlineLine1: 'Head in the clouds,',
+    headlineLine2: 'hands on the keys.',
     tagline: '99% theory + 1% practice = me (idealistic daydreamer)',
     palette: 'Palette',
     newRelease: 'New release',
