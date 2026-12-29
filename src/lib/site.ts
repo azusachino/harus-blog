@@ -5,7 +5,7 @@ export const SITE = {
   title: 'Idealistic Daydreamer',
   author: 'haru',
   url: 'https://azusachino.com',
-  description: 'A palette gives you the capability; you are the source of possibility.',
+  description: 'Daydream in full color; make one percent real.',
 };
 
 // Main navigation, in display order.

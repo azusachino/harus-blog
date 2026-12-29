@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import CurrentlyValue from '../components/CurrentlyValue.astro';
 import Sequencer from '../components/Sequencer.astro';
 import Waveform from '../components/Waveform.astro';
 import { githubActivity } from '../lib/github';
@@ -55,7 +56,7 @@ const sections = [
           {s.items.map(({ data }) => (
             <li class="card">
               <p class="eyebrow">{data.kind}</p>
-              <p class="value">{data.url ? <a href={data.url}>{data.value}</a> : data.value}</p>
+              <p class="value"><CurrentlyValue value={data.value} url={data.url} links={data.links} /></p>
               {data.detail && <p class="detail muted">{data.detail}</p>}
               <p class="mono muted stamp">{day(data.updated)}</p>
             </li>

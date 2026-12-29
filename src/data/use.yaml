@@ -10,11 +10,11 @@
   kind: Editor
   name: Neovim
   url: https://neovim.io/
-- id: vscode
+- id: winc
   group: dev
   kind: Editor
-  name: Visual Studio Code
-  url: https://code.visualstudio.com/
+  name: Winc
+  url: https://github.com/DEEIX-AI/Winc
 - id: claude-code
   group: dev
   kind: Coding agent
@@ -24,11 +24,6 @@
   group: dev
   kind: Coding agent
   name: Pi
-- id: agy
-  group: dev
-  kind: Coding agent
-  name: agy
-  note: Antigravity CLI
 - id: rex
   group: dev
   kind: Agent multiplexer

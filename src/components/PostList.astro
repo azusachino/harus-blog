@@ -1,6 +1,7 @@
 ---
 import { day, postLang, trackLength, type LocalizedPost } from '../lib/posts';
-import { DEFAULT_LOCALE, LOCALE_META, normalizePostLang, type Locale } from '../lib/i18n';
+import { DEFAULT_LOCALE, type Locale } from '../lib/i18n';
+import LangPill from './LangPill.astro';
 
 // Each row links to the item's own href, not to the listing's locale: a listing
 // in one language still points at posts that have no translation into it.
@@ -13,14 +14,12 @@ const { items, total = items.length, locale = DEFAULT_LOCALE } = Astro.props;
 ---
 <ol class="tracks">
   {items.map(({ post, href: to }, i) => {
-    const orig = normalizePostLang(postLang(post));
-    const showLang = orig !== locale;
     return (
       <li lang={postLang(post)}>
         <span class="badge">#{String(total - i).padStart(3, '0')}</span>
         <a href={to}>
           {post.data.title}
-          {showLang && <span class="lang-pill mono">{LOCALE_META[orig].shortLabel}</span>}
+          <LangPill lang={postLang(post)} locale={locale} />
         </a>
         <span class="meta mono muted">
           <time datetime={day(post.data.created)}>{day(post.data.created)}</time>
@@ -99,18 +98,6 @@ const { items, total = items.length, locale = DEFAULT_LOCALE } = Astro.props;
     white-space: nowrap;
   }
 
-  .lang-pill {
-    display: inline-block;
-    font-size: 0.68rem;
-    font-weight: 600;
-    color: var(--muted);
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    padding: 0 0.3rem;
-    margin-left: 0.45rem;
-    vertical-align: middle;
-  }
-
   .meta {
     display: flex;
     gap: 1rem;
@@ -118,7 +105,7 @@ const { items, total = items.length, locale = DEFAULT_LOCALE } = Astro.props;
     white-space: nowrap;
   }
 
-  /* A narrow list (a home column, a phone) gives the title the whole row and
+  /* A narrow list (a phone) gives the title the whole row and
      puts the date under it. */
   @container (max-width: 36rem) {
     li {

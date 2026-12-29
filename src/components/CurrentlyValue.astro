@@ -1,0 +1,18 @@
+---
+// A currently.yaml value: linked whole by `url`, or only the names in `links`.
+interface Props {
+  value: string;
+  url?: string;
+  links?: Record<string, string>;
+}
+const { value, url, links = {} } = Astro.props;
+let parts: { text: string; href?: string }[] = [{ text: value, href: url }];
+for (const [name, href] of Object.entries(links)) {
+  parts = parts.flatMap((part) => {
+    const at = part.href ? -1 : part.text.indexOf(name);
+    if (at < 0) return [part];
+    return [{ text: part.text.slice(0, at) }, { text: name, href }, { text: part.text.slice(at + name.length) }];
+  });
+}
+---
+{parts.map(({ text, href }) => (href ? <a href={href}>{text}</a> : text))}

@@ -1,33 +1,38 @@
 # Hand-edited status for /currently, grouped by section (play, practice,
 # read-watch). Use is use.yaml; Build is GitHub. Bump `updated` when an
-# entry changes.
+# entry changes. `url` links the whole value; `links` links names inside it.
 - id: gta-6
   section: play
   kind: Game
   value: GTA 6
+  url: https://www.rockstargames.com/VI
   detail: Three days, half the story in, and I have not skipped a line of dialogue. Played from bed through the PlayStation Portal.
   updated: 2026-11-29
 - id: maimai
   section: play
   kind: Rhythm arcade
   value: MAIMAI
+  url: https://maimai.sega.jp/
   detail: One-hour arcade sessions until my arms give out.
   updated: 2026-10-12
 - id: genshin
   section: play
   kind: Game
   value: Genshin Impact
+  url: https://genshin.hoyoverse.com/
   detail: Cleared Fontaine Archon Quest Chapter 4.
   updated: 2026-10-12
 - id: wuthering-waves
   section: play
   kind: Game
   value: Wuthering Waves
+  url: https://wutheringwaves.kurogames.com/
   updated: 2026-10-12
 - id: endfield
   section: play
   kind: Game
   value: "Arknights: Endfield"
+  url: https://endfield.gryphline.com/
   updated: 2026-10-12
 - id: cappuccino
   section: practice
@@ -54,6 +59,9 @@
   section: practice
   kind: Practice
   value: Agent harnesses (nahida & asobi)
+  links:
+    nahida: https://github.com/azusachino/nahida
+    asobi: https://github.com/azusachino/asobi
   detail: Human-in-the-loop boundaries, shared recall, and local Markdown ownership.
   updated: 2026-10-31
 - id: training

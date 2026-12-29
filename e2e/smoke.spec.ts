@@ -35,19 +35,17 @@ test("release card shows the newest post's description", async ({ page }) => {
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", description)
 })
 
-test("home lists give the title the row and put the date under it; index pages keep one row", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 })
+test("a phone puts the date under a list title; a wide index page keeps one row", async ({ page }) => {
   const boxes = async () => {
     const row = page.locator(".tracks li", { hasText: "Monthly Refresh" }).first()
     return { title: (await row.locator("a").boundingBox())!, meta: (await row.locator(".meta").boundingBox())! }
   }
-  await page.goto("/")
-  const home = await boxes()
-  expect(home.title.height).toBeLessThan(40) // one line
-  expect(home.meta.y).toBeGreaterThanOrEqual(home.title.y + home.title.height)
-  if (process.env.E2E_SHOT_DIR) await page.screenshot({ path: `${process.env.E2E_SHOT_DIR}/home-lists.png`, fullPage: true })
-
+  await page.setViewportSize({ width: 390, height: 844 })
   await page.goto("/journal/")
+  const phone = await boxes()
+  expect(phone.meta.y).toBeGreaterThanOrEqual(phone.title.y + phone.title.height)
+
+  await page.setViewportSize({ width: 1440, height: 900 })
   const index = await boxes()
   expect(index.meta.x).toBeGreaterThan(index.title.x + index.title.width)
   expect(index.meta.y).toBeLessThan(index.title.y + index.title.height)

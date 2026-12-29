@@ -36,6 +36,12 @@ for (const p of palettes) {
   const night = { ...root, ...dark, ...blocks.get(`:root[data-palette="${p}"]`), ...blocks.get(`:root[data-theme="dark"][data-palette="${p}"]`) };
   for (const [mode, t] of [['light', light], ['dark', night]] as const) {
     t.wash = mix(t.glow, t.bg, 0.18);
+    // The home stage peaks at 34% --glow over --bg (HomeView.astro).
+    t.stage = mix(t.glow, t.bg, 0.34);
+    if (t[`swatch-${p}`] !== t.glow) {
+      failures++;
+      console.error(`FAIL ${p}/${mode}: --swatch-${p} ${t[`swatch-${p}`]} is not the palette's --glow ${t.glow}`);
+    }
     const pairs: [string, string, string][] = [
       ['ink', 'bg', 'body text'], ['ink', 'surface', 'card text'],
       ['muted', 'bg', 'meta text'], ['muted', 'surface', 'card meta'],
@@ -48,9 +54,12 @@ for (const p of palettes) {
     ];
     // The "ID" mark and favicon always use --on-glow ink on --glow, in both modes.
     pairs.push(['on-glow', 'glow', 'ID mark']);
+    pairs.push(['ink', 'stage', 'home headline and tagline'], ['bg', 'primary', 'date sleeve']);
     // Graphics need 3:1 (WCAG 1.4.11): lit piano keys against unlit white keys.
     const graphics: [string, string, string][] = [
       ['accent', 'key-white', 'lit piano key'],
+      // Large bold text (WCAG 1.4.3) also needs 3:1.
+      ['primary', 'stage', 'home headline, second line'],
       // Penlights are --accent on the footer.
       mode === 'light' ? ['accent', 'wash', 'penlight'] : ['accent', 'surface', 'penlight'],
     ];

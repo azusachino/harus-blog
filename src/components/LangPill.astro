@@ -1,0 +1,26 @@
+---
+// Names a post's language when it is not the page's.
+import { LOCALE_META, normalizePostLang, type Locale } from '../lib/i18n';
+
+interface Props {
+  lang: string;
+  locale: Locale;
+}
+const { lang, locale } = Astro.props;
+const orig = normalizePostLang(lang);
+---
+{orig !== locale && <span class="lang-pill mono">{LOCALE_META[orig].shortLabel}</span>}
+
+<style>
+  .lang-pill {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 0 0.3rem;
+    margin-left: 0.45rem;
+    vertical-align: middle;
+  }
+</style>

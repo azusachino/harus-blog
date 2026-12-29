@@ -1,0 +1,99 @@
+---
+// A square record sleeve for a post: its own cover, resized at build time, or
+// the date as the artwork when it has none. Decorative: the link around it
+// carries the title.
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  title: string;
+  cover?: string;
+  category?: string;
+  // Alternates the two sleeve colors along a row.
+  index?: number;
+  eager?: boolean;
+}
+const { title, cover, category, index = 0, eager = false } = Astro.props;
+const covers = import.meta.glob<{ default: ImageMetadata }>('/docs/assets/**/*.{webp,png,jpg,jpeg}');
+const load = cover ? covers[`/docs${cover}`] : undefined;
+const image = load ? (await load()).default : undefined;
+// "Monthly Refresh 2026.09", "Weekly Report 2024.24": the number is the artwork.
+const dated = /(\d{4})\.(\d{1,2})/.exec(title);
+---
+<span class:list={['sleeve', { alt: index % 2 === 1 }]} aria-hidden="true">
+  {image ? (
+    <Image src={image} alt="" width={400} height={400} fit="cover" format="webp" loading={eager ? 'eager' : 'lazy'} />
+  ) : cover ? (
+    <img src={encodeURI(cover)} alt="" loading={eager ? 'eager' : 'lazy'} />
+  ) : (
+    <span class="type">
+      <span class="small">{category}</span>
+      {dated ? (
+        <>
+          <span class="number">{dated[2]}</span>
+          <span class="small">{dated[1]}</span>
+        </>
+      ) : (
+        <span class="words">{title}</span>
+      )}
+    </span>
+  )}
+</span>
+
+<style>
+  .sleeve {
+    display: block;
+    container-type: inline-size;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 6px;
+    --fill: var(--primary);
+    --text: var(--bg);
+  }
+
+  .sleeve.alt {
+    --fill: var(--accent);
+    --text: var(--on-accent);
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .type {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    padding: 8cqi;
+    line-height: 1;
+    color: var(--text);
+    background:
+      repeating-radial-gradient(circle at 100% 0, transparent 0 5cqi, color-mix(in srgb, var(--text) 14%, transparent) 5cqi 5.6cqi),
+      var(--fill);
+  }
+
+  .small {
+    font-family: var(--font-mono);
+    font-size: 8cqi;
+    font-weight: 700;
+    text-transform: capitalize;
+  }
+
+  .number {
+    font-size: 58cqi;
+    font-weight: 700;
+    letter-spacing: -0.06em;
+    margin-left: -0.05em;
+  }
+
+  .words {
+    font-size: 15cqi;
+    font-weight: 700;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+</style>

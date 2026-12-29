@@ -55,7 +55,10 @@ const currently = defineCollection({
     value: z.string(),
     detail: z.string().optional(),
     url: z.url().optional(),
+    links: z.record(z.string(), z.url()).optional(),
     updated: z.coerce.date(),
+  }).refine((e) => !e.links || (!e.url && Object.keys(e.links).every((name) => e.value.includes(name))), {
+    message: 'links: every name must appear in value, and url must be unset',
   }),
 });
 
