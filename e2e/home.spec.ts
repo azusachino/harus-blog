@@ -59,12 +59,25 @@ for (const [path, own] of Object.entries(LABELS)) {
   }
 }
 
-test("Currently links names inside an entry, on home and on its own page", async ({ page }) => {
-  for (const path of ["/", "/currently/"]) {
-    await page.goto(path)
-    const entry = page.getByRole("main").getByRole("listitem").filter({ hasText: "Agent harnesses" })
-    await expect(entry).toContainText("Agent harnesses (nahida & asobi)")
-    await expect(entry.getByRole("link", { name: "nahida" })).toHaveAttribute("href", "https://github.com/azusachino/nahida")
-    await expect(entry.getByRole("link", { name: "asobi" })).toHaveAttribute("href", "https://github.com/azusachino/asobi")
+test("Currently links names inside an entry", async ({ page }) => {
+  await page.goto("/currently/")
+  const entry = page.getByRole("main").getByRole("listitem").filter({ hasText: "Agent harnesses" })
+  await expect(entry).toContainText("Agent harnesses (nahida & asobi)")
+  await expect(entry.getByRole("link", { name: "nahida" })).toHaveAttribute("href", "https://github.com/azusachino/nahida")
+  await expect(entry.getByRole("link", { name: "asobi" })).toHaveAttribute("href", "https://github.com/azusachino/asobi")
+})
+
+test("Currently runs newest first, and home shows the newest of each section", async ({ page }) => {
+  await page.goto("/currently/")
+  const newest: string[] = []
+  for (const deck of await page.locator(".deck").all()) {
+    const dates = await deck.locator(".stamp").allInnerTexts()
+    expect(dates).toEqual([...dates].sort().reverse())
+    newest.push((await deck.locator(".value").first().innerText()).trim())
   }
+  expect(newest).toHaveLength(3)
+  await page.goto("/")
+  const home = page.locator(".currently-strip li")
+  await expect(home).toHaveCount(3)
+  for (const [i, value] of newest.entries()) await expect(home.nth(i)).toContainText(value)
 })

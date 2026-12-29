@@ -17,7 +17,8 @@ groups (Added, Changed, Fixed, Removed).
 
 - The home page opens with the headline on a full-width stage, beside color buttons for the four palettes. The newest post is a player bar on its edge, and Tech, Journal, Life and Series are rows of record sleeves, each showing the post's cover or, when it has none, its date as the artwork. Posts in another language keep their language pill.
 - Games and projects under Currently link to their official sites and repositories, on the home page as well. An entry can link single names inside its text with `links`.
-- Use lists Winc as an editor in place of Visual Studio Code, and no longer lists agy.
+- Currently is ordered by date: the page lists the most recently updated entry first, and home shows the newest of each section instead of the first by name.
+- Use lists Winc as an editor in place of Visual Studio Code, and no longer lists agy or Google Gemini.
 - New headline in all three languages, also used as the site description: "Daydream in full color; make one percent real." The tagline ends in "(idealistic daydreamer)", as on the About page.
 - Filenames carry the language: Chinese and Japanese posts end in `.zh.md` and `.ja.md`, English ones have no suffix, and the site no longer guesses it from the text. `make check` rejects a Chinese or Japanese post without its suffix.
 - The home page's release card shows the post's description under its title.

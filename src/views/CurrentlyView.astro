@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import CurrentlyValue from '../components/CurrentlyValue.astro';
 import Sequencer from '../components/Sequencer.astro';
 import Waveform from '../components/Waveform.astro';
+import { currentlyEntries } from '../lib/currently';
 import { githubActivity } from '../lib/github';
 import { DEFAULT_LOCALE, ui, type Locale } from '../lib/i18n';
 import { day } from '../lib/posts';
@@ -14,7 +15,7 @@ interface Props {
 const { locale = DEFAULT_LOCALE } = Astro.props;
 const copy = ui(locale);
 
-const entries = await getCollection('currently');
+const entries = await currentlyEntries();
 const updated = new Date(Math.max(...entries.map((e) => e.data.updated.getTime())));
 const gh = await githubActivity();
 // Use: one compact row per kind ("Coding agent: Claude Code · Pi · ..."), grouped as in use.yaml.

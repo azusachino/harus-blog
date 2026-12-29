@@ -1,5 +1,4 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import CurrentlyValue from '../components/CurrentlyValue.astro';
 import Illustration from '../components/Illustration.astro';
@@ -9,6 +8,7 @@ import PaletteSwatches from '../components/PaletteSwatches.astro';
 import Sleeve from '../components/Sleeve.astro';
 import SleeveRow from '../components/SleeveRow.astro';
 import Waveform from '../components/Waveform.astro';
+import { currentlyEntries } from '../lib/currently';
 import { DEFAULT_LOCALE, localePath, ui, type Locale } from '../lib/i18n';
 import { albumHref, chapterLang, day, postLang, publishedListing, SECTIONS, seriesListing, trackLength } from '../lib/posts';
 import { textLang } from '../lib/text-lang';
@@ -30,10 +30,9 @@ const latest = lists
 // textLang needs a whole body to call kana Japanese; in one line any kana does.
 const description = latest?.item.post.data.description ?? '';
 const descriptionLang = /[ぁ-ヿ]/.test(description) ? 'ja' : textLang(description);
-// One entry per section for the Home strip.
-const currently = Object.values(
-  Object.fromEntries((await getCollection('currently')).reverse().map((e) => [e.data.section, e])),
-);
+// The most recently updated entry of each section for the Home strip.
+const entries = await currentlyEntries();
+const currently = ['play', 'practice', 'read-watch'].flatMap((section) => entries.find((e) => e.data.section === section) ?? []);
 const names = {
   tech: copy.sections.tech.name,
   journal: copy.sections.journal.name,

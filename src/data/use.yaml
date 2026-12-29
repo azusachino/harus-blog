@@ -66,11 +66,6 @@
   group: devices
   kind: Tablet
   name: iPad mini 8
-- id: gemini
-  group: subscriptions
-  kind: AI
-  name: Google Gemini
-  note: Yearly
 - id: claude
   group: subscriptions
   kind: AI
