@@ -1,18 +1,16 @@
 # The CV: one source for the /cv page (src/pages/cv.astro) and the PDF
 # (assets/cv/cv.typ, `make cv`). English only, no CJK text. Public: no
-# infrastructure counts, hostnames or access paths, and generic names for
+# phone numbers, birth date, infrastructure counts, hostnames or access paths, and generic names for
 # employers' internal systems. Bump `updated` when anything changes.
 #
 # A bullet is a string, or { text, link: { text, href } } where link.text is
 # the part of text that becomes the link.
 
 profile:
-  updated: "2026-12-22"
+  updated: "2026-12-29"
   name: Yinchun Pang
   headline: Backend Engineer · Trading Systems · Agent-driven Engineering
   email: azusa146@gmail.com
-  phones: ["+81 9018110554", "+86 13265423108"]
-  born: "1996.09.09"
   github: https://github.com/azusachino
   linkedin: https://www.linkedin.com/in/azusachino/
   summary: >-
@@ -113,14 +111,6 @@ experience:
 projects:
   title: Projects
   projects:
-    - name: cappuccino
-      tag: Kotlin · Swift · Rust
-      href: https://github.com/azusachino/cappuccino
-      text: >-
-        Native iPhone and Android app for the coding agents already running on
-        my machines: read each conversation, send prompts, stop runs and answer
-        approvals from the phone, through a Rust bridge reached peer-to-peer
-        over iroh.
     - name: iroha
       tag: Go · Svelte
       href: https://github.com/azusachino/iroha
@@ -135,6 +125,13 @@ projects:
         Knowledge-graph CLI and server, published on crates.io, that lets
         agents pick up tasks, decisions and known pitfalls across sessions and
         machines instead of rediscovering them.
+    - name: harus-skills
+      tag: Agent skills
+      href: https://github.com/azusachino/harus-skills
+      text: >-
+        The skills my coding agents share, packaged for Claude Code and Codex:
+        check a web change in a real browser, keep lessons and dead ends for
+        later work, and reach for the right command-line tool.
     - name: harus-aeron-rs
       tag: Rust · WIP
       href: https://github.com/azusachino/harus-aeron-rs
@@ -146,17 +143,37 @@ projects:
 skills:
   title: Skills
   rows:
-    - label: Programming
-      value: Java, Rust, Go, TypeScript
-    - label: Backend
-      value: Spring Boot, Netty, gRPC, Kafka, Aeron, MySQL, Redis, ELK
-    - label: Infrastructure
-      value: AWS (CDK, EKS), Kubernetes (cdk8s, Argo CD), Nix, Prometheus, Grafana
+    - label: Trading systems
+      value: >-
+        Build features across order handling, matching, market data and
+        real-time push in Java and Spring, and recover those services in
+        production while on call.
+    - label: Data pipelines
+      value: >-
+        Stream MySQL changes through Kafka into Redshift, keeping offsets
+        correct through retries and loading each batch atomically.
+    - label: Kubernetes
+      value: >-
+        Design a deployment layer that other engineers add services to (cdk8s,
+        Argo CD, Amazon EKS), build operators with their own CRDs, and patch and
+        upgrade clusters.
+    - label: Real-time calls
+      value: >-
+        Build the server-side SDKs and gateways that bring clients into a call,
+        and trace call-quality problems from device logs with ELK.
+    - label: Agent-driven work
+      value: >-
+        Set up the knowledge base, runbooks and skills a team's coding agents
+        work from, and design checks that make agent-written changes reviewable.
+    - label: Own products
+      value: >-
+        Take a tool from idea to release alone: a Rust CLI and server published
+        on crates.io, and a Go and Svelte data cockpit on Postgres and PostGIS.
     - label: Certification
       value: AWS Certified Solutions Architect – Professional
       href: https://www.credly.com/badges/5dd714e3-6476-4389-925e-6b61bfa668fd
     - label: Languages spoken
-      value: Chinese (Native), Japanese (JLPT N1, 2017), English (IELTS 6.5, 2019)
+      value: Chinese (Native), Japanese (JLPT N1, 2017), English (working proficiency)
     - label: Education
       value: >-
         B.Sc. Information Management and Information System, Changsha

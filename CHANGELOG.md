@@ -15,6 +15,8 @@ groups (Added, Changed, Fixed, Removed).
 
 ### Changed
 
+- The CV's skills section says what I can do, each row backed by the experience above it, instead of listing technologies. English is stated as working proficiency, without the 2019 test score.
+- The CV page and PDF no longer give phone numbers or a birth date, and the PDF button sits on the right of the name. Under Projects, harus-skills replaces cappuccino.
 - Filenames carry the language: Chinese and Japanese posts end in `.zh.md` and `.ja.md`, English ones have no suffix, and the site no longer guesses it from the text. `make check` rejects a Chinese or Japanese post without its suffix.
 - The home page's release card shows the post's description under its title.
 - The Chinese and Japanese interface text reads as written in those languages rather than translated from English, starting with the home page headline. The About page keeps its wording.

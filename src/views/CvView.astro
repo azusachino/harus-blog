@@ -23,8 +23,6 @@ const profile = await data<{
   name: string;
   headline: string;
   email: string;
-  phones: string[];
-  born: string;
   github: string;
   linkedin: string;
   summary: string;
@@ -56,16 +54,16 @@ const projectSections = [{ id: 'projects', ...projects }];
   <article class="cv" lang={LOCALE_META[locale].htmlLang}>
     <header class="intro">
       <p class="eyebrow">{copy.article.updated} <time datetime={profile.updated}>{profile.updated}</time></p>
-      <h1>{profile.name}</h1>
+      <div class="name">
+        <h1>{profile.name}</h1>
+        <a class="download" href="/cv.pdf" download><span><span class="verb">Download </span>PDF</span> <span aria-hidden="true">↓</span></a>
+      </div>
       <p class="headline mono">{profile.headline}</p>
       <dl class="contact">
         <div><dt class="eyebrow">Email</dt><dd><a href={`mailto:${profile.email}`}>{profile.email}</a></dd></div>
         <div><dt class="eyebrow">GitHub</dt><dd><a href={profile.github}>{host(profile.github)}</a></dd></div>
         <div><dt class="eyebrow">LinkedIn</dt><dd><a href={profile.linkedin}>{host(profile.linkedin)}</a></dd></div>
-        <div><dt class="eyebrow">Phone</dt><dd class="mono">{profile.phones.map((p) => <span>{p}</span>)}</dd></div>
-        <div><dt class="eyebrow">{copy.cv.born}</dt><dd class="mono">{profile.born}</dd></div>
       </dl>
-      <a class="download" href="/cv.pdf" download>Download PDF <span aria-hidden="true">↓</span></a>
       <Waveform seed="cv" />
     </header>
 
@@ -166,11 +164,29 @@ const projectSections = [{ id: 'projects', ...projects }];
 
   .contact dd {
     margin: 0.2rem 0 0;
+  }
+
+  .name {
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  /* A phone has room for "PDF" only; screen readers still get the full name. */
+  @media (max-width: 40rem) {
+    .verb {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: pre;
+    }
   }
 
   .download {
+    flex: none;
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;

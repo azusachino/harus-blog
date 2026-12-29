@@ -72,10 +72,8 @@
   text(size: 9pt, fill: muted)[
     #set par(leading: 0.5em)
     #link("mailto:" + p.email)[#p.email] \
-    #p.phones.join(" · ") \
     #link(p.github)[#p.github.trim("https://", at: start)] ·
-    #link(p.linkedin)[#p.linkedin.trim("https://www.", at: start).trim("/", at: end)] \
-    Born #p.born
+    #link(p.linkedin)[#p.linkedin.trim("https://www.", at: start).trim("/", at: end)]
   ],
 )
 #v(0.3em)
@@ -100,7 +98,7 @@
 #block(breakable: false, grid(
   columns: (auto, 1fr),
   column-gutter: 1.2em,
-  row-gutter: 0.55em,
+  row-gutter: 1em,
   ..cv.skills.rows.map(r => (
     text(weight: "bold", size: 9.5pt)[#r.label],
     text(size: 9.5pt)[#if "href" in r { link(r.href)[#r.value] } else { r.value }],

@@ -67,8 +67,6 @@ graph TD
 
     classDef follower_replica_style fill:#F4D03F,stroke:#333,stroke-width:1px;
     class P0F,P1F,P2F follower_replica_style;
-
-    linkStyle 0,1,2 stroke-width:0px;
 ```
 
 How did partitions get handled? there are two critical components: ReplicaManager and Partition.
