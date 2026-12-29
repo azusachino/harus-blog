@@ -14,12 +14,13 @@ profile:
   github: https://github.com/azusachino
   linkedin: https://www.linkedin.com/in/azusachino/
   summary: >-
-    Backend engineer with eight years of experience, now on the 24/7 on-call
-    trading team of a regulated Japanese crypto asset exchange, where
-    correctness and uptime come first. I started the team's move to agent-driven
-    engineering and proposed how agent-written work gets verified before
-    review. I run my own projects the same way, and build the Rust tooling
-    that gives agents memory across sessions.
+    Backend engineer with eight years of experience, the last three on the 24/7
+    on-call trading team of a regulated Japanese crypto asset exchange, where
+    correctness and uptime come first. I work across order handling, matching,
+    market data and real-time push in Java and Spring, and share the platform's
+    Kubernetes operations with the SRE team. I also started the team's move to
+    agent-driven engineering and proposed how agent-written work gets verified
+    before review.
 
 experience:
   title: Experience
@@ -35,11 +36,14 @@ experience:
           them.
         - >-
           Built spot price monitoring in the market services, consolidating
-          prices into a reference price the rest of the platform reuses.
+          prices into one reference price, so the platform's spot price is
+          decided in one service instead of in each consumer.
         - >-
           Built an Agrona-style processor that streams database changes from
-          Kafka (MySQL binlog via Canal) into Redshift, handling buffering,
-          concurrency, Kafka offset correctness, retries and atomic loads.
+          Kafka (MySQL binlog via Canal) into Redshift. Buffering, offset
+          tracking, retries and atomic loads keep it correct across lag,
+          restarts and partial failures, so Redshift gains rows in complete
+          batches.
         - >-
           Started the team's move to agent-driven engineering: built its
           knowledge base on how our systems work; runbooks for research,
