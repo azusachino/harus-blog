@@ -72,7 +72,6 @@
   text(size: 9pt, fill: muted)[
     #set par(leading: 0.5em)
     #link("mailto:" + p.email)[#p.email] \
-    #p.phones.join(" · ") \
     #link(p.github)[#p.github.trim("https://", at: start)] ·
     #link(p.linkedin)[#p.linkedin.trim("https://www.", at: start).trim("/", at: end)] \
     Born #p.born

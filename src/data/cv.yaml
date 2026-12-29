@@ -1,6 +1,6 @@
 # The CV: one source for the /cv page (src/pages/cv.astro) and the PDF
 # (assets/cv/cv.typ, `make cv`). English only, no CJK text. Public: no
-# infrastructure counts, hostnames or access paths, and generic names for
+# phone numbers, infrastructure counts, hostnames or access paths, and generic names for
 # employers' internal systems. Bump `updated` when anything changes.
 #
 # A bullet is a string, or { text, link: { text, href } } where link.text is
@@ -11,7 +11,6 @@ profile:
   name: Yinchun Pang
   headline: Backend Engineer · Trading Systems · Agent-driven Engineering
   email: azusa146@gmail.com
-  phones: ["+81 9018110554", "+86 13265423108"]
   born: "1996.09.09"
   github: https://github.com/azusachino
   linkedin: https://www.linkedin.com/in/azusachino/

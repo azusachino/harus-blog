@@ -23,7 +23,6 @@ const profile = await data<{
   name: string;
   headline: string;
   email: string;
-  phones: string[];
   born: string;
   github: string;
   linkedin: string;
@@ -62,10 +61,11 @@ const projectSections = [{ id: 'projects', ...projects }];
         <div><dt class="eyebrow">Email</dt><dd><a href={`mailto:${profile.email}`}>{profile.email}</a></dd></div>
         <div><dt class="eyebrow">GitHub</dt><dd><a href={profile.github}>{host(profile.github)}</a></dd></div>
         <div><dt class="eyebrow">LinkedIn</dt><dd><a href={profile.linkedin}>{host(profile.linkedin)}</a></dd></div>
-        <div><dt class="eyebrow">Phone</dt><dd class="mono">{profile.phones.map((p) => <span>{p}</span>)}</dd></div>
-        <div><dt class="eyebrow">{copy.cv.born}</dt><dd class="mono">{profile.born}</dd></div>
       </dl>
-      <a class="download" href="/cv.pdf" download>Download PDF <span aria-hidden="true">↓</span></a>
+      <div class="born">
+        <p><span class="eyebrow">{copy.cv.born}</span> <span class="mono">{profile.born}</span></p>
+        <a class="download" href="/cv.pdf" download>Download PDF <span aria-hidden="true">↓</span></a>
+      </div>
       <Waveform seed="cv" />
     </header>
 
@@ -166,8 +166,18 @@ const projectSections = [{ id: 'projects', ...projects }];
 
   .contact dd {
     margin: 0.2rem 0 0;
+  }
+
+  .born {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1.5rem;
+    font-size: 0.92rem;
+  }
+
+  .born p {
+    margin: 0;
   }
 
   .download {
